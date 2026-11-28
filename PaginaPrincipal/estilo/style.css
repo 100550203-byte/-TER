@@ -63,6 +63,11 @@ header {
     align-items: center;
     padding: 10px;
     background-color:var(--color-header);
+    /* Para que el encabezado se mantenga fijo en la parte superior de la página */
+    position: sticky;
+    top: 0;
+    /* Para que el encabezado se superponga a otros elementos de la página */
+    z-index: 1000;
 }
 /* Estilos para el contenido principal */
 
@@ -120,12 +125,19 @@ footer a:hover {
     text-decoration: underline;
 }
 
+
 /* Estilo de main contenido */
 .navegacion {
     display: flex;
     justify-content: center;
     gap: 20px;
     margin-bottom: 20px;
+    padding-top: 0px;
+    padding-bottom: 10px;
+    padding-left: 0;
+    padding-right: 0;
+    border-bottom: 1px solid var(--color-texto);
+
 }
 .navegacion a {
     text-decoration: none;
@@ -183,4 +195,11 @@ main {
 
 .destacado-texto a {
     color: var(--color-texto);
+}
+
+.novedades h1{
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    margin: 15px 0;
+    text-decoration: underline;
 }
