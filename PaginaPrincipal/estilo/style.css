@@ -119,3 +119,68 @@ footer a:hover {
     color: var(--color-texto-footer);
     text-decoration: underline;
 }
+
+/* Estilo de main contenido */
+.navegacion {
+    display: flex;
+    justify-content: center;
+    gap: 20px;
+    margin-bottom: 20px;
+}
+.navegacion a {
+    text-decoration: none;
+    color: var(--color-texto);
+    font-size: 16px;
+}
+.navegacion a:hover {
+    color: var(--color-texto);
+    text-decoration: underline;
+}
+main {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    padding: 30px 5%;
+}
+.destacados {
+    position: relative;
+    width: 100%;
+}
+
+.destacado-imagen {
+    width: 100%;
+    height: 550px;
+    object-fit: cover;
+    display: block;
+}
+
+/* TEXTO SOBRE LA IMAGEN */
+
+.destacado-texto {
+    position: absolute;
+    bottom: 30px;
+    right: 30px;
+    width: 40%;
+    padding: 25px;
+    box-sizing: border-box;
+    background-color: var(--color-tarjeta);
+    color: var(--color-texto);
+}
+
+.destacado-texto h1 {
+    font-family: Georgia, serif;
+    font-size: 2rem;
+    margin: 15px 0;
+}
+
+.categoria {
+    font-size: 0.85rem;
+    letter-spacing: 2px;
+}
+
+.destacado-texto p {
+    line-height: 1.6;
+}
+
+.destacado-texto a {
+    color: var(--color-texto);
+}
