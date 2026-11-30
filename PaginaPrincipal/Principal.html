@@ -1,35 +1,48 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ÉTER </title>
     <link rel="stylesheet" href="./estilo/Principal.css">
     <link rel="stylesheet" href="./estilo/Global.css">
+    <link rel="stylesheet" href="./estilo/Componentes.css">
     <link rel="icon" type="image/png" href="./imagenes/IconoPrincipal.png">
 
 
+        <script src="./script/articulos.js" defer></script>
+    <script src="./script/Principal.js" defer></script>
     </head>
     <body>
+        <a class="saltar" href="#contenido">Saltar al contenido</a>
+        <!-- Barra de progreso de lectura -->
+        <div class="progreso" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progreso-barra"></div></div>
         <!-- Añadir cabecera que en todas las páginas podemos usar -->
         <header>
-            <img class="menu" src="./imagenes/menu.png" alt="menu">
+            <button type="button" class="btn-icono" id="boton-ajustes" aria-expanded="false" aria-controls="panel-ajustes" title="Ajustes de lectura">
+                <img class="menu" src="./imagenes/menu.png" alt="menu">
+            </button>
             <!--El logo de la página sirve como enlace al inicio -->
             <a href="./Principal.html">
                 <img class="logo" src="./imagenes/logo.png" alt="ÉTER - Inicio">
             </a>
             <!--seccion para agrupar siguentes elemento en la derecha de la cabecera-->            
             <section class="hderecha">
-                <p1 class="suscripcion"> Suscribete</p1>
-                <img class="cuenta" src="./imagenes/cuenta.png" alt="cuenta">
-                <img class="buscador" src="./imagenes/buscador.png" alt="buscador">
+                <a class="suscripcion" href="./suscripcion.html"> Suscribete</a>
+                <a href="./cuenta.html"><img class="cuenta" src="./imagenes/cuenta.png" alt="cuenta"></a>
+                <a href="./buscador.html"><img class="buscador" src="./imagenes/buscador.png" alt="buscador"></a>
             </section>
         </header>
+        <!-- Panel de ajustes: tema, tamaño de letra e idioma (se rellena desde Principal.js) -->
+        <div class="panel-ajustes" id="panel-ajustes" role="region" aria-label="Ajustes de lectura" hidden></div>
         <!--Añadir contenido principal-->
-        <main>
+        <main id="contenido">
             <section class="navegacion">
                 <a href="./moda.html">Moda</a>
                 <a href="./belleza.html">Belleza</a>
                 <a href="./cultura.html">Cultura</a>
                 <a href="./estiloVida.html">Estilo de vida</a>
+                <a href="./guardados.html">Guardados</a>
             </section>
             <article class="destacado">
                 <img class="destacado-imagen" src="./imagenes/Destacado.webp" alt="Maquillaje">
@@ -37,7 +50,7 @@
                     <p class="categoria">Belleza</p>
                     <h1>Roberto Siguero, maquillador</h1>
                     <p>"Una tendencia que estamos viendo mucho estos últimos años consiste en escoger un color y aplicarlo a todo el rostro para un maquillaje fresco y dinámico"</p>
-                    <a href="#">Leer más</a>
+                    <a href="./articulo.html?id=maquillaje-monocromo">Leer más</a>
                 </div>
             </article>
             <br>
@@ -46,6 +59,7 @@
             <section class="novedades">
                 <h1>Novedades</h1>
             </section>
+            <div class="listado" data-buscador="true"></div>
         </main>
         <!-- Añadir pie de página que en todas las páginas podemos usar -->
         <footer>
@@ -64,6 +78,7 @@
                         <a href="./belleza.html">Belleza</a>
                         <a href="./cultura.html">Cultura</a>
                         <a href="./estiloVida.html">Estilo de vida</a>
+                <a href="./guardados.html">Guardados</a>
                 </section>
                 <section class="footer-columna">
                     <h1>ÉTER</h1>
