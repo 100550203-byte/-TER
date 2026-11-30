@@ -1,0 +1,784 @@
+/*
+ * ÉTER - Funcionalidad principal
+ * Requiere script/articulos.js (array ARTICULOS) cargado antes.
+ *
+ * Funcionalidades:
+ *  1. Tres temas de color (claro, oscuro, sepia)
+ *  2. Selector de tamaño de letra (pequeño, mediano, grande)
+ *  3. Barra de progreso de lectura
+ *  4. Calculador de tiempo de lectura (200 palabras/minuto)
+ *  5. Guardar artículos + sección "Guardados"
+ *  6. Filtrado por etiquetas
+ *  7. Índice (tabla de contenidos) automático e interactivo
+ *  8. Buscador con resaltado de coincidencias
+ *  9. Selector de idioma ES / EN (interfaz)
+ * Las preferencias se guardan en localStorage.
+ */
+(function () {
+    'use strict';
+
+    /* ============================================================
+     * Utilidades
+     * ============================================================ */
+    const $ = (sel, raiz) => (raiz || document).querySelector(sel);
+    const $$ = (sel, raiz) => Array.from((raiz || document).querySelectorAll(sel));
+
+    // Crea un elemento DOM de forma segura (sin innerHTML)
+    function crear(etiqueta, atributos, ...hijos) {
+        const e = document.createElement(etiqueta);
+        if (atributos) {
+            Object.keys(atributos).forEach(function (k) {
+                const v = atributos[k];
+                if (v === false || v === null || v === undefined) { return; }
+                if (k === 'class') { e.className = v; }
+                else if (k.indexOf('on') === 0) { e.addEventListener(k.slice(2), v); }
+                else { e.setAttribute(k, v === true ? '' : v); }
+            });
+        }
+        hijos.flat().forEach(function (h) {
+            if (h === null || h === undefined || h === false) { return; }
+            e.append(h.nodeType ? h : document.createTextNode(String(h)));
+        });
+        return e;
+    }
+
+    // Quita tildes y pasa a minúsculas (búsqueda insensible a acentos)
+    function normalizar(texto) {
+        return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
+    }
+
+    function leer(clave, defecto) {
+        try {
+            const v = window.localStorage.getItem(clave);
+            return v === null ? defecto : v;
+        } catch (e) { return defecto; }
+    }
+    function escribir(clave, valor) {
+        try { window.localStorage.setItem(clave, valor); } catch (e) { /* sin almacenamiento */ }
+    }
+
+    /* ============================================================
+     * Estado y textos (ES / EN)
+     * ============================================================ */
+    const CLAVES = {
+        tema: 'eter_tema',
+        tam: 'eter_tam',
+        idioma: 'eter_idioma',
+        guardados: 'eter_guardados'
+    };
+    const estado = {
+        tema: leer(CLAVES.tema, 'claro'),
+        tam: leer(CLAVES.tam, 'mediano'),
+        idioma: leer(CLAVES.idioma, 'es')
+    };
+    if (['claro', 'oscuro', 'sepia'].indexOf(estado.tema) < 0) { estado.tema = 'claro'; }
+    if (['pequeno', 'mediano', 'grande'].indexOf(estado.tam) < 0) { estado.tam = 'mediano'; }
+    if (['es', 'en'].indexOf(estado.idioma) < 0) { estado.idioma = 'es'; }
+
+    const TEXTOS = {
+        es: {
+            ajustes: 'Ajustes de lectura',
+            tema: 'Tema de color',
+            claro: 'Claro',
+            oscuro: 'Oscuro',
+            sepia: 'Sepia',
+            tamano: 'Tamaño del texto',
+            pequeno: 'Pequeño',
+            mediano: 'Mediano',
+            grande: 'Grande',
+            idioma: 'Idioma',
+            buscar: 'Buscar',
+            buscarEtiqueta: 'Buscar artículos',
+            buscarAyuda: 'Título, texto o etiqueta',
+            etiquetas: 'Filtrar por etiqueta',
+            todas: 'Todas',
+            resultados: '{n} artículos encontrados',
+            resultado1: '1 artículo encontrado',
+            indice: 'Índice',
+            indiceArticulo: 'En este artículo',
+            indiceNav: 'Índice de artículos',
+            guardar: 'Guardar',
+            guardado: 'Guardado',
+            guardarAria: 'Guardar artículo: {t}',
+            quitarAria: 'Quitar de guardados: {t}',
+            avisoGuardado: 'Artículo guardado',
+            avisoQuitado: 'Artículo eliminado de guardados',
+            minLectura: '{n} min de lectura',
+            palabras: '{n} palabras',
+            por: 'Por',
+            leerMas: 'Leer artículo',
+            progreso: 'Progreso de lectura',
+            sinResultados: 'No hay artículos que coincidan con tu búsqueda.',
+            sinGuardados: 'Todavía no has guardado ningún artículo.',
+            explorar: 'Explorar artículos',
+            noEncontrado: 'No hemos encontrado este artículo.',
+            volver: 'Volver a la portada',
+            limpiar: 'Quitar filtros',
+            cargando: 'Cargando…',
+            herramientas: 'Herramientas de lectura'
+        },
+        en: {
+            ajustes: 'Reading settings',
+            tema: 'Colour theme',
+            claro: 'Light',
+            oscuro: 'Dark',
+            sepia: 'Sepia',
+            tamano: 'Text size',
+            pequeno: 'Small',
+            mediano: 'Medium',
+            grande: 'Large',
+            idioma: 'Language',
+            buscar: 'Search',
+            buscarEtiqueta: 'Search articles',
+            buscarAyuda: 'Title, text or tag',
+            etiquetas: 'Filter by tag',
+            todas: 'All',
+            resultados: '{n} articles found',
+            resultado1: '1 article found',
+            indice: 'Contents',
+            indiceArticulo: 'In this article',
+            indiceNav: 'Article index',
+            guardar: 'Save',
+            guardado: 'Saved',
+            guardarAria: 'Save article: {t}',
+            quitarAria: 'Remove from saved: {t}',
+            avisoGuardado: 'Article saved',
+            avisoQuitado: 'Article removed from saved',
+            minLectura: '{n} min read',
+            palabras: '{n} words',
+            por: 'By',
+            leerMas: 'Read article',
+            progreso: 'Reading progress',
+            sinResultados: 'No articles match your search.',
+            sinGuardados: 'You have not saved any articles yet.',
+            explorar: 'Browse articles',
+            noEncontrado: 'We could not find this article.',
+            volver: 'Back to the homepage',
+            limpiar: 'Clear filters',
+            cargando: 'Loading…',
+            herramientas: 'Reading tools'
+        }
+    };
+    function t(clave, vars) {
+        let s = (TEXTOS[estado.idioma] && TEXTOS[estado.idioma][clave]) || TEXTOS.es[clave] || clave;
+        Object.keys(vars || {}).forEach(function (k) { s = s.replace('{' + k + '}', vars[k]); });
+        return s;
+    }
+
+    // Nombres de sección y etiquetas
+    const SECCIONES = {
+        moda: { es: 'Moda', en: 'Fashion' },
+        belleza: { es: 'Belleza', en: 'Beauty' },
+        cultura: { es: 'Cultura', en: 'Culture' },
+        estiloVida: { es: 'Estilo de vida', en: 'Lifestyle' }
+    };
+    const ETIQUETAS_EN = {
+        tendencias: 'trends', sostenibilidad: 'sustainability', consejos: 'tips',
+        maquillaje: 'makeup', piel: 'skin', cine: 'film', libros: 'books',
+        bienestar: 'wellbeing', 'gastronomía': 'food'
+    };
+    const nombreSeccion = (id) => SECCIONES[id][estado.idioma];
+    const nombreEtiqueta = (e) => (estado.idioma === 'en' && ETIQUETAS_EN[e]) ? ETIQUETAS_EN[e] : e;
+    // El contenido de los artículos está en español
+    const langContenido = () => (estado.idioma === 'en' ? 'es' : false);
+
+    // Traducción de los textos estáticos ya existentes en el HTML
+    const ESTATICO_EN = {
+        'Moda': 'Fashion', 'Belleza': 'Beauty', 'Cultura': 'Culture',
+        'Estilo de vida': 'Lifestyle', 'Guardados': 'Saved',
+        'Suscribete': 'Subscribe', 'Secciones': 'Sections',
+        'Quiénes somos': 'About us', 'Contacto': 'Contact', 'Ayuda': 'Help',
+        'Preguntas frecuentes': 'FAQ', 'Política de privacidad': 'Privacy policy',
+        'Aviso legal': 'Legal notice', 'Más allá de lo visible.': 'Beyond the visible.',
+        'Novedades': 'What\u2019s new', 'Leer más': 'Read more',
+        'PaginaPrincipal': 'Home', 'Buscador': 'Search', 'Cuenta': 'Account',
+        'Suscripción': 'Subscription', 'Artículo': 'Article',
+        'BELLEZA': 'BEAUTY', 'MODA': 'FASHION', 'CULTURA': 'CULTURE',
+        'ESTILO DE VIDA': 'LIFESTYLE', 'BUSCADOR': 'SEARCH', 'CUENTA': 'ACCOUNT',
+        'SUSCRIPCIÓN': 'SUBSCRIPTION', 'GUARDADOS': 'SAVED'
+    };
+    function traducirEstatico() {
+        const sel = 'header *, .navegacion *, footer *, .ruta *, .pagina *, .novedades *, .destacado-texto *';
+        $$(sel).forEach(function (el) {
+            if (el.children.length > 0) { return; }
+            if (el.dataset.es === undefined) { el.dataset.es = el.textContent; }
+            const original = el.dataset.es.trim();
+            if (ESTATICO_EN[original] === undefined) { return; }
+            el.textContent = estado.idioma === 'en' ? ESTATICO_EN[original] : el.dataset.es;
+        });
+    }
+
+    /* ============================================================
+     * Aviso accesible (aria-live)
+     * ============================================================ */
+    let temporizadorAviso = null;
+    function anunciar(mensaje) {
+        let aviso = $('#aviso');
+        if (!aviso) {
+            aviso = crear('div', { id: 'aviso', class: 'aviso', role: 'status', 'aria-live': 'polite' });
+            document.body.append(aviso);
+        }
+        aviso.textContent = mensaje;
+        window.clearTimeout(temporizadorAviso);
+        temporizadorAviso = window.setTimeout(function () { aviso.textContent = ''; }, 3000);
+    }
+
+    /* ============================================================
+     * 1 y 2. Tema de color y tamaño de letra
+     * ============================================================ */
+    function aplicarTema() {
+        document.body.classList.remove('oscuro', 'sepia');
+        if (estado.tema !== 'claro') { document.body.classList.add(estado.tema); }
+    }
+    function aplicarTam() {
+        ['pequeno', 'mediano', 'grande'].forEach(function (x) {
+            document.body.classList.toggle('tam-' + x, x === estado.tam);
+        });
+    }
+    function actualizarControles() {
+        $$('[data-tema]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.tema === estado.tema));
+        });
+        $$('[data-tam]').forEach(function (b) {
+            b.setAttribute('aria-pressed', String(b.dataset.tam === estado.tam));
+        });
+        $$('select[data-idioma]').forEach(function (s) { s.value = estado.idioma; });
+        $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
+    }
+
+    function grupoBotones(clave, tituloClave, opciones, atributo) {
+        const botones = crear('div', { class: 'botones' });
+        opciones.forEach(function (op) {
+            const attrs = {
+                type: 'button',
+                class: 'btn-opcion',
+                'aria-pressed': 'false',
+                onclick: function () {
+                    estado[clave] = op;
+                    escribir(CLAVES[clave], op);
+                    aplicarTema();
+                    aplicarTam();
+                    actualizarControles();
+                    renderizarTodo();
+                }
+            };
+            attrs['data-' + atributo] = op;
+            botones.append(crear('button', attrs, crear('span', { 'data-t': op }, t(op))));
+        });
+        return crear('fieldset', { class: 'grupo-ajuste' },
+            crear('legend', { 'data-t': tituloClave }, t(tituloClave)), botones);
+    }
+
+    function grupoIdioma() {
+        const select = crear('select', {
+            id: 'selector-idioma' + Math.floor(Math.random() * 1e6),
+            'data-idioma': 'true',
+            onchange: function (e) {
+                estado.idioma = e.target.value;
+                escribir(CLAVES.idioma, estado.idioma);
+                document.documentElement.lang = estado.idioma;
+                actualizarControles();
+                traducirEstatico();
+                renderizarTodo();
+            }
+        },
+            crear('option', { value: 'es' }, 'ES \u2013 Español'),
+            crear('option', { value: 'en' }, 'EN \u2013 English'));
+        return crear('div', { class: 'grupo-ajuste' },
+            crear('label', { for: select.id, 'data-t': 'idioma', style: 'display:block;font-weight:bold;margin-bottom:8px' }, t('idioma')),
+            select);
+    }
+
+    function montarControles(contenedor, conIdioma) {
+        contenedor.append(
+            grupoBotones('tema', 'tema', ['claro', 'oscuro', 'sepia'], 'tema'),
+            grupoBotones('tam', 'tamano', ['pequeno', 'mediano', 'grande'], 'tam')
+        );
+        if (conIdioma) { contenedor.append(grupoIdioma()); }
+    }
+
+    // Panel de ajustes: se abre con el icono de menú de la cabecera
+    function montarPanelAjustes() {
+        const panel = $('#panel-ajustes');
+        const boton = $('#boton-ajustes');
+        if (!panel || !boton) { return; }
+        montarControles(panel, true);
+        boton.addEventListener('click', function () {
+            const abrir = panel.hidden;
+            panel.hidden = !abrir;
+            boton.setAttribute('aria-expanded', String(abrir));
+        });
+        document.addEventListener('keydown', function (e) {
+            if (e.key === 'Escape' && !panel.hidden) {
+                panel.hidden = true;
+                boton.setAttribute('aria-expanded', 'false');
+                boton.focus();
+            }
+        });
+    }
+
+    /* ============================================================
+     * 3. Barra de progreso de lectura
+     * ============================================================ */
+    function montarProgreso() {
+        const cont = $('.progreso');
+        const barra = $('.progreso-barra');
+        if (!cont || !barra) { return; }
+        let pendiente = false;
+
+        function calcular() {
+            pendiente = false;
+            const y = window.scrollY || document.documentElement.scrollTop;
+            const articulo = $('#articulo');
+            let inicio = 0;
+            let fin = document.documentElement.scrollHeight - window.innerHeight;
+            if (articulo) {
+                const r = articulo.getBoundingClientRect();
+                inicio = 0;
+                fin = y + r.bottom - window.innerHeight;
+            }
+            let p = fin > inicio ? (y - inicio) / (fin - inicio) : 1;
+            p = Math.max(0, Math.min(1, p));
+            barra.style.transform = 'scaleX(' + p + ')';
+            cont.setAttribute('aria-valuenow', String(Math.round(p * 100)));
+        }
+        function pedir() {
+            if (!pendiente) { pendiente = true; window.requestAnimationFrame(calcular); }
+        }
+        window.addEventListener('scroll', pedir, { passive: true });
+        window.addEventListener('resize', pedir);
+        calcular();
+        document.addEventListener('contenido-renderizado', pedir);
+    }
+
+    /* ============================================================
+     * 4. Tiempo de lectura (200 palabras por minuto)
+     * ============================================================ */
+    const PALABRAS_POR_MINUTO = 200;
+    function contarPalabras(texto) {
+        const p = texto.trim().split(/\s+/).filter(Boolean);
+        return p.length;
+    }
+    function minutosLectura(palabras) {
+        return Math.max(1, Math.ceil(palabras / PALABRAS_POR_MINUTO));
+    }
+    function textoArticulo(a) {
+        return [a.titulo, a.resumen].concat(a.secciones.map(function (s) {
+            return s.titulo + ' ' + s.parrafos.join(' ');
+        })).join(' ');
+    }
+    function textoCuerpo(a) {
+        return a.secciones.map(function (s) { return s.titulo + ' ' + s.parrafos.join(' '); }).join(' ');
+    }
+    function textoMeta(palabras) {
+        return t('minLectura', { n: minutosLectura(palabras) }) + ' \u00b7 ' + t('palabras', { n: palabras });
+    }
+
+    /* ============================================================
+     * 5. Guardar artículos
+     * ============================================================ */
+    function leerGuardados() {
+        try {
+            const ids = JSON.parse(leer(CLAVES.guardados, '[]'));
+            return Array.isArray(ids) ? ids.filter(function (id) {
+                return ARTICULOS.some(function (a) { return a.id === id; });
+            }) : [];
+        } catch (e) { return []; }
+    }
+    const estaGuardado = (id) => leerGuardados().indexOf(id) >= 0;
+    function alternarGuardado(id) {
+        let ids = leerGuardados();
+        if (ids.indexOf(id) >= 0) {
+            ids = ids.filter(function (x) { return x !== id; });
+            anunciar(t('avisoQuitado'));
+        } else {
+            ids.push(id);
+            anunciar(t('avisoGuardado'));
+        }
+        escribir(CLAVES.guardados, JSON.stringify(ids));
+        actualizarBotonesGuardar();
+        document.dispatchEvent(new CustomEvent('guardados-cambiados'));
+    }
+    function crearBotonGuardar(a) {
+        const b = crear('button', {
+            type: 'button',
+            class: 'btn-guardar',
+            'data-id': a.id,
+            onclick: function () { alternarGuardado(a.id); }
+        });
+        pintarBotonGuardar(b);
+        return b;
+    }
+    function pintarBotonGuardar(b) {
+        const a = ARTICULOS.find(function (x) { return x.id === b.dataset.id; });
+        const guardado = estaGuardado(b.dataset.id);
+        b.setAttribute('aria-pressed', String(guardado));
+        b.setAttribute('aria-label', t(guardado ? 'quitarAria' : 'guardarAria', { t: a.titulo }));
+        b.textContent = (guardado ? '\u2605 ' : '\u2606 ') + t(guardado ? 'guardado' : 'guardar');
+    }
+    function actualizarBotonesGuardar() {
+        $$('.btn-guardar').forEach(pintarBotonGuardar);
+    }
+
+    /* ============================================================
+     * 8. Resaltado de coincidencias del buscador
+     * ============================================================ */
+    function terminosDe(q) {
+        return normalizar(q).split(/\s+/).filter(Boolean);
+    }
+    function resaltar(raiz, terminos) {
+        if (!terminos.length) { return; }
+        const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
+            acceptNode: function (n) {
+                return n.parentElement && !n.parentElement.closest('mark, script, style')
+                    ? NodeFilter.FILTER_ACCEPT : NodeFilter.FILTER_REJECT;
+            }
+        });
+        const nodos = [];
+        while (walker.nextNode()) { nodos.push(walker.currentNode); }
+        nodos.forEach(function (nodo) {
+            const txt = nodo.nodeValue;
+            const norm = normalizar(txt);
+            if (norm.length !== txt.length) { return; }
+            const rangos = [];
+            terminos.forEach(function (w) {
+                let i = norm.indexOf(w);
+                while (i !== -1) { rangos.push([i, i + w.length]); i = norm.indexOf(w, i + w.length); }
+            });
+            if (!rangos.length) { return; }
+            rangos.sort(function (x, y) { return x[0] - y[0]; });
+            const unidos = [];
+            rangos.forEach(function (r) {
+                const ultimo = unidos[unidos.length - 1];
+                if (ultimo && r[0] <= ultimo[1]) { ultimo[1] = Math.max(ultimo[1], r[1]); }
+                else { unidos.push([r[0], r[1]]); }
+            });
+            const frag = document.createDocumentFragment();
+            let pos = 0;
+            unidos.forEach(function (r) {
+                if (r[0] > pos) { frag.append(txt.slice(pos, r[0])); }
+                frag.append(crear('mark', null, txt.slice(r[0], r[1])));
+                pos = r[1];
+            });
+            if (pos < txt.length) { frag.append(txt.slice(pos)); }
+            nodo.replaceWith(frag);
+        });
+    }
+
+    /* ============================================================
+     * Índice interactivo (con resalte del elemento visible)
+     * ============================================================ */
+    let observador = null;
+    function observarIndice(enlaces, destinos) {
+        if (observador) { observador.disconnect(); observador = null; }
+        if (!('IntersectionObserver' in window) || !destinos.length) { return; }
+        const visibles = new Set();
+        observador = new IntersectionObserver(function (entradas) {
+            entradas.forEach(function (e) {
+                if (e.isIntersecting) { visibles.add(e.target.id); } else { visibles.delete(e.target.id); }
+            });
+            let actual = null;
+            for (let i = 0; i < destinos.length; i++) {
+                if (visibles.has(destinos[i].id)) { actual = destinos[i].id; break; }
+            }
+            enlaces.forEach(function (a) {
+                if (actual && a.getAttribute('href') === '#' + actual) { a.setAttribute('aria-current', 'true'); }
+                else { a.removeAttribute('aria-current'); }
+            });
+        }, { rootMargin: '-100px 0px -55% 0px' });
+        destinos.forEach(function (d) { observador.observe(d); });
+    }
+    function abrirDetallesSegunAncho(detalles) {
+        detalles.open = window.matchMedia('(min-width: 801px)').matches;
+    }
+
+    /* ============================================================
+     * Listados (portada, secciones, buscador, guardados)
+     * 6. Filtro por etiquetas  7. Índice  8. Buscador
+     * ============================================================ */
+    function montarListado(raiz) {
+        const seccion = raiz.dataset.seccion || null;
+        const soloGuardados = raiz.dataset.guardados === 'true';
+        const params = new URLSearchParams(window.location.search);
+        const filtro = { q: params.get('q') || '', etiqueta: params.get('etiqueta') || '' };
+        const conBuscador = raiz.dataset.buscador !== 'false';
+
+        const formBuscar = crear('form', { class: 'buscador-form', role: 'search' });
+        const entrada = crear('input', { type: 'search', id: 'q-' + (seccion || (soloGuardados ? 'guardados' : 'todos')), name: 'q', autocomplete: 'off' });
+        entrada.value = filtro.q;
+        const etiquetaEntrada = crear('label', { for: entrada.id });
+        const botonBuscar = crear('button', { type: 'submit', class: 'btn-secundario' });
+        const botonLimpiar = crear('button', { type: 'button', class: 'btn-secundario' });
+        formBuscar.append(crear('div', { class: 'campo' }, etiquetaEntrada, entrada), botonBuscar, botonLimpiar);
+
+        const zonaEtiquetas = crear('fieldset', { class: 'filtro-etiquetas' });
+        const contador = crear('p', { class: 'contador', role: 'status', 'aria-live': 'polite' });
+        const lista = crear('div', { class: 'lista-tarjetas' });
+        const indice = crear('aside', { class: 'indice-lateral' });
+        const cuerpo = crear('div', { class: 'listado-cuerpo' }, crear('div', null, contador, lista), indice);
+
+        const filtros = crear('div', { class: 'filtros' });
+        if (conBuscador) { filtros.append(formBuscar); }
+        filtros.append(zonaEtiquetas);
+        raiz.replaceChildren(filtros, cuerpo);
+
+        function base() {
+            let datos = ARTICULOS.slice();
+            if (seccion) { datos = datos.filter(function (a) { return a.seccion === seccion; }); }
+            if (soloGuardados) {
+                const ids = leerGuardados();
+                datos = datos.filter(function (a) { return ids.indexOf(a.id) >= 0; });
+            }
+            return datos.sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
+        }
+
+        function coincide(a, terminos) {
+            const pajar = normalizar(textoArticulo(a) + ' ' + a.etiquetas.join(' ') + ' ' +
+                a.etiquetas.map(nombreEtiqueta).join(' ') + ' ' + a.autor + ' ' + nombreSeccion(a.seccion));
+            return terminos.every(function (w) { return pajar.indexOf(w) >= 0; });
+        }
+
+        function sincronizarURL() {
+            const p = new URLSearchParams();
+            if (filtro.q) { p.set('q', filtro.q); }
+            if (filtro.etiqueta) { p.set('etiqueta', filtro.etiqueta); }
+            const qs = p.toString();
+            try {
+                window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
+            } catch (e) { /* ignorar */ }
+        }
+
+        function pintarEtiquetas(datos) {
+            const todas = [];
+            datos.forEach(function (a) {
+                a.etiquetas.forEach(function (e) { if (todas.indexOf(e) < 0) { todas.push(e); } });
+            });
+            todas.sort();
+            if (filtro.etiqueta && todas.indexOf(filtro.etiqueta) < 0) { filtro.etiqueta = ''; }
+            const ul = crear('ul', { class: 'lista-etiquetas' });
+            const crearChip = function (valor, texto) {
+                return crear('li', null, crear('button', {
+                    type: 'button',
+                    class: 'etiqueta',
+                    'aria-pressed': String(filtro.etiqueta === valor),
+                    onclick: function () { fijarEtiqueta(valor); }
+                }, texto));
+            };
+            ul.append(crearChip('', t('todas')));
+            todas.forEach(function (e) { ul.append(crearChip(e, '#' + nombreEtiqueta(e))); });
+            zonaEtiquetas.replaceChildren(crear('legend', null, t('etiquetas')), ul);
+        }
+
+        function fijarEtiqueta(valor) {
+            filtro.etiqueta = (filtro.etiqueta === valor) ? '' : valor;
+            sincronizarURL();
+            pintar();
+        }
+
+        function crearTarjeta(a) {
+            const palabras = contarPalabras(textoArticulo(a));
+            const lc = langContenido();
+            const enlace = './articulo.html?id=' + encodeURIComponent(a.id) +
+                (filtro.q ? '&q=' + encodeURIComponent(filtro.q) : '');
+            const etiquetas = crear('ul', { class: 'lista-etiquetas' });
+            a.etiquetas.forEach(function (e) {
+                etiquetas.append(crear('li', null, crear('button', {
+                    type: 'button',
+                    class: 'etiqueta',
+                    'aria-pressed': String(filtro.etiqueta === e),
+                    onclick: function () { fijarEtiqueta(e); }
+                }, '#' + nombreEtiqueta(e))));
+            });
+            const tarjeta = crear('article', { class: 'tarjeta', id: 'art-' + a.id },
+                crear('p', { class: 'categoria' }, nombreSeccion(a.seccion)),
+                crear('h2', { class: 'tarjeta-titulo', lang: lc }, crear('a', { href: enlace }, a.titulo)),
+                crear('p', { class: 'tarjeta-resumen', lang: lc }, a.resumen),
+                crear('p', { class: 'meta' }, textoMeta(palabras)),
+                etiquetas,
+                crearBotonGuardar(a));
+            resaltar($('.tarjeta-titulo', tarjeta), terminosDe(filtro.q));
+            resaltar($('.tarjeta-resumen', tarjeta), terminosDe(filtro.q));
+            return tarjeta;
+        }
+
+        function pintar() {
+            const datosBase = base();
+            pintarEtiquetas(datosBase);
+            etiquetaEntrada.textContent = t('buscarEtiqueta');
+            entrada.setAttribute('placeholder', t('buscarAyuda'));
+            botonBuscar.textContent = t('buscar');
+            botonLimpiar.textContent = t('limpiar');
+
+            const terminos = terminosDe(filtro.q);
+            const visibles = datosBase.filter(function (a) {
+                return (!filtro.etiqueta || a.etiquetas.indexOf(filtro.etiqueta) >= 0) && coincide(a, terminos);
+            });
+
+            contador.textContent = visibles.length === 1 ? t('resultado1') : t('resultados', { n: visibles.length });
+            lista.replaceChildren();
+            if (!visibles.length) {
+                let mensaje;
+                if (soloGuardados && !datosBase.length) {
+                    mensaje = crear('div', { class: 'vacio' },
+                        crear('p', null, t('sinGuardados')),
+                        crear('a', { href: './Principal.html' }, t('explorar')));
+                } else {
+                    mensaje = crear('div', { class: 'vacio' }, crear('p', null, t('sinResultados')));
+                }
+                lista.append(mensaje);
+            } else {
+                visibles.forEach(function (a) { lista.append(crearTarjeta(a)); });
+            }
+
+            // Índice automático generado a partir de los artículos visibles
+            const ol = crear('ol');
+            const enlaces = [];
+            visibles.forEach(function (a) {
+                const enlace = crear('a', { href: '#art-' + a.id, lang: langContenido() }, a.titulo);
+                enlaces.push(enlace);
+                ol.append(crear('li', null, enlace));
+            });
+            const detalles = crear('details', { class: 'indice' },
+                crear('summary', null, t('indice')),
+                crear('nav', { 'aria-label': t('indiceNav') }, ol));
+            indice.replaceChildren(detalles);
+            indice.hidden = !visibles.length;
+            abrirDetallesSegunAncho(detalles);
+            observarIndice(enlaces, $$('.tarjeta', lista));
+            document.dispatchEvent(new CustomEvent('contenido-renderizado'));
+        }
+
+        formBuscar.addEventListener('submit', function (e) {
+            e.preventDefault();
+            filtro.q = entrada.value.trim();
+            sincronizarURL();
+            pintar();
+        });
+        entrada.addEventListener('input', function () {
+            filtro.q = entrada.value.trim();
+            sincronizarURL();
+            pintar();
+        });
+        botonLimpiar.addEventListener('click', function () {
+            filtro.q = '';
+            filtro.etiqueta = '';
+            entrada.value = '';
+            sincronizarURL();
+            pintar();
+            entrada.focus();
+        });
+        document.addEventListener('guardados-cambiados', function () {
+            if (soloGuardados) { pintar(); }
+        });
+
+        raiz._repintar = pintar;
+        pintar();
+        if (raiz.dataset.enfocar === 'true') { entrada.focus(); }
+    }
+
+    /* ============================================================
+     * Página de artículo
+     * ============================================================ */
+    function montarArticulo(raiz) {
+        const params = new URLSearchParams(window.location.search);
+        const a = ARTICULOS.find(function (x) { return x.id === params.get('id'); });
+        const cuerpo = $('#art-cuerpo', raiz);
+        const lc = langContenido();
+        if (!a) {
+            $('#art-titulo', raiz).textContent = t('noEncontrado');
+            cuerpo.replaceChildren(crear('p', null, crear('a', { href: './Principal.html' }, t('volver'))));
+            return;
+        }
+        document.title = 'ÉTER - ' + a.titulo;
+
+        $('#art-categoria', raiz).textContent = nombreSeccion(a.seccion);
+        const titulo = $('#art-titulo', raiz);
+        titulo.textContent = a.titulo;
+        if (lc) { titulo.setAttribute('lang', lc); } else { titulo.removeAttribute('lang'); }
+        const resumen = $('#art-resumen', raiz);
+        resumen.textContent = a.resumen;
+        if (lc) { resumen.setAttribute('lang', lc); } else { resumen.removeAttribute('lang'); }
+
+        // Cuerpo del artículo
+        const fechaTxt = new Date(a.fecha + 'T00:00:00').toLocaleDateString(estado.idioma === 'en' ? 'en-GB' : 'es-ES',
+            { year: 'numeric', month: 'long', day: 'numeric' });
+        cuerpo.replaceChildren();
+        if (lc) { cuerpo.setAttribute('lang', lc); } else { cuerpo.removeAttribute('lang'); }
+        a.secciones.forEach(function (s, i) {
+            cuerpo.append(crear('h2', { id: 'sec-' + (i + 1) }, s.titulo));
+            s.parrafos.forEach(function (p) { cuerpo.append(crear('p', null, p)); });
+        });
+
+        // 4. Tiempo de lectura calculado dinámicamente sobre el texto mostrado
+        const palabras = contarPalabras(cuerpo.textContent);
+        $('#art-meta', raiz).textContent = t('por') + ' ' + a.autor + ' \u00b7 ' + fechaTxt + ' \u00b7 ' + textoMeta(palabras);
+
+        // Etiquetas (enlazan al buscador filtrado)
+        const etiquetas = $('#art-etiquetas', raiz);
+        etiquetas.replaceChildren();
+        a.etiquetas.forEach(function (e) {
+            etiquetas.append(crear('li', null, crear('button', {
+                type: 'button',
+                class: 'etiqueta',
+                'aria-pressed': 'false',
+                onclick: function () { window.location.href = './buscador.html?etiqueta=' + encodeURIComponent(e); }
+            }, '#' + nombreEtiqueta(e))));
+        });
+
+        // 5. Guardar
+        $('#art-acciones', raiz).replaceChildren(crearBotonGuardar(a));
+
+        // 7. Índice automático con los subtítulos (h2)
+        const ol = $('#art-indice');
+        ol.replaceChildren();
+        const enlaces = [];
+        $$('h2', cuerpo).forEach(function (h) {
+            const enlace = crear('a', { href: '#' + h.id }, h.textContent);
+            enlaces.push(enlace);
+            ol.append(crear('li', null, enlace));
+        });
+        $('#art-indice-titulo').textContent = t('indiceArticulo');
+        const detalles = $('#art-detalles');
+        abrirDetallesSegunAncho(detalles);
+        observarIndice(enlaces, $$('h2', cuerpo));
+
+        // 8. Resaltar la búsqueda que trajo al lector
+        resaltar(cuerpo, terminosDe(params.get('q') || ''));
+        if (lc) { $('#art-indice').setAttribute('lang', lc); } else { $('#art-indice').removeAttribute('lang'); }
+
+        $('#herramientas-lectura').setAttribute('aria-label', t('herramientas'));
+        document.dispatchEvent(new CustomEvent('contenido-renderizado'));
+    }
+
+    /* ============================================================
+     * Inicio
+     * ============================================================ */
+    function renderizarTodo() {
+        $$('.listado').forEach(function (l) { if (l._repintar) { l._repintar(); } });
+        const art = $('#articulo');
+        if (art) { montarArticulo(art); }
+        actualizarBotonesGuardar();
+        $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
+        const barra = $('.progreso');
+        if (barra) { barra.setAttribute('aria-label', t('progreso')); }
+    }
+
+    function iniciar() {
+        document.documentElement.lang = estado.idioma;
+        aplicarTema();
+        aplicarTam();
+        montarPanelAjustes();
+        const herr = $('#herramientas-lectura');
+        if (herr) { montarControles(herr, false); }
+        actualizarControles();
+        traducirEstatico();
+        $$('.listado').forEach(montarListado);
+        const art = $('#articulo');
+        if (art) { montarArticulo(art); }
+        montarProgreso();
+        const barra = $('.progreso');
+        if (barra) { barra.setAttribute('aria-label', t('progreso')); }
+    }
+
+    iniciar();
+})();
