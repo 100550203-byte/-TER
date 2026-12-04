@@ -1,260 +1,420 @@
-/*
- * ÉTER - Datos de los artículos
- * Cada artículo tiene: id, sección, título, resumen, autor, fecha,
- * etiquetas y secciones de contenido (subtítulo + párrafos).
- * El resto de la web (listados, buscador, guardados, índice, tiempo de
- * lectura...) se genera a partir de este array desde Principal.js.
- */
+/* ARTÍCULOS DE LA REVISTA ÉTER */
+
 const ARTICULOS = [
-    {
-        id: 'maquillaje-monocromo',
-        seccion: 'belleza',
-        titulo: 'Un solo color para todo el rostro: el maquillaje monocromo',
-        resumen: 'Labios, mejillas y párpados en la misma gama: la tendencia que simplifica el neceser y da un acabado fresco.',
-        autor: 'Redacción ÉTER',
-        fecha: '2026-11-27',
-        etiquetas: ['maquillaje', 'tendencias'],
-        secciones: [
-            {
-                titulo: 'Menos productos, más armonía',
-                parrafos: [
-                    'El maquillaje monocromo propone elegir un único tono y repetirlo en varias zonas del rostro. Como apuntábamos en nuestra entrevista de portada con el maquillador Roberto Siguero, se trata de una tendencia que se ha consolidado en los últimos años por su resultado fresco y dinámico.',
-                    'La clave está en la coherencia: un mismo pigmento aplicado en labios, mejillas y párpados crea una sensación de unidad que favorece a casi cualquier tono de piel.'
-                ]
-            },
-            {
-                titulo: 'Cómo elegir el color',
-                parrafos: [
-                    'Los tonos melocotón, rosa y terracota son los más fáciles de llevar. Conviene probar el producto sobre la mejilla y a la luz natural antes de decidirse, ya que el mismo color puede verse muy distinto bajo una luz artificial.',
-                    'Para pieles muy claras funcionan mejor las versiones suaves y translúcidas. En pieles más oscuras, los tonos ciruela, cobre y coral aportan profundidad sin endurecer las facciones.'
-                ]
-            },
-            {
-                titulo: 'Productos que lo hacen posible',
-                parrafos: [
-                    'Los productos multiuso en crema o en barra son los grandes aliados de esta técnica: se extienden con los dedos, se difuminan en segundos y evitan cargar la piel con demasiadas capas.',
-                    'Para que dure todo el día, basta con sellar el color con un poco de polvo translúcido en las zonas donde más se mueve el maquillaje, como los párpados y el contorno de los labios.'
-                ]
-            }
-        ]
-    },
-    {
-        id: 'piel-invierno',
-        seccion: 'belleza',
-        titulo: 'Piel en invierno: una rutina sencilla que sí funciona',
-        resumen: 'El frío y la calefacción resecan la piel. Tres pasos básicos para mantenerla cómoda y luminosa hasta primavera.',
-        autor: 'Lucía Marín',
-        fecha: '2026-11-25',
-        etiquetas: ['piel', 'consejos'],
-        secciones: [
-            {
-                titulo: 'Limpiar sin agredir',
-                parrafos: [
-                    'En invierno la barrera cutánea sufre más. Los limpiadores muy espumosos arrastran los lípidos naturales de la piel, por lo que conviene cambiarlos por texturas en leche, bálsamo o gel suave.',
-                    'El agua muy caliente también reseca. Lavar el rostro con agua tibia y secarlo a toquecitos, sin frotar, ya marca una diferencia visible en pocos días.'
-                ]
-            },
-            {
-                titulo: 'Hidratar y nutrir',
-                parrafos: [
-                    'Hidratar y nutrir no es lo mismo. Los sérums con ácido hialurónico aportan agua, pero necesitan una crema que la selle. Ceramidas, escualano y manteca de karité ayudan a reforzar esa barrera.',
-                    'Los labios y el contorno de ojos merecen productos propios, porque su piel es más fina y pierde humedad con mayor rapidez.'
-                ]
-            },
-            {
-                titulo: 'No olvidar el protector solar',
-                parrafos: [
-                    'Aunque el sol parezca débil, la radiación ultravioleta sigue presente. Un protector de amplio espectro por las mañanas es el gesto que más envejecimiento previene durante todo el año.',
-                    'Si la piel se vuelve muy sensible, es mejor simplificar la rutina y consultar con un dermatólogo antes de añadir nuevos activos.'
-                ]
-            }
-        ]
-    },
+
+    /* ==================================
+       MODA
+       ================================== */
+
     {
         id: 'sastreria-oversize',
         seccion: 'moda',
-        titulo: 'La sastrería se relaja: vuelve la americana oversize',
-        resumen: 'Hombros marcados, corte generoso y mucha versatilidad: la prenda que ya domina los armarios de esta temporada.',
-        autor: 'Daniel Ortega',
-        fecha: '2026-11-28',
+        titulo: 'La elegancia de la sastrería oversize',
+        imagen: './imagenes/moda1.jpg',
+        alt: 'Americana oversize de color gris',
+        resumen: 'Americanas amplias, pantalones fluidos y nuevas proporciones: una manera de vestir con libertad sin renunciar a la elegancia.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-12-03',
         etiquetas: ['tendencias', 'consejos'],
         secciones: [
             {
-                titulo: 'Del armario de ellos al de todos',
+                titulo: 'El equilibrio de las proporciones',
                 parrafos: [
-                    'La americana de corte amplio ha dejado de ser una prenda formal para convertirse en un básico de uso diario. Su silueta cómoda y estructurada transmite seguridad sin renunciar a la comodidad.',
-                    'Las pasarelas de esta temporada la han reinterpretado en lanas ligeras, tweeds suaves y tejidos reciclados, con hombreras discretas y largos que superan la cadera.'
+                    'Una americana de hombros amplios puede transformar un conjunto sencillo. La gracia de la sastrería oversize está en encontrar un equilibrio entre el volumen de la prenda y el resto de la silueta.',
+                    'Combinar una chaqueta holgada con un pantalón recto o una camiseta ajustada permite crear contraste sin perder comodidad.'
                 ]
             },
             {
-                titulo: 'Cómo combinarla',
+                titulo: 'Una paleta que funciona',
                 parrafos: [
-                    'El truco está en equilibrar volúmenes. Si la americana es amplia, conviene llevar debajo prendas ajustadas o rectas, como una camiseta blanca, un jersey fino de cuello alto o unos vaqueros de pierna recta.',
-                    'Para un look de oficina, basta con sumar un pantalón de pinzas y mocasines. Para uno más informal, zapatillas blancas y una camiseta básica resuelven el conjunto en un minuto.'
+                    'El gris, el negro y el marrón ofrecen una base versátil para experimentar con distintos tejidos. Una camisa blanca o un accesorio de color intenso pueden romper la uniformidad del conjunto.'
                 ]
             },
             {
-                titulo: 'Dónde merece la pena invertir',
+                titulo: 'Del trabajo al fin de semana',
                 parrafos: [
-                    'Al tratarse de una prenda que se usa durante años, vale la pena fijarse en el tejido y las costuras. La lana fría y las mezclas con algo de elastano mantienen mejor la forma.',
-                    'Probar la americana con el brazo levantado es una buena prueba: si la manga sube demasiado o tira de los hombros, no es la talla adecuada.'
+                    'La misma americana puede acompañar unos mocasines durante el día y unas zapatillas el sábado. Cambiar los complementos permite aprovechar una prenda en situaciones muy diferentes.'
                 ]
             }
         ]
     },
+
     {
         id: 'moda-circular',
         seccion: 'moda',
-        titulo: 'Moda circular: segunda mano sin renunciar al estilo',
-        resumen: 'Comprar prendas de segunda mano es cada vez más fácil. Guía práctica para encontrar piezas únicas y cuidar el planeta.',
-        autor: 'Marta Esteban',
-        fecha: '2026-11-22',
+        titulo: 'Moda circular: vestir mejor comprando menos',
+        imagen: './imagenes/moda2.jpg',
+        alt: 'Persona usando ropa de segunda mano',
+        resumen: 'Descubre cómo dar una segunda vida a tu ropa y construir un armario más consciente, personal y duradero.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-11-29',
         etiquetas: ['sostenibilidad', 'consejos'],
         secciones: [
             {
-                titulo: 'Por qué la segunda mano ya no es una alternativa',
+                titulo: 'Redescubrir el armario',
                 parrafos: [
-                    'La industria textil es una de las que más recursos consume. Dar una segunda vida a la ropa reduce residuos y emisiones, y además permite acceder a piezas de calidad a precios más ajustados.',
-                    'Mercadillos, tiendas vintage y plataformas digitales ofrecen hoy un catálogo amplísimo, con prendas de firma y diseños que ya no se fabrican.'
+                    'Antes de comprar una prenda nueva, merece la pena revisar lo que ya tenemos. Una camisa olvidada puede adquirir otro carácter al combinarla con un cinturón, una falda o una chaqueta diferente.',
+                    'Fotografiar los conjuntos que más nos gustan ayuda a recordar combinaciones y reduce la sensación de no tener nada que ponerse.'
                 ]
             },
             {
-                titulo: 'Cómo comprar con criterio',
+                titulo: 'La segunda mano como alternativa',
                 parrafos: [
-                    'Antes de comprar, conviene revisar etiquetas, forros y costuras. Los tejidos naturales como la lana, el lino y el algodón suelen envejecer mejor que los sintéticos de baja calidad.',
-                    'Una regla útil: si no se puede combinar con al menos tres prendas que ya se tienen, probablemente no sea una buena compra.'
+                    'Las tiendas de segunda mano permiten descubrir piezas que no siempre aparecen en las colecciones actuales. Revisar las costuras, las manchas y el estado del tejido ayuda a elegir prendas que todavía puedan acompañarnos durante mucho tiempo.'
                 ]
             },
             {
-                titulo: 'Cuidar para que dure',
+                titulo: 'Cuidar antes de sustituir',
                 parrafos: [
-                    'Lavar a baja temperatura, evitar la secadora y arreglar los pequeños desperfectos a tiempo alarga la vida de cualquier prenda. Un buen arreglo en una sastrería cuesta mucho menos que reemplazar la pieza.'
+                    'Reparar un botón, ajustar un bajo o seguir las instrucciones de lavado son pequeños gestos que pueden prolongar la vida de la ropa. La sostenibilidad también empieza en esos hábitos cotidianos.'
                 ]
             }
         ]
     },
+
+    {
+        id: 'colores-invierno',
+        seccion: 'moda',
+        titulo: 'Burdeos, chocolate y gris: una paleta para el invierno',
+        imagen: './imagenes/moda3.jpg',
+        alt: 'Persona usando ropa de invierno en tonos oscuros',
+        resumen: 'Tres colores, múltiples combinaciones y una invitación a explorar las texturas de la temporada fría.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-12-01',
+        etiquetas: ['tendencias', 'consejos'],
+        secciones: [
+            {
+                titulo: 'El burdeos como protagonista',
+                parrafos: [
+                    'Un bolso burdeos o un jersey de punto en este tono aporta profundidad a un conjunto neutro. Es una alternativa interesante al negro cuando buscamos un detalle expresivo sin utilizar colores demasiado brillantes.'
+                ]
+            },
+            {
+                titulo: 'La calidez del chocolate',
+                parrafos: [
+                    'El marrón chocolate combina especialmente bien con prendas de color crema y beige. Los acabados de ante, lana o pana ofrecen distintas maneras de incorporar esa sensación de calidez a un mismo conjunto.'
+                ]
+            },
+            {
+                titulo: 'El gris como punto de unión',
+                parrafos: [
+                    'Un abrigo gris permite reunir las otras dos tonalidades sin competir con ellas. Para quienes prefieren una estética minimalista, combinar diferentes intensidades de gris también crea un conjunto interesante sin necesidad de estampados.',
+                    'Más que seguir una regla, se trata de descubrir qué colores nos hacen sentir cómodos y representan mejor nuestro estilo.'
+                ]
+            }
+        ]
+    },
+
+
+    /* ==================================
+       BELLEZA
+       ================================== */
+
+    {
+        id: 'maquillaje-monocromo',
+        seccion: 'belleza',
+        titulo: 'Maquillaje monocromo: un color, infinitas posibilidades',
+        imagen: './imagenes/belleza1.jpg',
+        alt: 'Persona aplicando maquillaje monocromo',
+        resumen: 'Una propuesta sencilla para armonizar labios, mejillas y párpados con una misma familia de colores.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-12-04',
+        etiquetas: ['maquillaje', 'tendencias', 'consejos'],
+        secciones: [
+            {
+                titulo: 'La belleza de la sencillez',
+                parrafos: [
+                    'El maquillaje monocromo parte de una idea muy simple: repetir una familia de tonos en distintas zonas del rostro. Un rosa suave, un melocotón o un terracota pueden convertirse en el hilo conductor de todo el maquillaje.',
+                    'No es necesario que todos los productos tengan exactamente el mismo color. Las pequeñas diferencias de intensidad aportan profundidad y mantienen la armonía visual.'
+                ]
+            },
+            {
+                titulo: 'Jugar con los acabados',
+                parrafos: [
+                    'Un colorete en crema, una sombra satinada y un labial mate pueden compartir tonalidad y ofrecer resultados diferentes. Conviene utilizar cada cosmético únicamente en las zonas para las que está formulado, especialmente alrededor de los ojos.'
+                ]
+            },
+            {
+                titulo: 'Un maquillaje para cada ocasión',
+                parrafos: [
+                    'Durante el día podemos elegir colores suaves y difuminados. Para una ocasión especial, intensificar el labial o añadir un acabado luminoso permite reinterpretar la misma idea sin empezar de cero.'
+                ]
+            }
+        ]
+    },
+
+    {
+        id: 'piel-invierno',
+        seccion: 'belleza',
+        titulo: 'El ritual de belleza que acompaña al invierno',
+        imagen: './imagenes/belleza2.jpg',
+        alt: 'Persona cuidando su piel en invierno',
+        resumen: 'Menos pasos y más atención a los pequeños hábitos de cuidado personal durante los meses fríos.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-11-30',
+        etiquetas: ['piel', 'bienestar', 'consejos'],
+        secciones: [
+            {
+                titulo: 'Simplificar la rutina',
+                parrafos: [
+                    'El invierno invita a revisar los productos que utilizamos a diario. En lugar de llenar el baño de novedades, podemos prestar atención a cómo responde nuestra piel a una limpieza suave y a una crema hidratante adecuada.',
+                    'Lavarse con agua tibia y evitar frotar con fuerza son pequeños hábitos que ayudan a mantener una rutina confortable.'
+                ]
+            },
+            {
+                titulo: 'Un neceser más práctico',
+                parrafos: [
+                    'Organizar los productos por frecuencia de uso permite ahorrar tiempo cada mañana. Un bálsamo labial, una crema de manos y los cosméticos habituales pueden formar un pequeño neceser para llevar fuera de casa.'
+                ]
+            },
+            {
+                titulo: 'Escuchar las necesidades de la piel',
+                parrafos: [
+                    'No todas las pieles necesitan lo mismo. La constancia y la tolerancia de los productos importan más que acumular pasos. La protección solar sigue siendo relevante en invierno; si aparece una irritación persistente, conviene consultar a un profesional sanitario.'
+                ]
+            }
+        ]
+    },
+
+    {
+        id: 'maquillaje-natural',
+        seccion: 'belleza',
+        titulo: 'Menos es más: el arte del maquillaje natural',
+        imagen: './imagenes/belleza3.jpg',
+        alt: 'Persona usando maquillaje natural',
+        resumen: 'Texturas ligeras, tonos suaves y pequeños detalles para crear un maquillaje cotidiano con personalidad.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-11-26',
+        etiquetas: ['maquillaje', 'piel', 'consejos'],
+        secciones: [
+            {
+                titulo: 'Una base que deja respirar al estilo',
+                parrafos: [
+                    'El maquillaje natural no consiste en ocultar todos los rasgos del rostro, sino en destacar aquellos que nos gustan. Una cobertura ligera o un poco de corrector pueden ser suficientes para quien busca un acabado discreto.'
+                ]
+            },
+            {
+                titulo: 'Luz y color en pequeñas dosis',
+                parrafos: [
+                    'Un toque de colorete puede dar protagonismo a las mejillas, mientras que unas cejas peinadas aportan definición. Elegir un labial cercano al tono natural de los labios ayuda a mantener la coherencia del conjunto.'
+                ]
+            },
+            {
+                titulo: 'La libertad de elegir',
+                parrafos: [
+                    'No existe un número obligatorio de productos ni una única manera de conseguir un acabado natural. Algunas personas disfrutan de una rutina de cinco minutos; otras prefieren dedicar más tiempo a los detalles.',
+                    'El mejor resultado es aquel que nos permite reconocernos en el espejo y sentirnos a gusto con nuestra propia imagen.'
+                ]
+            }
+        ]
+    },
+
+
+    /* ==================================
+       CULTURA
+       ================================== */
+
     {
         id: 'cine-autor-sofa',
         seccion: 'cultura',
-        titulo: 'Cine de autor: cómo descubrirlo sin salir del sofá',
-        resumen: 'Plataformas, filmotecas y ciclos en línea: un mapa para ampliar horizontes cinematográficos sin gastar de más.',
-        autor: 'Javier Solís',
-        fecha: '2026-11-26',
+        titulo: 'Una noche de cine de autor en casa',
+        imagen: './imagenes/cultura1.jpg',
+        alt: 'Persona viendo una película en casa',
+        resumen: 'Otra forma de disfrutar del séptimo arte: descubrir historias, observar los detalles y convertir una película en una experiencia.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-12-02',
         etiquetas: ['cine', 'tendencias'],
         secciones: [
             {
-                titulo: 'Más allá de las novedades',
+                titulo: 'Mirar más allá de la historia',
                 parrafos: [
-                    'El catálogo del cine de autor nunca había estado tan al alcance. Además de las grandes plataformas, muchas filmotecas ofrecen ciclos temáticos en línea, a menudo gratuitos o a precios simbólicos.',
-                    'Seguir un ciclo dedicado a un director o a una cinematografía concreta es una de las formas más agradables de aprender: cada película ilumina a la siguiente.'
+                    'El cine de autor invita a prestar atención a la manera en que se cuenta una historia. La composición de los planos, los silencios, la música y el color pueden transmitir tanto como los diálogos.',
+                    'En lugar de elegir siempre por género, podemos explorar películas de un mismo director o descubrir producciones de otros países.'
                 ]
             },
             {
-                titulo: 'Cómo elegir qué ver',
+                titulo: 'Preparar la sesión',
                 parrafos: [
-                    'Los festivales son un buen punto de partida. Las películas premiadas en Cannes, Berlín o San Sebastián suelen llegar a las plataformas pocos meses después de su estreno.',
-                    'También ayuda leer críticas de más de una fuente y fijarse en las recomendaciones de programadores y programadoras, que suelen explicar por qué una película merece ser vista.'
+                    'Apagar las notificaciones, ajustar la iluminación y reservar tiempo para ver la película sin interrupciones ayuda a disfrutar de los detalles. Los subtítulos permiten acercarnos a las voces originales de los personajes.'
                 ]
             },
             {
-                titulo: 'Crear el ambiente adecuado',
+                titulo: 'Una conversación después de los créditos',
                 parrafos: [
-                    'Apagar el móvil, bajar las luces y ver la película del tirón cambia por completo la experiencia. Si se hacen pausas, mejor que sean planificadas y no por notificaciones.'
+                    'Compartir impresiones con amigos o anotar una escena que nos haya sorprendido prolonga la experiencia. No hace falta comprender cada símbolo para disfrutar de una película: también hay espacio para las preguntas y las interpretaciones personales.'
                 ]
             }
         ]
     },
+
     {
         id: 'librerias-independientes',
         seccion: 'cultura',
-        titulo: 'Librerías independientes: pequeños refugios con mucho futuro',
-        resumen: 'Frente a las grandes cadenas, las librerías de barrio apuestan por la curaduría, los clubes de lectura y el trato cercano.',
-        autor: 'Elena Cuesta',
-        fecha: '2026-11-20',
-        etiquetas: ['libros', 'tendencias'],
+        titulo: 'Librerías independientes: lugares para descubrir historias',
+        imagen: './imagenes/cultura2.jpg',
+        alt: 'Librería independiente con libros enmoquetados', 
+        resumen: 'Una invitación a recorrer pequeñas librerías, conversar con quienes las cuidan y encontrar lecturas inesperadas.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-11-28',
+        etiquetas: ['libros', 'consejos'],
         secciones: [
             {
-                titulo: 'Un modelo que resiste',
+                titulo: 'El valor de una recomendación',
                 parrafos: [
-                    'Mientras las ventas en línea crecen, las librerías independientes han encontrado su lugar en la especialización. Muchas se centran en un género, una lengua o una temática concreta, y eso les da una identidad difícil de imitar.',
-                    'El consejo de quien las atiende suele ser más valioso que cualquier algoritmo: conocen al lector y saben qué libro puede sorprenderle.'
+                    'Entrar en una librería sin un título decidido puede ser una experiencia creativa. Los libreros conocen sus estanterías y pueden orientar la búsqueda a partir de una emoción, un tema o una lectura que nos haya gustado.'
                 ]
             },
             {
-                titulo: 'Más que un lugar de compra',
+                titulo: 'Espacios para compartir cultura',
                 parrafos: [
-                    'Presentaciones, clubes de lectura y talleres de escritura convierten estos espacios en puntos de encuentro. Para muchos barrios, la librería es también un pequeño centro cultural.',
-                    'Algunas ofrecen suscripciones mensuales con una selección sorpresa, una fórmula que fideliza y descubre autores nuevos.'
+                    'Muchas librerías organizan presentaciones, conversaciones y clubes de lectura. Estas actividades permiten descubrir nuevas perspectivas y acercarse a libros que quizá no habríamos elegido por nuestra cuenta.',
+                    'También son una oportunidad para conocer editoriales pequeñas y géneros poco habituales en nuestras estanterías.'
                 ]
             },
             {
-                titulo: 'Cómo apoyarlas',
+                titulo: 'Elegir sin prisa',
                 parrafos: [
-                    'Comprar allí los regalos de fin de año, pedir los títulos por encargo y asistir a sus actividades son formas sencillas de ayudar a que sigan abiertas.'
+                    'Leer unas páginas, observar las ilustraciones y dejarse sorprender por una portada son formas de explorar. Una visita a la librería puede convertirse en un plan de fin de semana, incluso sin la intención de comprar un libro.'
                 ]
             }
         ]
     },
+
+    {
+        id: 'del-libro-a-la-pantalla',
+        seccion: 'cultura',
+        titulo: 'Del libro a la pantalla: dos formas de contar una historia',
+        imagen: './imagenes/cultura3.jpg',
+        alt: 'Fotograma de una película basada en un libro',
+        resumen: 'Literatura y cine se encuentran en las adaptaciones, donde una misma historia adquiere diferentes lenguajes y perspectivas.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-11-24',
+        etiquetas: ['cine', 'libros'],
+        secciones: [
+            {
+                titulo: 'La imaginación del lector',
+                parrafos: [
+                    'Cuando leemos una novela, construimos mentalmente los escenarios y las voces de los personajes. Cada lector puede imaginar de manera distinta una misma habitación, una conversación o un paisaje descrito por el autor.'
+                ]
+            },
+            {
+                titulo: 'El lenguaje de las imágenes',
+                parrafos: [
+                    'Una adaptación cinematográfica transforma esas palabras en imágenes, sonidos e interpretaciones. Para condensar una historia en una película, algunas escenas cambian de orden y ciertos personajes pueden adquirir una importancia diferente.',
+                    'Estas decisiones no tienen por qué convertir la adaptación en una copia imperfecta: también pueden ofrecer una nueva lectura de la obra.'
+                ]
+            },
+            {
+                titulo: 'Una experiencia doble',
+                parrafos: [
+                    'Leer un libro y después ver su adaptación permite comparar cómo funcionan ambos lenguajes. Podemos observar qué emociones transmite cada versión y qué detalles aparecen únicamente en una de ellas.'
+                ]
+            }
+        ]
+    },
+
+
+    /* ==================================
+       ESTILO DE VIDA
+       ================================== */
+
     {
         id: 'lectura-lenta',
         seccion: 'estiloVida',
-        titulo: 'Lectura lenta: diez minutos al día para desconectar',
-        resumen: 'Leer sin prisa, sin pantallas y sin objetivos: un hábito pequeño con efectos notables sobre la atención y el descanso.',
-        autor: 'Clara Beltrán',
-        fecha: '2026-11-29',
+        titulo: 'Slow living: recuperar el placer de leer sin prisa',
+        imagen: './imagenes/esv1.jpg',
+        alt: 'Persona leyendo un libro en un parque',
+        resumen: 'Pequeños rituales para reservar un espacio a la lectura y disfrutar de los momentos cotidianos sin convertirlos en otra obligación.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-12-03',
         etiquetas: ['bienestar', 'libros', 'consejos'],
         secciones: [
             {
-                titulo: 'Qué es la lectura lenta',
+                titulo: 'Encontrar un momento propio',
                 parrafos: [
-                    'La lectura lenta consiste en leer con atención plena, sin saltar líneas, sin consultar el móvil y sin marcarse una meta de páginas. Es una forma de recuperar un ritmo que la vida digital nos ha ido quitando.',
-                    'No hace falta elegir libros difíciles: lo importante es la actitud con la que se lee, no el título.'
+                    'Leer unas páginas al despertar o antes de dormir puede ser una manera agradable de separar distintas partes del día. No es necesario establecer una meta de libros ni controlar cuánto avanzamos en cada sesión.'
                 ]
             },
             {
-                titulo: 'Cómo empezar',
+                titulo: 'Crear un rincón de lectura',
                 parrafos: [
-                    'Bastan diez minutos al día. Conviene elegir siempre el mismo momento, por ejemplo antes de dormir o después del café de la mañana, y un lugar cómodo con buena luz.',
-                    'Si el texto se lee en pantalla, ayuda activar un tema cálido de lectura y aumentar el tamaño de la letra para reducir la fatiga visual.'
+                    'Una silla cómoda, una luz adecuada y un lugar donde dejar el libro son suficientes para preparar un pequeño espacio. Tener la lectura a mano facilita retomarla cuando aparece un momento libre.',
+                    'Dejar el teléfono en silencio puede ayudar si las notificaciones nos distraen, aunque cada persona puede encontrar su propia manera de concentrarse.'
                 ]
             },
             {
-                titulo: 'Qué beneficios aporta',
+                titulo: 'Disfrutar sin medir el tiempo',
                 parrafos: [
-                    'Quienes mantienen el hábito describen mayor capacidad de concentración, menos ansiedad y un sueño más reparador. No son milagros: simplemente dedicamos un rato a una sola tarea.'
+                    'Releer un párrafo, cerrar el libro para reflexionar o abandonar una historia que no nos interesa también forma parte de la experiencia. Leer despacio no es una competición, sino una forma de disfrutar de la atención.'
                 ]
             }
         ]
     },
+
     {
         id: 'cocina-temporada',
         seccion: 'estiloVida',
-        titulo: 'Cocina de temporada: lo que toca comer en invierno',
-        resumen: 'Verduras de raíz, cítricos y legumbres: el producto de estación es más sabroso, más barato y más sostenible.',
-        autor: 'Pablo Vidal',
-        fecha: '2026-11-18',
+        titulo: 'Sabores de invierno: el arte de cocinar con la temporada',
+        imagen: './imagenes/esv2.jpg',
+        alt: 'Mesa con platos de invierno y productos de temporada',
+        resumen: 'Cítricos, verduras y legumbres inspiran una cocina casera, sencilla y llena de contrastes.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-12-01',
         etiquetas: ['gastronomía', 'sostenibilidad', 'consejos'],
         secciones: [
             {
-                titulo: 'El mercado en invierno',
+                titulo: 'Inspirarse en el mercado',
                 parrafos: [
-                    'Cuando baja la temperatura llegan al mercado las coles, los puerros, las alcachofas, las naranjas y las mandarinas. Comer lo que toca asegura mejor sabor y un precio más justo, porque el producto no viaja miles de kilómetros.',
-                    'Las legumbres, además, son un clásico del invierno: nutritivas, económicas y muy versátiles.'
+                    'Los puestos de frutas y verduras son una buena fuente de ideas para renovar el menú. En invierno, productos como los puerros, las coles, las naranjas y las mandarinas permiten combinar sabores frescos con platos reconfortantes.'
                 ]
             },
             {
-                titulo: 'Tres ideas fáciles',
+                titulo: 'Una mesa llena de contrastes',
                 parrafos: [
-                    'Una crema de calabaza con un chorrito de aceite de oliva y semillas tostadas es reconfortante y rápida de preparar. Unas alcachofas confitadas se conservan varios días en la nevera.',
-                    'Los cítricos no son solo para el postre: una ensalada de naranja, cebolla roja y aceitunas aporta frescura a los platos más contundentes.'
+                    'Una crema de calabaza con semillas tostadas puede acompañar una ensalada de naranja y aceitunas. Las legumbres admiten distintas combinaciones con verduras, hierbas aromáticas y especias, sin necesidad de una preparación complicada.',
+                    'Cuidar la presentación, incluso en una comida cotidiana, invita a descubrir los colores y las texturas de los ingredientes.'
                 ]
             },
             {
-                titulo: 'Planificar para no desperdiciar',
+                titulo: 'Aprovechar lo que tenemos',
                 parrafos: [
-                    'Hacer una lista semanal, congelar las sobras y aprovechar los caldos de verduras reduce el desperdicio y ahorra tiempo entre semana.'
+                    'Planificar las comidas a partir de los alimentos que ya están en casa puede evitar compras innecesarias. Guardar y conservar correctamente las sobras permite utilizarlas en nuevas preparaciones y reducir el desperdicio.'
+                ]
+            }
+        ]
+    },
+
+    {
+        id: 'domingo-desconexion',
+        seccion: 'estiloVida',
+        titulo: 'El arte de un domingo sin prisas',
+        imagen: './imagenes/esv3.jpg',
+        alt: 'Persona disfrutando de un domingo en casa',
+        resumen: 'Desayunos tranquilos, pequeños paseos y tiempo para disfrutar de los planes más sencillos.',
+        autor: 'Redacción ÉTER',
+        fecha: '2026-11-27',
+        etiquetas: ['bienestar', 'gastronomía', 'consejos'],
+        secciones: [
+            {
+                titulo: 'Una mañana diferente',
+                parrafos: [
+                    'Un domingo puede comenzar con un desayuno preparado sin mirar constantemente el reloj. Un café, una tostada y un poco de música bastan para cambiar el ritmo de una mañana habitual.'
+                ]
+            },
+            {
+                titulo: 'Salir a descubrir lo cercano',
+                parrafos: [
+                    'Pasear por un barrio conocido permite redescubrir detalles que pasan desapercibidos durante la semana. Una fachada, una pequeña tienda o un banco al sol pueden convertirse en parte de un plan improvisado.',
+                    'No hace falta organizar una excursión compleja: elegir un recorrido corto y cómodo también puede resultar agradable.'
+                ]
+            },
+            {
+                titulo: 'Dejar espacio a la espontaneidad',
+                parrafos: [
+                    'Reservar un rato para escuchar música, cocinar o conversar con alguien querido no requiere una agenda perfecta. Un día de descanso no tiene que ser productivo ni parecerse al de otras personas. Lo importante es encontrar actividades que realmente nos apetezcan.'
                 ]
             }
         ]
     }
+
 ];

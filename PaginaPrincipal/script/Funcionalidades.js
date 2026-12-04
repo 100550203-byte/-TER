@@ -587,7 +587,15 @@
                 }, '#' + nombreEtiqueta(e))));
             });
             const tarjeta = crear('article', { class: 'tarjeta', id: 'art-' + a.id },
+                // Imagen del artículo
+               
                 crear('p', { class: 'categoria' }, nombreSeccion(a.seccion)),
+                a.imagen ? crear('img', {
+                    class: 'tarjeta-imagen',
+                    src: a.imagen,
+                    alt: a.alt || a.titulo,
+                    loading: 'lazy'
+                }) : null,
                 crear('h2', { class: 'tarjeta-titulo', lang: lc }, crear('a', { href: enlace }, a.titulo)),
                 crear('p', { class: 'tarjeta-resumen', lang: lc }, a.resumen),
                 crear('p', { class: 'meta' }, textoMeta(palabras)),
@@ -702,6 +710,14 @@
         const fechaTxt = new Date(a.fecha + 'T00:00:00').toLocaleDateString(estado.idioma === 'en' ? 'en-GB' : 'es-ES',
             { year: 'numeric', month: 'long', day: 'numeric' });
         cuerpo.replaceChildren();
+        // Imagen principal del artículo
+        if (a.imagen) {
+            cuerpo.append(crear('img', {
+                class: 'articulo-imagen',
+                src: a.imagen,
+                alt: a.alt || a.titulo
+            }));
+        }
         if (lc) { cuerpo.setAttribute('lang', lc); } else { cuerpo.removeAttribute('lang'); }
         a.secciones.forEach(function (s, i) {
             cuerpo.append(crear('h2', { id: 'sec-' + (i + 1) }, s.titulo));
