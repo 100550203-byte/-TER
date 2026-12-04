@@ -1,23 +1,30 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
+    <!--Permite mostrar correctamente tildes, ñ y otros caracteres especiales -->
     <meta charset="UTF-8">
+    <!--adapta la página al tamaño de la pantalla -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ÉTER - Artículo</title>
+    <!--icono de la pestaña del navegador-->
     <link rel="icon" type="image/png" href="./imagenes/IconoPrincipal.png">
-        <link rel="stylesheet" href="./estilo/Global.css">
+    <!--archivos CSS-->
+    <link rel="stylesheet" href="./estilo/Global.css">
     <link rel="stylesheet" href="./estilo/Principal.css">
     <link rel="stylesheet" href="./estilo/Componentes.css">
+    <!--archivos JS-->
     <script src="./script/articulos.js" defer></script>
     <script src="./script/Principal.js" defer></script>
     <script src="./script/Funcionalidades.js" defer></script>
     </head>
     <body>
-        <a class="saltar" href="#contenido">Saltar al contenido</a>
         <!-- Barra de progreso de lectura -->
-        <div class="progreso" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progreso-barra"></div></div>
+        <div class="progreso" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progreso-barra"></div>
+        </div>
         <!-- Añadir cabecera que en todas las páginas podemos usar -->
         <header>
+            <!--definir un botón para abrir el menú lateral que inicialmente está cerrado-->
             <button type="button" class="boton-menu" onclick="abrirMenu()" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false">
                 <img class="menu" src="./imagenes/menu.png" alt="">
             </button>
@@ -34,15 +41,19 @@
         <dialog id="menu-lateral" aria-label="Menú de navegación">
             <div class="menu-cabecera">
                 <a href="./Principal.html"><img class="logo" src="./imagenes/logo.png" alt="ÉTER"></a>
+                <!--&times; es una entidad HTML que representa el símbolo ×-->
                 <button type="button" class="cerrar-menu" onclick="cerrarMenu()" aria-label="Cerrar menú">&times;</button>
             </div>
             <nav class="menu-navegacion" aria-label="Secciones">
+                <!--Enlaces a las diferentes secciones del sitio-->
                 <a href="./moda.html"><span>Moda</span><span aria-hidden="true">→</span></a>
                 <a href="./belleza.html"><span>Belleza</span><span aria-hidden="true">→</span></a>
                 <a href="./cultura.html"><span>Cultura</span><span aria-hidden="true">→</span></a>
                 <a href="./estiloVida.html"><span>Estilo de vida</span><span aria-hidden="true">→</span></a>
                 <a href="./guardados.html"><span>Guardados</span><span aria-hidden="true">→</span></a>
             </nav>
+            <!-- Sección de accesibilidad en el menú lateral -->
+             <!--los contenidos se encuentra en funciones.js-->
             <section class="accesibilidad">
                 <h3 data-t="accesibilidad">ACCESIBILIDAD</h3>
                 <div id="controles-menu"></div>

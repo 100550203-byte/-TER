@@ -74,7 +74,8 @@
     if (['claro', 'oscuro', 'sepia'].indexOf(estado.tema) < 0) { estado.tema = 'claro'; }
     if (['pequeno', 'mediano', 'grande'].indexOf(estado.tam) < 0) { estado.tam = 'mediano'; }
     if (['es', 'en'].indexOf(estado.idioma) < 0) { estado.idioma = 'es'; }
-
+    
+    /* Textos para diferentes idiomas */
     const TEXTOS = {
         es: {
             ajustes: 'Ajustes de lectura',
@@ -228,15 +229,18 @@
     /* ============================================================
      * 1 y 2. Tema de color y tamaño de letra
      * ============================================================ */
+    /*Cambiar el tema de color */
     function aplicarTema() {
         document.body.classList.remove('oscuro', 'sepia');
         if (estado.tema !== 'claro') { document.body.classList.add(estado.tema); }
     }
+    /*Cambiar el tamaño de letra */
     function aplicarTam() {
         ['pequeno', 'mediano', 'grande'].forEach(function (x) {
             document.body.classList.toggle('tam-' + x, x === estado.tam);
         });
     }
+    /*Actualizar los controles de tema, tamaño y idioma según el estado actual */
     function actualizarControles() {
         $$('[data-tema]').forEach(function (b) {
             b.setAttribute('aria-pressed', String(b.dataset.tema === estado.tema));
@@ -247,7 +251,7 @@
         $$('select[data-idioma]').forEach(function (s) { s.value = estado.idioma; });
         $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
     }
-
+    /*generar un grupo de botones para el menú de accesibilidad */
     function grupoBotones(clave, tituloClave, opciones, atributo) {
         const botones = crear('div', { class: 'botones' });
         opciones.forEach(function (op) {
@@ -270,7 +274,7 @@
         return crear('fieldset', { class: 'grupo-ajuste' },
             crear('legend', { 'data-t': tituloClave }, t(tituloClave)), botones);
     }
-
+/*generar un grupo de selección de idioma para el menú de accesibilidad */
     function grupoIdioma() {
         const select = crear('select', {
             id: 'selector-idioma' + Math.floor(Math.random() * 1e6),
@@ -774,6 +778,6 @@
         const barra = $('.progreso');
         if (barra) { barra.setAttribute('aria-label', t('progreso')); }
     }
-
+/* iniciar al cargar la página */
     iniciar();
 })();

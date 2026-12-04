@@ -56,6 +56,12 @@ body.sepia {
 .suscripcion {
     font-size: 16px;
     margin: 0;
+    color: var(--color-texto);
+    text-decoration: none;
+}
+
+.suscripcion:hover {
+    text-decoration: underline;
 }
 header {
     display: grid;
@@ -73,7 +79,7 @@ header {
 
 /* Estilos para el pie de página */
 footer {
-    background-color: var(--color-texto);
+    background-color: var(--color-footer);
     color: var(--color-texto-footer);
     /*40px: arriba.
     8%: izquierda y derecha.
@@ -121,7 +127,6 @@ footer a {
     font-size: 15px;
 }
 footer a:hover {
-    color: var(--color-texto-footer);
     text-decoration: underline;
 }
 
@@ -140,8 +145,6 @@ footer a:hover {
 }
 .pagina h1{
     font-family: Georgia, serif;
-    justify-self: auto;
-    align-items: center;
 }
 
 /* =========================
@@ -267,25 +270,6 @@ footer a:hover {
     border: 1px solid var(--color-borde);
 }
 
-.opciones {
-    display: flex;
-    gap: 5px;
-}
-
-.opciones button {
-    flex: 1;
-    padding: 12px 5px;
-
-    background-color: var(--color-tarjeta, #f8f8f8);
-    color: inherit;
-    border: 1px solid var(--color-borde);
-    cursor: pointer;
-}
-
-.opciones button:hover {
-    text-decoration: underline;
-}
-
 /* Bloquear scroll de la página */
 
 body.menu-abierto {
@@ -304,8 +288,6 @@ body.menu-abierto {
 body { margin: 0; background-color: var(--color-fondo); color: var(--color-texto); }
 header > .enlace-logo { justify-self: center; }
 .hderecha a { display: flex; align-items: center; }
-.suscripcion { color: var(--color-texto); text-decoration: none; }
-.suscripcion:hover { text-decoration: underline; }
 body.oscuro .menu, body.oscuro .cuenta, body.oscuro .buscador,
 body.oscuro header .logo, body.oscuro .menu-cabecera .logo { filter: invert(1); }
 .ruta a { color: var(--color-texto); }
@@ -342,7 +324,6 @@ body.oscuro header .logo, body.oscuro .menu-cabecera .logo { filter: invert(1); 
     font-size: 16px;
 }
 .navegacion a:hover {
-    color: var(--color-texto);
     text-decoration: underline;
 }
 main {

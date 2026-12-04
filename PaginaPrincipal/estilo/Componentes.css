@@ -15,11 +15,7 @@ body.tam-pequeno { --tam-texto: 1rem; }
 body.tam-mediano { --tam-texto: 1.2rem; }
 body.tam-grande  { --tam-texto: 1.5rem; }
 
-/* El tema se aplica a toda la página, no solo a <main> */
-body {
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-}
+
 html { scroll-behavior: smooth; }
 @media (prefers-reduced-motion: reduce) {
     html { scroll-behavior: auto; }
@@ -63,24 +59,7 @@ html { scroll-behavior: smooth; }
 }
 
 /* ---------- Correcciones del tema en elementos existentes ---------- */
-/* Los iconos y el logo son negros: se invierten en modo oscuro */
-body.oscuro .menu,
-body.oscuro .cuenta,
-body.oscuro .buscador,
-body.oscuro header .logo, body.oscuro .menu-cabecera .logo {
-    filter: invert(1);
-}
-/* La ruta usaba el color del pie (invisible en modo oscuro) */
-.ruta p { color: var(--color-texto); }
-.ruta a { color: var(--color-texto); }
-.suscripcion { color: var(--color-texto); text-decoration: underline; }
 .navegacion { flex-wrap: wrap; }
-
-/* El texto destacado se posiciona respecto a su imagen */
-@media (max-width: 700px) {
-    .destacado-imagen { height: 300px; }
-    .destacado-texto { position: static; width: 100%; }
-}
 
 /* ---------- Botones comunes ---------- */
 .btn-opcion,
@@ -266,7 +245,11 @@ mark {
     line-height: 1.2;
     margin: 10px 0;
 }
-.articulo-resumen { font-size: 1.2rem; line-height: 1.5; margin: 0 0 12px; }
+.articulo-resumen {
+    font-size: var(--tam-texto);
+    line-height: 1.5;
+    margin: 0 0 12px;
+}
 .articulo-cabecera .categoria { margin: 0; text-transform: uppercase; }
 .articulo-cabecera .lista-etiquetas { margin: 12px 0; }
 .articulo-cabecera .etiqueta { min-height: 36px; padding: 4px 10px; font-size: 0.85rem; }
@@ -314,6 +297,6 @@ mark {
     .footer-contenido { grid-template-columns: 1fr; }
     .hderecha { gap: 12px; }
 }
-
-/* Ajuste de lectura también en el contenido destacado */
-.destacado-texto p:not(.categoria), .articulo-resumen { font-size: var(--tam-texto); }
+.destacado-texto p:not(.categoria) {
+    font-size: var(--tam-texto);
+}

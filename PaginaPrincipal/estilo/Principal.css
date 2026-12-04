@@ -61,3 +61,9 @@
 @media (max-width: 600px) {
     .listado[data-portada] .lista-tarjetas { grid-template-columns: 1fr; }
 }
+
+/* El texto destacado se posiciona respecto a su imagen */
+@media (max-width: 700px) {
+    .destacado-imagen { height: 300px; }
+    .destacado-texto { position: static; width: 100%; }
+}
