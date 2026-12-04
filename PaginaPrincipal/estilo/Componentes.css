@@ -1,0 +1,337 @@
+/* =========================================================
+   ÉTER - Componentes nuevos
+   Se carga DESPUÉS de Global.css y Principal.css.
+   Usa las mismas variables de color (claro / oscuro / sepia).
+   Nota de accesibilidad: ningún estado depende solo del color
+   (se usan marcas ✓ ★, subrayados y negrita) para que sea legible
+   con deuteranopia.
+   ========================================================= */
+
+:root {
+    --tam-texto: 1.15rem;
+}
+/* Tamaños de letra del selector (pequeño / mediano / grande) */
+body.tam-pequeno { --tam-texto: 1rem; }
+body.tam-mediano { --tam-texto: 1.2rem; }
+body.tam-grande  { --tam-texto: 1.5rem; }
+
+/* El tema se aplica a toda la página, no solo a <main> */
+body {
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+html { scroll-behavior: smooth; }
+@media (prefers-reduced-motion: reduce) {
+    html { scroll-behavior: auto; }
+    * { transition: none !important; }
+}
+
+/* ---------- Accesibilidad general ---------- */
+.saltar {
+    position: absolute;
+    left: -9999px;
+    top: 8px;
+    z-index: 4000;
+    padding: 10px 16px;
+    background: var(--color-texto);
+    color: var(--color-fondo);
+}
+.saltar:focus { left: 8px; }
+
+:focus-visible {
+    outline: 3px solid var(--color-texto);
+    outline-offset: 2px;
+    box-shadow: 0 0 0 5px var(--color-fondo);
+}
+
+/* ---------- Barra de progreso de lectura ---------- */
+.progreso {
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 6px;
+    background-color: transparent;
+    z-index: 3000;
+}
+.progreso-barra {
+    height: 100%;
+    width: 100%;
+    background-color: var(--color-texto);
+    transform-origin: left center;
+    transform: scaleX(0);
+}
+
+/* ---------- Correcciones del tema en elementos existentes ---------- */
+/* Los iconos y el logo son negros: se invierten en modo oscuro */
+body.oscuro .menu,
+body.oscuro .cuenta,
+body.oscuro .buscador,
+body.oscuro header .logo {
+    filter: invert(1);
+}
+/* La ruta usaba el color del pie (invisible en modo oscuro) */
+.ruta p { color: var(--color-texto); }
+.ruta a { color: var(--color-texto); }
+.suscripcion { color: var(--color-texto); text-decoration: underline; }
+.btn-icono {
+    justify-self: start;
+    background: none;
+    border: 0;
+    padding: 0;
+    cursor: pointer;
+    line-height: 0;
+}
+.hderecha a { line-height: 0; }
+.hderecha a.suscripcion { line-height: normal; }
+.navegacion { flex-wrap: wrap; }
+
+/* El texto destacado se posiciona respecto a su imagen */
+.destacado { position: relative; }
+@media (max-width: 700px) {
+    .destacado-imagen { height: 300px; }
+    .destacado-texto { position: static; width: 100%; }
+}
+
+/* ---------- Botones comunes ---------- */
+.btn-opcion,
+.etiqueta,
+.btn-guardar,
+.btn-secundario {
+    font: inherit;
+    font-size: 0.95rem;
+    padding: 8px 14px;
+    min-height: 44px;
+    border: 2px solid var(--color-texto);
+    border-radius: 4px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    cursor: pointer;
+}
+.btn-opcion:hover,
+.etiqueta:hover,
+.btn-guardar:hover,
+.btn-secundario:hover {
+    text-decoration: underline;
+}
+.btn-opcion[aria-pressed="true"],
+.etiqueta[aria-pressed="true"],
+.btn-guardar[aria-pressed="true"] {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    font-weight: bold;
+}
+/* Marca ✓ para no depender del color */
+.btn-opcion[aria-pressed="true"]::before,
+.etiqueta[aria-pressed="true"]::before {
+    content: "\2713\00a0";
+}
+
+/* ---------- Panel de ajustes (menú) ---------- */
+.panel-ajustes {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 24px 40px;
+    padding: 16px 5%;
+    background-color: var(--color-header);
+    color: var(--color-texto);
+    border-bottom: 1px solid var(--color-borde);
+}
+.panel-ajustes[hidden] { display: none; }
+.grupo-ajuste {
+    border: 0;
+    margin: 0;
+    padding: 0;
+    min-width: 0;
+}
+.grupo-ajuste legend {
+    padding: 0;
+    margin-bottom: 8px;
+    font-weight: bold;
+}
+.grupo-ajuste .botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+}
+.grupo-ajuste select {
+    font: inherit;
+    min-height: 44px;
+    padding: 8px 12px;
+    border: 2px solid var(--color-texto);
+    border-radius: 4px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+.herramientas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 16px 40px;
+    padding: 14px 18px;
+    margin-bottom: 25px;
+    background-color: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+}
+
+/* ---------- Listados: buscador + etiquetas + tarjetas + índice ---------- */
+.listado { margin-top: 30px; }
+.filtros { display: grid; gap: 16px; margin-bottom: 20px; }
+.buscador-form {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 10px;
+    align-items: flex-end;
+}
+.buscador-form label { display: block; font-weight: bold; margin-bottom: 4px; }
+.buscador-form input[type="search"] {
+    font: inherit;
+    min-height: 44px;
+    min-width: 260px;
+    padding: 8px 12px;
+    border: 2px solid var(--color-texto);
+    border-radius: 4px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+.filtro-etiquetas { margin: 0; padding: 0; border: 0; }
+.filtro-etiquetas legend { font-weight: bold; margin-bottom: 8px; padding: 0; }
+.lista-etiquetas {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px;
+    list-style: none;
+    margin: 0;
+    padding: 0;
+}
+.contador { font-weight: bold; margin: 10px 0 20px; }
+
+.listado-cuerpo {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 30px;
+    align-items: start;
+}
+.lista-tarjetas {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    gap: 20px;
+}
+.tarjeta {
+    display: flex;
+    flex-direction: column;
+    gap: 10px;
+    padding: 20px;
+    background-color: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+    scroll-margin-top: 110px;
+}
+.tarjeta .categoria { margin: 0; text-transform: uppercase; }
+.tarjeta-titulo {
+    font-family: Georgia, serif;
+    font-size: 1.4rem;
+    line-height: 1.25;
+    margin: 0;
+}
+.tarjeta-titulo a { color: var(--color-texto); }
+.tarjeta-resumen { margin: 0; font-size: calc(var(--tam-texto) * 0.9); line-height: 1.5; }
+.meta { margin: 0; font-size: 0.9rem; }
+.tarjeta .lista-etiquetas { margin-top: 4px; }
+.tarjeta .etiqueta { min-height: 36px; padding: 4px 10px; font-size: 0.85rem; }
+.tarjeta .btn-guardar { align-self: flex-start; margin-top: auto; }
+.vacio { padding: 30px; border: 2px dashed var(--color-borde); text-align: center; }
+.vacio a { color: var(--color-texto); }
+mark {
+    background-color: #ffe066;
+    color: #000000;
+    font-weight: bold;
+    text-decoration: underline;
+    padding: 0 2px;
+}
+
+/* ---------- Índice automático ---------- */
+.indice-lateral {
+    position: sticky;
+    top: 100px;
+    align-self: start;
+    max-height: calc(100vh - 120px);
+    overflow-y: auto;
+}
+.indice {
+    padding: 14px 16px;
+    background-color: var(--color-tarjeta);
+    border: 1px solid var(--color-borde);
+}
+.indice summary {
+    font-family: Georgia, serif;
+    font-size: 1.15rem;
+    font-weight: bold;
+    cursor: pointer;
+}
+.indice ol { margin: 12px 0 0; padding-left: 1.3em; display: grid; gap: 10px; }
+.indice a { color: var(--color-texto); }
+.indice a[aria-current="true"] { font-weight: bold; text-decoration: underline; }
+.indice a[aria-current="true"]::before { content: "\25B8\00a0"; }
+
+/* ---------- Página de artículo ---------- */
+.articulo-layout {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) 260px;
+    gap: 40px;
+    align-items: start;
+    max-width: 1100px;
+    margin: 0 auto;
+}
+.articulo-cabecera h1 {
+    font-family: Georgia, serif;
+    font-size: 2.2rem;
+    line-height: 1.2;
+    margin: 10px 0;
+}
+.articulo-resumen { font-size: 1.2rem; line-height: 1.5; margin: 0 0 12px; }
+.articulo-cabecera .categoria { margin: 0; text-transform: uppercase; }
+.articulo-cabecera .lista-etiquetas { margin: 12px 0; }
+.articulo-cabecera .etiqueta { min-height: 36px; padding: 4px 10px; font-size: 0.85rem; }
+.articulo-cuerpo {
+    font-family: Georgia, serif;
+    font-size: var(--tam-texto);
+    line-height: 1.8;
+    max-width: 70ch;
+    margin-top: 24px;
+}
+.articulo-cuerpo h2 {
+    font-size: 1.5em;
+    line-height: 1.3;
+    margin: 1.6em 0 0.5em;
+    scroll-margin-top: 110px;
+}
+.articulo-cuerpo p { margin: 0 0 1.1em; }
+.articulo-pie { margin-top: 40px; }
+.articulo-pie a { color: var(--color-texto); }
+
+/* ---------- Aviso (toast) ---------- */
+.aviso {
+    position: fixed;
+    left: 50%;
+    bottom: 24px;
+    transform: translateX(-50%);
+    z-index: 3500;
+    padding: 12px 20px;
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+    border-radius: 4px;
+    font-weight: bold;
+}
+.aviso:empty { display: none; }
+
+/* ---------- Responsive ---------- */
+@media (max-width: 800px) {
+    .listado-cuerpo,
+    .articulo-layout { grid-template-columns: 1fr; }
+    .indice-lateral { position: static; max-height: none; order: -1; }
+    .articulo-layout .indice-lateral { order: 0; }
+    .buscador-form input[type="search"] { min-width: 0; width: 100%; }
+    .buscador-form .campo { flex: 1 1 100%; }
+    .articulo-cabecera h1 { font-size: 1.7rem; }
+    .footer-contenido { grid-template-columns: 1fr; }
+    .hderecha { gap: 12px; }
+}
