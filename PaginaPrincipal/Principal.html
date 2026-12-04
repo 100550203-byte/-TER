@@ -4,117 +4,48 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ÉTER </title>
-    <link rel="stylesheet" href="./estilo/Principal.css">
-    <link rel="stylesheet" href="./estilo/Global.css">
-    <link rel="stylesheet" href="./estilo/Componentes.css">
     <link rel="icon" type="image/png" href="./imagenes/IconoPrincipal.png">
-
-
-        <script src="./script/articulos.js" defer></script>
+        <link rel="stylesheet" href="./estilo/Global.css">
+    <link rel="stylesheet" href="./estilo/Principal.css">
+    <link rel="stylesheet" href="./estilo/Componentes.css">
+    <script src="./script/articulos.js" defer></script>
     <script src="./script/Principal.js" defer></script>
+    <script src="./script/Funcionalidades.js" defer></script>
     </head>
     <body>
         <a class="saltar" href="#contenido">Saltar al contenido</a>
-        <!-- Barra de progreso de lectura -->
-        <div class="progreso" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0"><div class="progreso-barra"></div></div>
-        <!-- Añadir cabecera que en todas las páginas podemos usar -->
+<!-- Añadir cabecera que en todas las páginas podemos usar -->
         <header>
-            <button class="boton-menu" onclick="abrirMenu()"
-                aria-label="Abrir menú"
-                aria-controls="menu-lateral"
-                aria-expanded="false">
-
-            <img class="menu" src="./imagenes/menu.png" alt="">
-          </button>
-            <!--El logo de la página sirve como enlace al inicio -->
-            <a href="./Principal.html">
+            <button type="button" class="boton-menu" onclick="abrirMenu()" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false">
+                <img class="menu" src="./imagenes/menu.png" alt="">
+            </button>
+            <a class="enlace-logo" href="./Principal.html">
                 <img class="logo" src="./imagenes/logo.png" alt="ÉTER - Inicio">
             </a>
-            <!--seccion para agrupar siguentes elemento en la derecha de la cabecera-->            
             <section class="hderecha">
-                <a href="./suscripcion.html">
-                <p1 class="suscripcion"> Suscribete</p1></a>
-                <a href="./cuenta.html">
-                <img class="cuenta" src="./imagenes/cuenta.png" alt="cuenta"></a>
-                <a href="./buscador.html">
-                <img class="buscador" src="./imagenes/buscador.png" alt="buscador">
+                <a class="suscripcion" href="./suscripcion.html">Suscríbete</a>
+                <a href="./cuenta.html"><img class="cuenta" src="./imagenes/cuenta.png" alt="Cuenta"></a>
+                <a href="./buscador.html"><img class="buscador" src="./imagenes/buscador.png" alt="Buscador"></a>
             </section>
         </header>
-          <!-- MENÚ DE NAVEGACIÓN -->
-
+        <!-- Menú lateral común -->
         <dialog id="menu-lateral" aria-label="Menú de navegación">
-
             <div class="menu-cabecera">
-
-                <a href="./Principal.html">
-                    <img class="logo"
-                        src="./imagenes/logo.png" alt="ÉTER">
-                </a>
-
-                <button class="cerrar-menu"
-                        onclick="cerrarMenu()"
-                        aria-label="Cerrar menú">
-                    &times;
-                </button>
-
+                <a href="./Principal.html"><img class="logo" src="./imagenes/logo.png" alt="ÉTER"></a>
+                <button type="button" class="cerrar-menu" onclick="cerrarMenu()" aria-label="Cerrar menú">&times;</button>
             </div>
-
-            <!-- Categorías -->
-
-            <nav class="menu-navegacion">
-
-                <a href="./moda.html">
-                    Moda <span>→</span>
-                </a>
-
-                <a href="./belleza.html">
-                    Belleza <span>→</span>
-                </a>
-
-                <a href="./cultura.html">
-                    Cultura <span>→</span>
-                </a>
-
-                <a href="./estiloVida.html">
-                    Estilo de vida <span>→</span>
-                </a>
-
+            <nav class="menu-navegacion" aria-label="Secciones">
+                <a href="./moda.html"><span>Moda</span><span aria-hidden="true">→</span></a>
+                <a href="./belleza.html"><span>Belleza</span><span aria-hidden="true">→</span></a>
+                <a href="./cultura.html"><span>Cultura</span><span aria-hidden="true">→</span></a>
+                <a href="./estiloVida.html"><span>Estilo de vida</span><span aria-hidden="true">→</span></a>
+                <a href="./guardados.html"><span>Guardados</span><span aria-hidden="true">→</span></a>
             </nav>
-
-            <!-- Accesibilidad -->
-
             <section class="accesibilidad">
-
-                <h3>ACCESIBILIDAD</h3>
-
-                <label for="idioma">Idioma</label>
-
-                <select id="idioma">
-                    <option value="es">Español</option>
-                    <option value="en">English</option>
-                    <option value="it">Italiano</option>
-                </select>
-
-                <p>Tamaño del texto</p>
-
-                <div class="opciones">
-                    <button>A-</button>
-                    <button>A</button>
-                    <button>A+</button>
-                </div>
-
-                <p>Tema</p>
-
-                <div class="opciones">
-                    <button>Claro</button>
-                    <button>Oscuro</button>
-                    <button>Sepia</button>
-                </div>
-
+                <h3 data-t="accesibilidad">ACCESIBILIDAD</h3>
+                <div id="controles-menu"></div>
             </section>
-
         </dialog>
-        
         <!--Añadir contenido principal-->
         <main id="contenido">
             <section class="navegacion">
@@ -125,7 +56,7 @@
                 <a href="./guardados.html">Guardados</a>
             </section>
             <article class="destacado">
-                <img class="destacado-imagen" src="./imagenes/Destacado.webp" alt="Maquillaje">
+                <img class="destacado-imagen" src="./imagenes/Destacado.webp" alt="Maquillaje" onerror="this.onerror=null;this.src='./imagenes/portada-provisional.svg';this.alt='Imagen de portada pendiente'">
                 <div class="destacado-texto">
                     <p class="categoria">Belleza</p>
                     <h1>Roberto Siguero, maquillador</h1>
@@ -133,13 +64,10 @@
                     <a href="./articulo.html?id=maquillaje-monocromo">Leer más</a>
                 </div>
             </article>
-            <br>
-            <br>
-            <br>
             <section class="novedades">
                 <h1>Novedades</h1>
+                <div class="listado" data-portada="true" data-buscador="false"></div>
             </section>
-            <div class="listado" data-buscador="true"></div>
         </main>
         <!-- Añadir pie de página que en todas las páginas podemos usar -->
         <footer>
@@ -158,13 +86,13 @@
                         <a href="./belleza.html">Belleza</a>
                         <a href="./cultura.html">Cultura</a>
                         <a href="./estiloVida.html">Estilo de vida</a>
-                <a href="./guardados.html">Guardados</a>
+                        <a href="./guardados.html">Guardados</a>
                 </section>
                 <section class="footer-columna">
                     <h1>ÉTER</h1>
                         <a href="#">Quiénes somos</a>
                         <a href="#">Contacto</a>
-                        <a href="#">Suscribete</a>
+                        <a href="./suscripcion.html">Suscríbete</a>
                 </section>
                 <section class="footer-columna">
                     <h1>Ayuda</h1>
@@ -173,8 +101,7 @@
                     <a href="#">Aviso legal</a>
                 </section>
             </div>
-        </footer>             
-        <script src="./script/Principal.js"></script>
+        </footer>
   
     </body>
 

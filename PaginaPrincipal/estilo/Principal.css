@@ -5,33 +5,7 @@
 
 
 /* Estilo de main contenido */
-.navegacion {
-    display: flex;
-    justify-content: center;
-    gap: 20px;
-    margin-bottom: 20px;
-    padding-top: 0px;
-    padding-bottom: 10px;
-    padding-left: 0;
-    padding-right: 0;
-    border-bottom: 1px solid var(--color-texto);
-
-}
-.navegacion a {
-    text-decoration: none;
-    color: var(--color-texto);
-    font-size: 16px;
-}
-.navegacion a:hover {
-    color: var(--color-texto);
-    text-decoration: underline;
-}
-main {
-    background-color: var(--color-fondo);
-    color: var(--color-texto);
-    padding: 30px 5%;
-}
-.destacados {
+.destacado {
     position: relative;
     width: 100%;
 }
@@ -80,4 +54,10 @@ main {
     font-size: 2rem;
     margin: 15px 0;
     text-decoration: underline;
+}
+/* Portada */
+.novedades { margin-top: 45px; }
+.listado[data-portada] .lista-tarjetas { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+@media (max-width: 600px) {
+    .listado[data-portada] .lista-tarjetas { grid-template-columns: 1fr; }
 }

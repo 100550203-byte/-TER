@@ -67,27 +67,16 @@ html { scroll-behavior: smooth; }
 body.oscuro .menu,
 body.oscuro .cuenta,
 body.oscuro .buscador,
-body.oscuro header .logo {
+body.oscuro header .logo, body.oscuro .menu-cabecera .logo {
     filter: invert(1);
 }
 /* La ruta usaba el color del pie (invisible en modo oscuro) */
 .ruta p { color: var(--color-texto); }
 .ruta a { color: var(--color-texto); }
 .suscripcion { color: var(--color-texto); text-decoration: underline; }
-.btn-icono {
-    justify-self: start;
-    background: none;
-    border: 0;
-    padding: 0;
-    cursor: pointer;
-    line-height: 0;
-}
-.hderecha a { line-height: 0; }
-.hderecha a.suscripcion { line-height: normal; }
 .navegacion { flex-wrap: wrap; }
 
 /* El texto destacado se posiciona respecto a su imagen */
-.destacado { position: relative; }
 @media (max-width: 700px) {
     .destacado-imagen { height: 300px; }
     .destacado-texto { position: static; width: 100%; }
@@ -127,17 +116,7 @@ body.oscuro header .logo {
     content: "\2713\00a0";
 }
 
-/* ---------- Panel de ajustes (menú) ---------- */
-.panel-ajustes {
-    display: flex;
-    flex-wrap: wrap;
-    gap: 24px 40px;
-    padding: 16px 5%;
-    background-color: var(--color-header);
-    color: var(--color-texto);
-    border-bottom: 1px solid var(--color-borde);
-}
-.panel-ajustes[hidden] { display: none; }
+/* ---------- Controles de accesibilidad ---------- */
 .grupo-ajuste {
     border: 0;
     margin: 0;
@@ -213,7 +192,7 @@ body.oscuro header .logo {
 }
 .lista-tarjetas {
     display: grid;
-    grid-template-columns: repeat(auto-fill, minmax(280px, 1fr));
+    grid-template-columns: repeat(auto-fill, minmax(min(100%, 280px), 1fr));
     gap: 20px;
 }
 .tarjeta {
@@ -335,3 +314,6 @@ mark {
     .footer-contenido { grid-template-columns: 1fr; }
     .hderecha { gap: 12px; }
 }
+
+/* Ajuste de lectura también en el contenido destacado */
+.destacado-texto p:not(.categoria), .articulo-resumen { font-size: var(--tam-texto); }
