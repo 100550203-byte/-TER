@@ -11,18 +11,102 @@
     <body>
         <!-- Añadir cabecera que en todas las páginas podemos usar -->
         <header>
-            <img class="menu" src="./imagenes/menu.png" alt="menu">
+            <button class="boton-menu" onclick="abrirMenu()"
+                aria-label="Abrir menú"
+                aria-controls="menu-lateral"
+                aria-expanded="false">
+
+            <img class="menu" src="./imagenes/menu.png" alt="">
+          </button>
             <!--El logo de la página sirve como enlace al inicio -->
             <a href="./Principal.html">
                 <img class="logo" src="./imagenes/logo.png" alt="ÉTER - Inicio">
             </a>
             <!--seccion para agrupar siguentes elemento en la derecha de la cabecera-->            
             <section class="hderecha">
-                <p1 class="suscripcion"> Suscribete</p1>
-                <img class="cuenta" src="./imagenes/cuenta.png" alt="cuenta">
-                <img class="buscador" src="./imagenes/buscador.png" alt="buscador">
+                <a href="./suscripcion.html">
+                <p1 class="suscripcion"> Suscribete</p1></a>
+                <a href="./cuenta.html">
+                <img class="cuenta" src="./imagenes/cuenta.png" alt="cuenta"></a>
+                <a href="./buscador.html">
+                <img class="buscador" src="./imagenes/buscador.png" alt="buscador"></a>
             </section>
         </header>
+        <!-- MENÚ DE NAVEGACIÓN -->
+
+        <dialog id="menu-lateral" aria-label="Menú de navegación">
+
+            <div class="menu-cabecera">
+
+                <a href="./Principal.html">
+                    <img class="logo"
+                        src="./imagenes/logo.png" alt="ÉTER">
+                </a>
+
+                <button class="cerrar-menu"
+                        onclick="cerrarMenu()"
+                        aria-label="Cerrar menú">
+                    &times;
+                </button>
+
+            </div>
+
+            <!-- Categorías -->
+
+            <nav class="menu-navegacion">
+
+                <a href="./moda.html">
+                    Moda <span>→</span>
+                </a>
+
+                <a href="./belleza.html">
+                    Belleza <span>→</span>
+                </a>
+
+                <a href="./cultura.html">
+                    Cultura <span>→</span>
+                </a>
+
+                <a href="./estiloVida.html">
+                    Estilo de vida <span>→</span>
+                </a>
+
+            </nav>
+
+            <!-- Accesibilidad -->
+
+            <section class="accesibilidad">
+
+                <h3>ACCESIBILIDAD</h3>
+
+                <label for="idioma">Idioma</label>
+
+                <select id="idioma">
+                    <option value="es">Español</option>
+                    <option value="en">English</option>
+                    <option value="it">Italiano</option>
+                </select>
+
+                <p>Tamaño del texto</p>
+
+                <div class="opciones">
+                    <button>A-</button>
+                    <button>A</button>
+                    <button>A+</button>
+                </div>
+
+                <p>Tema</p>
+
+                <div class="opciones">
+                    <button>Claro</button>
+                    <button>Oscuro</button>
+                    <button>Sepia</button>
+                </div>
+
+            </section>
+
+        </dialog>
+        
         <!--Añadir contenido principal-->
         <main>
             <section class="navegacion">
@@ -78,7 +162,9 @@
                     <a href="#">Aviso legal</a>
                 </section>
             </div>
-        </footer>   
+        </footer>             
+        <script src="./script/Principal.js"></script>
+  
     </body>
 
 </html>

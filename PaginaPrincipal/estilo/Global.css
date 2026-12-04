@@ -69,6 +69,9 @@ header {
     /* Para que el encabezado se superponga a otros elementos de la página */
     z-index: 1000;
 }
+header p1{
+    color: var(--color-texto);
+}
 
 /* Estilos para el pie de página */
 footer {
@@ -141,4 +144,160 @@ footer a:hover {
     font-family: Georgia, serif;
     justify-self: auto;
     align-items: center;
+}
+
+/* =========================
+   MENÚ DE NAVEGACIÓN
+   ========================= */
+
+.boton-menu {
+    border: none;
+    background: none;
+    padding: 0;
+    cursor: pointer;
+    justify-self: start;
+}
+
+/* Menú lateral */
+
+#menu-lateral {
+    position: fixed;
+    top: 0;
+    left: 0;
+
+    width: 350px;
+    max-width: 90vw;
+    height: 100dvh;
+    max-height: 100dvh;
+
+    margin: 0;
+    padding: 25px;
+    border: none;
+    box-sizing: border-box;
+
+    background-color: var(--color-fondo, white);
+    color: var(--color-texto, black);
+
+    overflow-y: auto;
+}
+
+/* Fondo oscuro */
+
+#menu-lateral::backdrop {
+    background-color: rgba(0, 0, 0, 0.5);
+}
+
+/* Animación */
+
+#menu-lateral[open] {
+    animation: aparecerMenu 0.3s ease;
+}
+
+@keyframes aparecerMenu {
+    from {
+        transform: translateX(-100%);
+    }
+
+    to {
+        transform: translateX(0);
+    }
+}
+
+/* Cabecera del menú */
+
+.menu-cabecera {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+
+    padding-bottom: 20px;
+    border-bottom: 1px solid #cccccc;
+}
+
+/* Botón de cerrar */
+
+.cerrar-menu {
+    background: none;
+    border: none;
+    color: inherit;
+    font-size: 32px;
+    cursor: pointer;
+}
+
+/* Categorías */
+
+.menu-navegacion {
+    display: flex;
+    flex-direction: column;
+    margin-top: 20px;
+}
+
+.menu-navegacion a {
+    display: flex;
+    justify-content: space-between;
+
+    padding: 20px 0;
+    border-bottom: 1px solid #cccccc;
+
+    text-decoration: none;
+    color: inherit;
+    font-size: 20px;
+}
+
+.menu-navegacion a:hover {
+    text-decoration: underline;
+}
+
+/* Accesibilidad */
+
+.accesibilidad {
+    margin-top: 35px;
+}
+
+.accesibilidad h3 {
+    font-size: 14px;
+    letter-spacing: 2px;
+}
+
+.accesibilidad select {
+    width: 100%;
+    padding: 10px;
+    margin-top: 10px;
+
+    color: inherit;
+    background-color: var(--color-tarjeta, #f8f8f8);
+    border: 1px solid #cccccc;
+}
+
+.opciones {
+    display: flex;
+    gap: 5px;
+}
+
+.opciones button {
+    flex: 1;
+    padding: 12px 5px;
+
+    background-color: var(--color-tarjeta, #f8f8f8);
+    color: inherit;
+    border: 1px solid #cccccc;
+    cursor: pointer;
+}
+
+.opciones button:hover {
+    text-decoration: underline;
+}
+
+/* Bloquear scroll de la página */
+
+body.menu-abierto {
+    overflow: hidden;
+}
+
+/* Reducir movimiento por accesibilidad */
+
+@media (prefers-reduced-motion: reduce) {
+    #menu-lateral[open] {
+        animation: none;
+    }
 }
