@@ -73,7 +73,7 @@
     };
     if (['claro', 'oscuro', 'sepia'].indexOf(estado.tema) < 0) { estado.tema = 'claro'; }
     if (['pequeno', 'mediano', 'grande'].indexOf(estado.tam) < 0) { estado.tam = 'mediano'; }
-    if (['es', 'en'].indexOf(estado.idioma) < 0) { estado.idioma = 'es'; }
+    if (['es', 'en','it'].indexOf(estado.idioma) < 0) { estado.idioma = 'es'; }
     
     /* Textos para diferentes idiomas */
     const TEXTOS = {
@@ -162,6 +162,7 @@
             herramientas: 'Reading tools'
         }
     };
+    TEXTOS.it = TEXTOS_IT;
     function t(clave, vars) {
         let s = (TEXTOS[estado.idioma] && TEXTOS[estado.idioma][clave]) || TEXTOS.es[clave] || clave;
         Object.keys(vars || {}).forEach(function (k) { s = s.replace('{' + k + '}', vars[k]); });
@@ -170,10 +171,26 @@
 
     // Nombres de sección y etiquetas
     const SECCIONES = {
-        moda: { es: 'Moda', en: 'Fashion' },
-        belleza: { es: 'Belleza', en: 'Beauty' },
-        cultura: { es: 'Cultura', en: 'Culture' },
-        estiloVida: { es: 'Estilo de vida', en: 'Lifestyle' }
+        moda: {
+        es: 'Moda',
+        en: 'Fashion',
+        it: 'Moda'
+    },
+    belleza: {
+        es: 'Belleza',
+        en: 'Beauty',
+        it: 'Bellezza'
+    },
+    cultura: {
+        es: 'Cultura',
+        en: 'Culture',
+        it: 'Cultura'
+    },
+    estiloVida: {
+        es: 'Estilo de vida',
+        en: 'Lifestyle',
+        it: 'Stile di vita'
+    }
     };
     const ETIQUETAS_EN = {
         tendencias: 'trends', sostenibilidad: 'sustainability', consejos: 'tips',
@@ -181,10 +198,20 @@
         bienestar: 'wellbeing', 'gastronomía': 'food'
     };
     const nombreSeccion = (id) => SECCIONES[id][estado.idioma];
-    const nombreEtiqueta = (e) => (estado.idioma === 'en' && ETIQUETAS_EN[e]) ? ETIQUETAS_EN[e] : e;
-    // El contenido de los artículos está en español
-    const langContenido = () => (estado.idioma === 'en' ? 'es' : false);
+    const nombreEtiqueta = (e) => {
+    if (estado.idioma === 'en') {
+        return ETIQUETAS_EN[e] || e;
+    }
 
+    if (estado.idioma === 'it') {
+        return ETIQUETAS_IT[e] || e;
+    }
+
+    return e;
+    };
+    // El contenido de los artículos está en español
+    const langContenido = (a) =>
+        a?.idiomaContenido || estado.idioma;
     // Traducción de los textos estáticos ya existentes en el HTML
     const ESTATICO_EN = {
         'Moda': 'Fashion', 'Belleza': 'Beauty', 'Cultura': 'Culture',
@@ -200,16 +227,72 @@
         'ESTILO DE VIDA': 'LIFESTYLE', 'BUSCADOR': 'SEARCH', 'CUENTA': 'ACCOUNT',
         'SUSCRIPCIÓN': 'SUBSCRIPTION', 'GUARDADOS': 'SAVED'
     };
-    function traducirEstatico() {
-        const sel = 'header *, .menu-navegacion *, .navegacion *, footer *, .ruta *, .pagina *, .novedades *, .destacado-texto *';
-        $$(sel).forEach(function (el) {
-            if (el.children.length > 0) { return; }
-            if (el.dataset.es === undefined) { el.dataset.es = el.textContent; }
-            const original = el.dataset.es.trim();
-            if (ESTATICO_EN[original] === undefined) { return; }
-            el.textContent = estado.idioma === 'en' ? ESTATICO_EN[original] : el.dataset.es;
+  function traducirEstatico() {
+
+    const diccionarios = {
+        es: {},
+        en: {
+            ...ESTATICO_EN,
+            ...ESTATICO_EN_EXTRA
+        },
+        it: ESTATICO_IT
+    };
+
+    const diccionario = diccionarios[estado.idioma];
+
+    const sel = `
+        header *,
+        .menu-navegacion *,
+        .navegacion *,
+        footer *,
+        .ruta *,
+        .pagina h1,
+        .novedades > h1,
+        .destacado-texto *,
+        .saltar,
+        .articulo-pie a
+    `;
+
+    $$(sel).forEach(function (el) {
+
+        if (el.children.length > 0) return;
+
+        if (el.dataset.es === undefined) {
+            el.dataset.es = el.textContent;
+        }
+
+        const original = el.dataset.es.trim();
+
+        el.textContent =
+            diccionario[original] || el.dataset.es;
+    });
+
+    // Traducir las descripciones accesibles
+    $$('header [alt], footer [alt], #menu-lateral [alt], header [aria-label], #menu-lateral[aria-label], #menu-lateral [aria-label], .destacado-imagen')
+        .forEach(function (el) {
+
+        ['alt', 'aria-label'].forEach(function (atributo) {
+
+            if (!el.hasAttribute(atributo)) return;
+
+            const clave = 'data-original-' + atributo;
+
+            if (!el.hasAttribute(clave)) {
+                el.setAttribute(
+                    clave,
+                    el.getAttribute(atributo)
+                );
+            }
+
+            const original = el.getAttribute(clave);
+
+            el.setAttribute(
+                atributo,
+                diccionario[original] || original
+            );
         });
-    }
+    });
+}
 
     /* ============================================================
      * Aviso accesible (aria-live)
@@ -236,10 +319,22 @@
     }
     /*Cambiar el tamaño de letra */
     function aplicarTam() {
-        ['pequeno', 'mediano', 'grande'].forEach(function (x) {
-            document.body.classList.toggle('tam-' + x, x === estado.tam);
-        });
-    }
+    const html = document.documentElement;
+    // Eliminar las clases anteriores
+    html.classList.remove(
+        'tam-pequeno',
+        'tam-mediano',
+        'tam-grande'
+    );
+    // Eliminar las clases antiguas del body
+    document.body.classList.remove(
+        'tam-pequeno',
+        'tam-mediano',
+        'tam-grande'
+    );
+    // Aplicar el tamaño seleccionado
+    html.classList.add('tam-' + estado.tam);
+}
     /*Actualizar los controles de tema, tamaño y idioma según el estado actual */
     function actualizarControles() {
         $$('[data-tema]').forEach(function (b) {
@@ -289,7 +384,9 @@
             }
         },
             crear('option', { value: 'es' }, 'ES \u2013 Español'),
-            crear('option', { value: 'en' }, 'EN \u2013 English'));
+            crear('option', { value: 'en' }, 'EN \u2013 English'),
+            crear('option', { value: 'it' }, 'IT \u2013 Italiano')
+        );
         return crear('div', { class: 'grupo-ajuste' },
             crear('label', { for: select.id, 'data-t': 'idioma', style: 'display:block;font-weight:bold;margin-bottom:8px' }, t('idioma')),
             select);
@@ -405,8 +502,13 @@
         return b;
     }
     function pintarBotonGuardar(b) {
-        const a = ARTICULOS.find(function (x) { return x.id === b.dataset.id; });
-        const guardado = estaGuardado(b.dataset.id);
+    const a = localizarArticulo(
+        ARTICULOS.find(function (x) {
+            return x.id === b.dataset.id;
+        }),
+        estado.idioma
+    );       
+    const guardado = estaGuardado(b.dataset.id);
         b.setAttribute('aria-pressed', String(guardado));
         b.setAttribute('aria-label', t(guardado ? 'quitarAria' : 'guardarAria', { t: a.titulo }));
         b.textContent = (guardado ? '\u2605 ' : '\u2606 ') + t(guardado ? 'guardado' : 'guardar');
@@ -520,7 +622,9 @@
         else { raiz.replaceChildren(filtros, cuerpo); }
 
         function base() {
-            let datos = ARTICULOS.slice();
+            let datos = ARTICULOS.map(function (a) {
+            return localizarArticulo(a, estado.idioma);
+            });
             if (seccion) { datos = datos.filter(function (a) { return a.seccion === seccion; }); }
             if (soloGuardados) {
                 const ids = leerGuardados();
@@ -574,7 +678,7 @@
 
         function crearTarjeta(a) {
             const palabras = contarPalabras(textoArticulo(a));
-            const lc = langContenido();
+            const lc = langContenido(a);
             const enlace = './articulo.html?id=' + encodeURIComponent(a.id) +
                 (filtro.q ? '&q=' + encodeURIComponent(filtro.q) : '');
             const etiquetas = crear('ul', { class: 'lista-etiquetas' });
@@ -641,7 +745,7 @@
             const ol = crear('ol');
             const enlaces = [];
             visibles.forEach(function (a) {
-                const enlace = crear('a', { href: '#art-' + a.id, lang: langContenido() }, a.titulo);
+                const enlace = crear('a', { href: '#art-' + a.id, lang: langContenido(a) }, a.titulo);
                 enlaces.push(enlace);
                 ol.append(crear('li', null, enlace));
             });
@@ -688,9 +792,12 @@
      * ============================================================ */
     function montarArticulo(raiz) {
         const params = new URLSearchParams(window.location.search);
-        const a = ARTICULOS.find(function (x) { return x.id === params.get('id'); });
-        const cuerpo = $('#art-cuerpo', raiz);
-        const lc = langContenido();
+        const original = ARTICULOS.find(function (x) {
+            return x.id === params.get('id');
+        });
+
+        const a = localizarArticulo(original, estado.idioma);        const cuerpo = $('#art-cuerpo', raiz);
+        const lc = langContenido(a);
         if (!a) {
             $('#art-titulo', raiz).textContent = t('noEncontrado');
             cuerpo.replaceChildren(crear('p', null, crear('a', { href: './Principal.html' }, t('volver'))));
@@ -707,7 +814,7 @@
         if (lc) { resumen.setAttribute('lang', lc); } else { resumen.removeAttribute('lang'); }
 
         // Cuerpo del artículo
-        const fechaTxt = new Date(a.fecha + 'T00:00:00').toLocaleDateString(estado.idioma === 'en' ? 'en-GB' : 'es-ES',
+        const fechaTxt = new Date(a.fecha + 'T00:00:00').toLocaleDateString(estado.idioma,
             { year: 'numeric', month: 'long', day: 'numeric' });
         cuerpo.replaceChildren();
         // Imagen principal del artículo

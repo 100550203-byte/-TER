@@ -1,0 +1,994 @@
+
+/* ÉTER - Traducciones */
+
+/* ==================================
+   INTERFAZ EN ITALIANO
+   ================================== */
+
+const TEXTOS_IT = {
+    ajustes: 'Impostazioni di lettura',
+    accesibilidad: 'ACCESSIBILITÀ',
+    tema: 'Tema cromatico',
+    claro: 'Chiaro',
+    oscuro: 'Scuro',
+    sepia: 'Seppia',
+    tamano: 'Dimensione del testo',
+    pequeno: 'Piccolo',
+    mediano: 'Medio',
+    grande: 'Grande',
+    idioma: 'Lingua',
+    buscar: 'Cerca',
+    buscarEtiqueta: 'Cerca articoli',
+    buscarAyuda: 'Titolo, testo o etichetta',
+    etiquetas: 'Filtra per etichetta',
+    todas: 'Tutte',
+    resultados: '{n} articoli trovati',
+    resultado1: '1 articolo trovato',
+    indice: 'Indice',
+    indiceArticulo: 'In questo articolo',
+    indiceNav: 'Indice degli articoli',
+    guardar: 'Salva',
+    guardado: 'Salvato',
+    guardarAria: 'Salva articolo: {t}',
+    quitarAria: 'Rimuovi dai salvati: {t}',
+    avisoGuardado: 'Articolo salvato',
+    avisoQuitado: 'Articolo rimosso dai salvati',
+    minLectura: '{n} min di lettura',
+    palabras: '{n} parole',
+    por: 'Di',
+    leerMas: 'Leggi articolo',
+    progreso: 'Avanzamento della lettura',
+    sinResultados: 'Nessun articolo corrisponde alla ricerca.',
+    sinGuardados: 'Non hai ancora salvato articoli.',
+    explorar: 'Esplora gli articoli',
+    noEncontrado: 'Non abbiamo trovato questo articolo.',
+    volver: 'Torna alla pagina iniziale',
+    limpiar: 'Rimuovi filtri',
+    cargando: 'Caricamento…',
+    herramientas: 'Strumenti di lettura'
+};
+
+
+/* ==================================
+   ETIQUETAS EN ITALIANO
+   ================================== */
+
+const ETIQUETAS_IT = {
+    tendencias: 'tendenze',
+    sostenibilidad: 'sostenibilità',
+    consejos: 'consigli',
+    maquillaje: 'trucco',
+    piel: 'pelle',
+    cine: 'cinema',
+    libros: 'libri',
+    bienestar: 'benessere',
+    'gastronomía': 'gastronomia'
+};
+
+
+/* ==================================
+   TRADUCCIÓN DEL HTML AL ITALIANO
+   ================================== */
+
+const ESTATICO_IT = {
+    'Moda': 'Moda',
+    'Belleza': 'Bellezza',
+    'Cultura': 'Cultura',
+    'Estilo de vida': 'Stile di vita',
+    'Guardados': 'Salvati',
+    'Suscribete': 'Abbonati',
+    'Suscríbete': 'Abbonati',
+    'Secciones': 'Sezioni',
+    'Quiénes somos': 'Chi siamo',
+    'Contacto': 'Contatti',
+    'Ayuda': 'Aiuto',
+    'Preguntas frecuentes': 'Domande frequenti',
+    'Política de privacidad': 'Informativa sulla privacy',
+    'Aviso legal': 'Note legali',
+    'Más allá de lo visible.': 'Oltre il visibile.',
+    'Novedades': 'Novità',
+    'Leer más': 'Leggi di più',
+    'PaginaPrincipal': 'Home',
+    'Buscador': 'Ricerca',
+    'Cuenta': 'Account',
+    'Suscripción': 'Abbonamento',
+    'Artículo': 'Articolo',
+
+    'MODA': 'MODA',
+    'BELLEZA': 'BELLEZZA',
+    'CULTURA': 'CULTURA',
+    'ESTILO DE VIDA': 'STILE DI VITA',
+    'BUSCADOR': 'RICERCA',
+    'CUENTA': 'ACCOUNT',
+    'SUSCRIPCIÓN': 'ABBONAMENTO',
+    'GUARDADOS': 'SALVATI',
+
+    'Saltar al contenido': 'Vai al contenuto',
+    'Abrir menú': 'Apri menu',
+    'Cerrar menú': 'Chiudi menu',
+    'Menú de navegación': 'Menu di navigazione',
+    'ÉTER - Inicio': 'ÉTER - Home',
+    'Maquillaje': 'Trucco',
+    'Imagen de portada pendiente': 'Immagine di copertina in arrivo',
+    'Volver a la portada': 'Torna alla pagina iniziale',
+    'Índice del artículo': 'Indice dell’articolo',
+    'Herramientas de lectura': 'Strumenti di lettura',
+
+    'Roberto Siguero, maquillador': 'Roberto Siguero, truccatore',
+
+    '"Una tendencia que estamos viendo mucho estos últimos años consiste en escoger un color y aplicarlo a todo el rostro para un maquillaje fresco y dinámico"':
+    '«Una tendenza che vediamo spesso negli ultimi anni consiste nello scegliere un colore e applicarlo a tutto il viso per un trucco fresco e dinamico»'
+};
+
+
+/* ==================================
+   TRADUCCIONES ADICIONALES AL INGLÉS
+   ================================== */
+
+const ESTATICO_EN_EXTRA = {
+    'Saltar al contenido': 'Skip to content',
+    'Abrir menú': 'Open menu',
+    'Cerrar menú': 'Close menu',
+    'Menú de navegación': 'Navigation menu',
+    'ÉTER - Inicio': 'ÉTER - Home',
+    'Maquillaje': 'Makeup',
+    'Imagen de portada pendiente': 'Cover image pending',
+    'Volver a la portada': 'Back to the homepage',
+    'Índice del artículo': 'Article contents',
+    'Herramientas de lectura': 'Reading tools',
+
+    'Roberto Siguero, maquillador':
+    'Roberto Siguero, makeup artist',
+
+    '"Una tendencia que estamos viendo mucho estos últimos años consiste en escoger un color y aplicarlo a todo el rostro para un maquillaje fresco y dinámico"':
+    '“One trend we have seen a lot in recent years is choosing a colour and applying it all over the face for a fresh, dynamic makeup look.”'
+};
+
+
+/* ==================================
+   TRADUCCIÓN DE LOS ARTÍCULOS
+
+   Estructura:
+   - Título
+   - Resumen
+   - Texto alternativo de la imagen
+   - Secciones y párrafos
+   ================================== */
+
+const TRADUCCIONES_ARTICULOS = {
+
+    /* ==================================
+       MODA
+       ================================== */
+
+    'sastreria-oversize': {
+
+        en: [
+            'The elegance of oversized tailoring',
+
+            'Roomy blazers, flowing trousers and new proportions: a way to dress freely without sacrificing elegance.',
+
+            'Grey oversized blazer',
+
+            [
+                [
+                    'Balancing proportions',
+
+                    'A broad-shouldered blazer can transform a simple outfit. The charm of oversized tailoring lies in balancing the volume of the garment with the rest of the silhouette.',
+
+                    'Combining a loose jacket with straight-leg trousers or a fitted T-shirt creates contrast without sacrificing comfort.'
+                ],
+
+                [
+                    'A palette that works',
+
+                    'Grey, black and brown offer a versatile base for experimenting with different fabrics. A white shirt or a brightly coloured accessory can break up a uniform outfit.'
+                ],
+
+                [
+                    'From work to the weekend',
+
+                    'The same blazer can be paired with loafers during the day and trainers on Saturday. Changing accessories makes one garment work in very different situations.'
+                ]
+            ]
+        ],
+
+        it: [
+            'L’eleganza della sartoria oversize',
+
+            'Blazer ampi, pantaloni fluidi e nuove proporzioni: un modo di vestirsi in libertà senza rinunciare all’eleganza.',
+
+            'Blazer oversize grigio',
+
+            [
+                [
+                    'L’equilibrio delle proporzioni',
+
+                    'Un blazer dalle spalle ampie può trasformare un look semplice. Il fascino della sartoria oversize sta nel trovare un equilibrio tra il volume del capo e il resto della silhouette.',
+
+                    'Abbinare una giacca ampia a pantaloni dritti o a una maglietta aderente crea contrasto senza rinunciare alla comodità.'
+                ],
+
+                [
+                    'Una palette che funziona',
+
+                    'Grigio, nero e marrone offrono una base versatile per sperimentare con tessuti diversi. Una camicia bianca o un accessorio di colore intenso possono spezzare l’uniformità del look.'
+                ],
+
+                [
+                    'Dal lavoro al fine settimana',
+
+                    'Lo stesso blazer può essere abbinato a mocassini durante il giorno e a sneakers il sabato. Cambiare gli accessori permette di sfruttare un capo in situazioni molto diverse.'
+                ]
+            ]
+        ]
+    },
+
+
+    'moda-circular': {
+
+        en: [
+            'Circular fashion: dressing better by buying less',
+
+            'Discover how to give clothes a second life and build a more thoughtful, personal and lasting wardrobe.',
+
+            'Person wearing second-hand clothes',
+
+            [
+                [
+                    'Rediscovering your wardrobe',
+
+                    'Before buying something new, it is worth looking at what we already own. A forgotten shirt can take on a different character with another belt, skirt or jacket.',
+
+                    'Photographing favourite outfits helps us remember combinations and reduces the feeling of having nothing to wear.'
+                ],
+
+                [
+                    'Second-hand as an alternative',
+
+                    'Second-hand shops offer pieces that do not always appear in current collections. Checking seams, stains and the condition of the fabric helps us choose garments that can stay with us for a long time.'
+                ],
+
+                [
+                    'Care before replacing',
+
+                    'Repairing a button, adjusting a hem or following washing instructions are small gestures that can extend the life of clothes. Sustainability also begins with those everyday habits.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Moda circolare: vestirsi meglio comprando meno',
+
+            'Scopri come dare una seconda vita ai tuoi abiti e costruire un guardaroba più consapevole, personale e duraturo.',
+
+            'Persona che indossa abiti di seconda mano',
+
+            [
+                [
+                    'Riscoprire il guardaroba',
+
+                    'Prima di acquistare un capo nuovo, vale la pena rivedere ciò che abbiamo già. Una camicia dimenticata può acquistare un carattere diverso abbinandola a una cintura, una gonna o una giacca differente.',
+
+                    'Fotografare i look preferiti aiuta a ricordare gli abbinamenti e riduce la sensazione di non avere nulla da indossare.'
+                ],
+
+                [
+                    'L’usato come alternativa',
+
+                    'I negozi di seconda mano permettono di scoprire capi che non sempre compaiono nelle collezioni attuali. Controllare le cuciture, le macchie e lo stato del tessuto aiuta a scegliere indumenti che possano accompagnarci ancora a lungo.'
+                ],
+
+                [
+                    'Prendersi cura prima di sostituire',
+
+                    'Riparare un bottone, sistemare un orlo o seguire le istruzioni di lavaggio sono piccoli gesti che possono prolungare la vita degli abiti. La sostenibilità comincia anche da queste abitudini quotidiane.'
+                ]
+            ]
+        ]
+    },
+
+
+    'colores-invierno': {
+
+        en: [
+            'Burgundy, chocolate and grey: a winter palette',
+
+            'Three colours, countless combinations and an invitation to explore the textures of the colder season.',
+
+            'Person wearing dark winter clothes',
+
+            [
+                [
+                    'Burgundy takes centre stage',
+
+                    'A burgundy bag or knitted jumper adds depth to a neutral outfit. It is an interesting alternative to black when we want an expressive detail without using overly bright colours.'
+                ],
+
+                [
+                    'The warmth of chocolate',
+
+                    'Chocolate brown goes particularly well with cream and beige garments. Suede, wool and corduroy offer different ways to bring a sense of warmth to the same outfit.'
+                ],
+
+                [
+                    'Grey brings it all together',
+
+                    'A grey coat brings the other two shades together without competing with them. For those who prefer a minimalist aesthetic, combining different shades of grey also creates an interesting outfit without prints.',
+
+                    'Rather than following a rule, it is about discovering which colours make us comfortable and best represent our style.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Bordeaux, cioccolato e grigio: una palette per l’inverno',
+
+            'Tre colori, molteplici abbinamenti e un invito a esplorare le texture della stagione fredda.',
+
+            'Persona con abiti invernali dai toni scuri',
+
+            [
+                [
+                    'Il bordeaux protagonista',
+
+                    'Una borsa bordeaux o un maglione in questa tonalità dona profondità a un look neutro. È un’alternativa interessante al nero quando cerchiamo un dettaglio espressivo senza usare colori troppo accesi.'
+                ],
+
+                [
+                    'Il calore del cioccolato',
+
+                    'Il marrone cioccolato si abbina particolarmente bene ai capi color crema e beige. Camoscio, lana e velluto a coste offrono modi diversi di aggiungere una sensazione di calore allo stesso look.'
+                ],
+
+                [
+                    'Il grigio come punto d’incontro',
+
+                    'Un cappotto grigio unisce le altre due tonalità senza competere con esse. Per chi preferisce un’estetica minimalista, combinare diverse intensità di grigio crea un look interessante anche senza stampe.',
+
+                    'Più che seguire una regola, si tratta di scoprire quali colori ci fanno sentire a nostro agio e rappresentano meglio il nostro stile.'
+                ]
+            ]
+        ]
+    },
+
+
+    /* ==================================
+       BELLEZA
+       ================================== */
+
+    'maquillaje-monocromo': {
+
+        en: [
+            'Monochromatic makeup: one colour, endless possibilities',
+
+            'A simple way to harmonise lips, cheeks and eyelids using the same family of colours.',
+
+            'Person applying monochromatic makeup',
+
+            [
+                [
+                    'The beauty of simplicity',
+
+                    'Monochromatic makeup begins with a very simple idea: repeating a family of shades across different areas of the face. Soft pink, peach or terracotta can become the common thread throughout the look.',
+
+                    'Not all products need to be exactly the same colour. Small differences in intensity add depth and maintain visual harmony.'
+                ],
+
+                [
+                    'Playing with finishes',
+
+                    'A cream blush, satin eyeshadow and matte lipstick can share a shade while offering different results. Each cosmetic should be used only in the areas it is formulated for, especially around the eyes.'
+                ],
+
+                [
+                    'Makeup for every occasion',
+
+                    'During the day we can choose soft, blended colours. For a special occasion, intensifying the lipstick or adding a luminous finish lets us reinterpret the same idea without starting from scratch.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Trucco monocromatico: un colore, infinite possibilità',
+
+            'Una proposta semplice per armonizzare labbra, guance e palpebre con la stessa famiglia di colori.',
+
+            'Persona che applica un trucco monocromatico',
+
+            [
+                [
+                    'La bellezza della semplicità',
+
+                    'Il trucco monocromatico parte da un’idea molto semplice: ripetere una famiglia di tonalità in diverse zone del viso. Un rosa delicato, un pesca o un terracotta possono diventare il filo conduttore di tutto il trucco.',
+
+                    'Non è necessario che tutti i prodotti abbiano esattamente lo stesso colore. Piccole differenze di intensità aggiungono profondità e mantengono l’armonia visiva.'
+                ],
+
+                [
+                    'Giocare con le finiture',
+
+                    'Un blush in crema, un ombretto satinato e un rossetto opaco possono condividere una tonalità e offrire risultati diversi. È opportuno usare ogni cosmetico solo nelle zone per cui è formulato, soprattutto intorno agli occhi.'
+                ],
+
+                [
+                    'Un trucco per ogni occasione',
+
+                    'Durante il giorno possiamo scegliere colori delicati e sfumati. Per un’occasione speciale, intensificare il rossetto o aggiungere un finish luminoso permette di reinterpretare la stessa idea senza ricominciare da zero.'
+                ]
+            ]
+        ]
+    },
+
+
+    'piel-invierno': {
+
+        en: [
+            'A beauty ritual for winter',
+
+            'Fewer steps and more attention to small personal care habits during the colder months.',
+
+            'Person caring for their skin in winter',
+
+            [
+                [
+                    'Simplifying the routine',
+
+                    'Winter invites us to review the products we use every day. Instead of filling the bathroom with new items, we can pay attention to how our skin responds to gentle cleansing and a suitable moisturiser.',
+
+                    'Washing with lukewarm water and avoiding vigorous rubbing are small habits that help keep a routine comfortable.'
+                ],
+
+                [
+                    'A more practical toiletry bag',
+
+                    'Organising products by frequency of use saves time each morning. Lip balm, hand cream and everyday cosmetics can form a small kit to take out of the house.'
+                ],
+
+                [
+                    'Listening to your skin’s needs',
+
+                    'Not all skin needs the same things. Consistency and tolerance matter more than adding steps. Sun protection remains relevant in winter; if irritation persists, consult a healthcare professional.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Il rituale di bellezza che accompagna l’inverno',
+
+            'Meno passaggi e più attenzione alle piccole abitudini di cura personale durante i mesi freddi.',
+
+            'Persona che si prende cura della pelle in inverno',
+
+            [
+                [
+                    'Semplificare la routine',
+
+                    'L’inverno invita a rivedere i prodotti che usiamo ogni giorno. Invece di riempire il bagno di novità, possiamo osservare come la pelle risponde a una detersione delicata e a una crema idratante adatta.',
+
+                    'Lavarsi con acqua tiepida ed evitare di strofinare con forza sono piccole abitudini che aiutano a mantenere una routine confortevole.'
+                ],
+
+                [
+                    'Un beauty case più pratico',
+
+                    'Organizzare i prodotti in base alla frequenza d’uso permette di risparmiare tempo ogni mattina. Un balsamo labbra, una crema mani e i cosmetici abituali possono formare un piccolo kit da portare fuori casa.'
+                ],
+
+                [
+                    'Ascoltare le esigenze della pelle',
+
+                    'Non tutte le pelli hanno le stesse esigenze. La costanza e la tollerabilità dei prodotti contano più dell’accumulo di passaggi. La protezione solare resta importante in inverno; in caso di irritazione persistente, è opportuno consultare un professionista sanitario.'
+                ]
+            ]
+        ]
+    },
+
+
+    'maquillaje-natural': {
+
+        en: [
+            'Less is more: the art of natural makeup',
+
+            'Light textures, soft shades and small details for an everyday makeup look with personality.',
+
+            'Person wearing natural makeup',
+
+            [
+                [
+                    'A base that lets your style breathe',
+
+                    'Natural makeup is not about hiding every facial feature but about highlighting those we like. Light coverage or a little concealer may be enough for someone seeking a subtle finish.'
+                ],
+
+                [
+                    'Light and colour in small doses',
+
+                    'A touch of blush can bring attention to the cheeks, while brushed eyebrows add definition. Choosing a lipstick close to the natural lip colour helps keep the look coherent.'
+                ],
+
+                [
+                    'Freedom to choose',
+
+                    'There is no compulsory number of products or single way to achieve a natural finish. Some people enjoy a five-minute routine; others prefer to spend more time on the details.',
+
+                    'The best result is one that lets us recognise ourselves in the mirror and feel comfortable with our own image.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Meno è meglio: l’arte del trucco naturale',
+
+            'Texture leggere, tonalità delicate e piccoli dettagli per un trucco quotidiano con personalità.',
+
+            'Persona con trucco naturale',
+
+            [
+                [
+                    'Una base che lascia respirare lo stile',
+
+                    'Il trucco naturale non consiste nel nascondere tutti i lineamenti del viso, ma nel valorizzare quelli che ci piacciono. Una coprenza leggera o un po’ di correttore possono bastare a chi cerca un risultato discreto.'
+                ],
+
+                [
+                    'Luce e colore in piccole dosi',
+
+                    'Un tocco di blush può dare risalto alle guance, mentre sopracciglia pettinate aggiungono definizione. Scegliere un rossetto vicino al colore naturale delle labbra aiuta a mantenere l’armonia del look.'
+                ],
+
+                [
+                    'La libertà di scegliere',
+
+                    'Non esiste un numero obbligatorio di prodotti né un unico modo per ottenere un risultato naturale. Alcune persone apprezzano una routine di cinque minuti; altre preferiscono dedicare più tempo ai dettagli.',
+
+                    'Il risultato migliore è quello che ci permette di riconoscerci allo specchio e sentirci a nostro agio con la nostra immagine.'
+                ]
+            ]
+        ]
+    },
+
+
+    /* ==================================
+       CULTURA
+       ================================== */
+
+    'cine-autor-sofa': {
+
+        en: [
+            'An evening of auteur cinema at home',
+
+            'Another way to enjoy the seventh art: discover stories, notice details and turn a film into an experience.',
+
+            'Person watching a film at home',
+
+            [
+                [
+                    'Looking beyond the story',
+
+                    'Auteur cinema invites us to pay attention to how a story is told. Shot composition, silences, music and colour can convey as much as dialogue.',
+
+                    'Instead of always choosing by genre, we can explore films by the same director or discover productions from other countries.'
+                ],
+
+                [
+                    'Preparing the screening',
+
+                    'Turning off notifications, adjusting the lighting and setting aside time to watch without interruptions helps us enjoy the details. Subtitles bring us closer to the characters’ original voices.'
+                ],
+
+                [
+                    'A conversation after the credits',
+
+                    'Sharing impressions with friends or noting a scene that surprised us extends the experience. We do not need to understand every symbol to enjoy a film: there is room for questions and personal interpretations too.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Una serata di cinema d’autore a casa',
+
+            'Un altro modo di godersi la settima arte: scoprire storie, osservare i dettagli e trasformare un film in un’esperienza.',
+
+            'Persona che guarda un film a casa',
+
+            [
+                [
+                    'Guardare oltre la storia',
+
+                    'Il cinema d’autore invita a prestare attenzione al modo in cui si racconta una storia. La composizione delle inquadrature, i silenzi, la musica e il colore possono comunicare quanto i dialoghi.',
+
+                    'Invece di scegliere sempre per genere, possiamo esplorare i film dello stesso regista o scoprire produzioni di altri paesi.'
+                ],
+
+                [
+                    'Preparare la proiezione',
+
+                    'Disattivare le notifiche, regolare l’illuminazione e riservare tempo per vedere il film senza interruzioni aiuta ad apprezzare i dettagli. I sottotitoli ci avvicinano alle voci originali dei personaggi.'
+                ],
+
+                [
+                    'Una conversazione dopo i titoli di coda',
+
+                    'Condividere le impressioni con gli amici o annotare una scena che ci ha sorpreso prolunga l’esperienza. Non occorre comprendere ogni simbolo per apprezzare un film: c’è spazio anche per le domande e le interpretazioni personali.'
+                ]
+            ]
+        ]
+    },
+
+
+    'librerias-independientes': {
+
+        en: [
+            'Independent bookshops: places to discover stories',
+
+            'An invitation to visit small bookshops, talk with the people who care for them and find unexpected reads.',
+
+            'Independent bookshop with books on display',
+
+            [
+                [
+                    'The value of a recommendation',
+
+                    'Entering a bookshop without a particular title in mind can be a creative experience. Booksellers know their shelves and can guide the search based on an emotion, a topic or a book we enjoyed.'
+                ],
+
+                [
+                    'Spaces for sharing culture',
+
+                    'Many bookshops organise launches, conversations and reading clubs. These activities let us discover new perspectives and approach books we might not have chosen ourselves.',
+
+                    'They also offer a chance to discover small publishers and genres rarely found on our own shelves.'
+                ],
+
+                [
+                    'Choosing without rushing',
+
+                    'Reading a few pages, looking at illustrations and being surprised by a cover are ways to explore. A visit to a bookshop can become a weekend plan even without intending to buy a book.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Librerie indipendenti: luoghi per scoprire storie',
+
+            'Un invito a visitare piccole librerie, parlare con chi se ne prende cura e trovare letture inaspettate.',
+
+            'Libreria indipendente con libri esposti',
+
+            [
+                [
+                    'Il valore di un consiglio',
+
+                    'Entrare in una libreria senza un titolo preciso in mente può essere un’esperienza creativa. I librai conoscono i loro scaffali e possono orientare la ricerca partendo da un’emozione, un tema o una lettura che ci è piaciuta.'
+                ],
+
+                [
+                    'Spazi per condividere la cultura',
+
+                    'Molte librerie organizzano presentazioni, conversazioni e gruppi di lettura. Queste attività permettono di scoprire nuove prospettive e avvicinarsi a libri che forse non avremmo scelto da soli.',
+
+                    'Sono anche un’occasione per conoscere piccole case editrici e generi poco presenti nei nostri scaffali.'
+                ],
+
+                [
+                    'Scegliere senza fretta',
+
+                    'Leggere qualche pagina, osservare le illustrazioni e lasciarsi sorprendere da una copertina sono modi di esplorare. Una visita in libreria può diventare un programma per il fine settimana, anche senza l’intenzione di comprare un libro.'
+                ]
+            ]
+        ]
+    },
+
+
+    'del-libro-a-la-pantalla': {
+
+        en: [
+            'From book to screen: two ways to tell a story',
+
+            'Literature and cinema meet in adaptations, where the same story gains different languages and perspectives.',
+
+            'Still from a film based on a book',
+
+            [
+                [
+                    'The reader’s imagination',
+
+                    'When we read a novel, we mentally construct the settings and the characters’ voices. Each reader may imagine the same room, conversation or landscape described by the author differently.'
+                ],
+
+                [
+                    'The language of images',
+
+                    'A film adaptation transforms those words into images, sounds and performances. To condense a story into a film, some scenes change order and certain characters may take on a different importance.',
+
+                    'These choices need not make the adaptation an imperfect copy: they can also offer a new reading of the work.'
+                ],
+
+                [
+                    'A double experience',
+
+                    'Reading a book and then watching its adaptation allows us to compare how both languages work. We can observe which emotions each version conveys and which details appear in only one of them.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Dal libro allo schermo: due modi di raccontare una storia',
+
+            'Letteratura e cinema si incontrano negli adattamenti, dove la stessa storia assume linguaggi e prospettive differenti.',
+
+            'Fotogramma di un film tratto da un libro',
+
+            [
+                [
+                    'L’immaginazione del lettore',
+
+                    'Quando leggiamo un romanzo, costruiamo mentalmente gli ambienti e le voci dei personaggi. Ogni lettore può immaginare in modo diverso la stessa stanza, conversazione o paesaggio descritti dall’autore.'
+                ],
+
+                [
+                    'Il linguaggio delle immagini',
+
+                    'Un adattamento cinematografico trasforma quelle parole in immagini, suoni e interpretazioni. Per condensare una storia in un film, alcune scene cambiano ordine e certi personaggi possono assumere un’importanza diversa.',
+
+                    'Queste scelte non rendono necessariamente l’adattamento una copia imperfetta: possono anche offrire una nuova lettura dell’opera.'
+                ],
+
+                [
+                    'Una doppia esperienza',
+
+                    'Leggere un libro e poi vedere il suo adattamento permette di confrontare il funzionamento dei due linguaggi. Possiamo osservare quali emozioni trasmette ogni versione e quali dettagli compaiono soltanto in una delle due.'
+                ]
+            ]
+        ]
+    },
+
+
+    /* ==================================
+       ESTILO DE VIDA
+       ================================== */
+
+    'lectura-lenta': {
+
+        en: [
+            'Slow living: rediscovering the pleasure of unhurried reading',
+
+            'Small rituals to make space for reading and enjoy everyday moments without turning them into another obligation.',
+
+            'Person reading a book in a park',
+
+            [
+                [
+                    'Finding a moment of your own',
+
+                    'Reading a few pages on waking or before bed can be a pleasant way to separate different parts of the day. There is no need to set a book target or track how far we get in each session.'
+                ],
+
+                [
+                    'Creating a reading corner',
+
+                    'A comfortable chair, suitable lighting and a place to leave the book are enough to prepare a small space. Keeping the book handy makes it easier to resume when a free moment appears.',
+
+                    'Silencing the phone can help if notifications distract us, although everyone can find their own way to concentrate.'
+                ],
+
+                [
+                    'Enjoying without watching the clock',
+
+                    'Rereading a paragraph, closing the book to reflect or abandoning a story that does not interest us is also part of the experience. Reading slowly is not a competition but a way to enjoy paying attention.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Slow living: ritrovare il piacere di leggere senza fretta',
+
+            'Piccoli rituali per riservare uno spazio alla lettura e godersi i momenti quotidiani senza trasformarli in un altro obbligo.',
+
+            'Persona che legge un libro in un parco',
+
+            [
+                [
+                    'Trovare un momento tutto proprio',
+
+                    'Leggere qualche pagina al risveglio o prima di dormire può essere un modo piacevole per separare diverse parti della giornata. Non è necessario fissare un obiettivo di libri né controllare quanto si avanza in ogni sessione.'
+                ],
+
+                [
+                    'Creare un angolo di lettura',
+
+                    'Una sedia comoda, una luce adeguata e un posto dove lasciare il libro bastano per preparare un piccolo spazio. Avere il libro a portata di mano facilita riprendere la lettura quando si presenta un momento libero.',
+
+                    'Mettere il telefono in modalità silenziosa può aiutare se le notifiche ci distraggono, anche se ognuno può trovare il proprio modo di concentrarsi.'
+                ],
+
+                [
+                    'Godersi la lettura senza misurare il tempo',
+
+                    'Rileggere un paragrafo, chiudere il libro per riflettere o abbandonare una storia che non ci interessa fa parte dell’esperienza. Leggere lentamente non è una competizione, ma un modo per assaporare l’attenzione.'
+                ]
+            ]
+        ]
+    },
+
+
+    'cocina-temporada': {
+
+        en: [
+            'Winter flavours: the art of seasonal cooking',
+
+            'Citrus fruits, vegetables and pulses inspire simple home cooking full of contrasts.',
+
+            'Table with winter dishes and seasonal produce',
+
+            [
+                [
+                    'Taking inspiration from the market',
+
+                    'Fruit and vegetable stalls are a good source of ideas for refreshing the menu. In winter, produce such as leeks, cabbages, oranges and mandarins allows us to combine fresh flavours with comforting dishes.'
+                ],
+
+                [
+                    'A table full of contrasts',
+
+                    'Pumpkin soup with toasted seeds can accompany an orange and olive salad. Pulses work in different combinations with vegetables, herbs and spices, without complicated preparation.',
+
+                    'Taking care with presentation, even for an everyday meal, invites us to discover the colours and textures of the ingredients.'
+                ],
+
+                [
+                    'Making the most of what we have',
+
+                    'Planning meals around food already at home can prevent unnecessary purchases. Storing and preserving leftovers correctly lets us use them in new dishes and reduce waste.'
+                ]
+            ]
+        ],
+
+        it: [
+            'Sapori d’inverno: l’arte di cucinare con la stagione',
+
+            'Agrumi, verdure e legumi ispirano una cucina casalinga, semplice e ricca di contrasti.',
+
+            'Tavola con piatti invernali e prodotti di stagione',
+
+            [
+                [
+                    'Prendere ispirazione dal mercato',
+
+                    'I banchi di frutta e verdura sono una buona fonte di idee per rinnovare il menu. In inverno prodotti come porri, cavoli, arance e mandarini permettono di combinare sapori freschi con piatti confortanti.'
+                ],
+
+                [
+                    'Una tavola ricca di contrasti',
+
+                    'Una crema di zucca con semi tostati può accompagnare un’insalata di arance e olive. I legumi si prestano a diversi abbinamenti con verdure, erbe aromatiche e spezie, senza preparazioni complicate.',
+
+                    'Curare la presentazione, anche di un pasto quotidiano, invita a scoprire i colori e le consistenze degli ingredienti.'
+                ],
+
+                [
+                    'Valorizzare ciò che abbiamo',
+
+                    'Pianificare i pasti a partire dagli alimenti già presenti in casa può evitare acquisti inutili. Conservare correttamente gli avanzi permette di usarli in nuove preparazioni e ridurre gli sprechi.'
+                ]
+            ]
+        ]
+    },
+
+
+    'domingo-desconexion': {
+
+        en: [
+            'The art of an unhurried Sunday',
+
+            'Leisurely breakfasts, short walks and time to enjoy the simplest plans.',
+
+            'Person enjoying a Sunday at home',
+
+            [
+                [
+                    'A different morning',
+
+                    'A Sunday can begin with breakfast prepared without constantly looking at the clock. Coffee, toast and a little music are enough to change the rhythm of an ordinary morning.'
+                ],
+
+                [
+                    'Discovering what is nearby',
+
+                    'Walking around a familiar neighbourhood lets us rediscover details that go unnoticed during the week. A facade, a small shop or a sunny bench can become part of a spontaneous plan.',
+
+                    'There is no need to organise a complicated excursion: choosing a short, comfortable route can also be pleasant.'
+                ],
+
+                [
+                    'Making room for spontaneity',
+
+                    'Setting aside time to listen to music, cook or talk to someone dear does not require a perfect schedule. A day off need not be productive or resemble other people’s days. What matters is finding activities we genuinely feel like doing.'
+                ]
+            ]
+        ],
+
+        it: [
+            'L’arte di una domenica senza fretta',
+
+            'Colazioni tranquille, piccole passeggiate e tempo per godersi i programmi più semplici.',
+
+            'Persona che si gode una domenica a casa',
+
+            [
+                [
+                    'Una mattina diversa',
+
+                    'Una domenica può iniziare con una colazione preparata senza guardare continuamente l’orologio. Un caffè, una fetta di pane tostato e un po’ di musica bastano per cambiare il ritmo di una mattina abituale.'
+                ],
+
+                [
+                    'Uscire a scoprire ciò che è vicino',
+
+                    'Passeggiare in un quartiere conosciuto permette di riscoprire dettagli che passano inosservati durante la settimana. Una facciata, un piccolo negozio o una panchina al sole possono diventare parte di un programma improvvisato.',
+
+                    'Non occorre organizzare un’escursione complessa: anche scegliere un percorso breve e comodo può essere piacevole.'
+                ],
+
+                [
+                    'Lasciare spazio alla spontaneità',
+
+                    'Riservare un po’ di tempo per ascoltare musica, cucinare o conversare con una persona cara non richiede un’agenda perfetta. Un giorno di riposo non deve essere produttivo né assomigliare a quello degli altri. L’importante è trovare attività che abbiamo davvero voglia di fare.'
+                ]
+            ]
+        ]
+    }
+
+};
+
+
+/* ==================================
+   FUNCIÓN PARA TRADUCIR LOS ARTÍCULOS
+   ================================== */
+
+function localizarArticulo(a, idioma) {
+
+    // Comprobar si existe el artículo
+    if (!a) return a;
+
+    // Buscar la traducción mediante el ID
+    const traduccion =
+        TRADUCCIONES_ARTICULOS[a.id]?.[idioma];
+
+    // Mantener el artículo original si está en español
+    // o no existe una traducción
+    if (!traduccion) {
+        return {
+            ...a,
+            idiomaContenido: 'es'
+        };
+    }
+
+    // Obtener el contenido traducido
+    const [titulo, resumen, alt, secciones] = traduccion;
+
+    // Mantener el ID, la imagen, la fecha y las etiquetas
+    return {
+        ...a,
+
+        titulo,
+        resumen,
+        alt,
+
+        idiomaContenido: idioma,
+
+        autor: a.autor === 'Redacción ÉTER'
+            ? (idioma === 'it'
+                ? 'Redazione ÉTER'
+                : 'ÉTER Editorial Team')
+            : a.autor,
+
+        secciones: secciones.map(
+            ([titulo, ...parrafos]) => ({
+                titulo,
+                parrafos
+            })
+        )
+    };
+}

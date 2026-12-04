@@ -28,12 +28,31 @@ body.sepia {
     --color-borde: #b8a78d;
     --color-tarjeta: #ede3cf;
 }
+/* Tamaño general de la fuente */
+
+html {
+    font-size: 16px;
+}
+
+html.tam-pequeno {
+    font-size: 14px;
+}
+
+html.tam-mediano {
+    font-size: 16px;
+}
+
+html.tam-grande {
+    font-size: 20px;
+}
 /* Estilos para el encabezado */
-.menu {
-    width: 50px;
+.menu,
+.cuenta,
+.menu { width: 50px;    
     height: auto;
     justify-self: start;
 }
+
 .logo {
     width: 100px;
     height: auto;
@@ -44,10 +63,6 @@ body.sepia {
     align-items: center;
     justify-content: flex-end;
     gap: 20px;
-}
-.cuenta {
-    width: 50px;
-    height: auto;
 }
 .buscador {
     width: 50px;
@@ -75,7 +90,6 @@ header {
     /* Para que el encabezado se superponga a otros elementos de la página */
     z-index: 1000;
 }
-
 
 /* Estilos para el pie de página */
 footer {
@@ -130,9 +144,11 @@ footer a:hover {
     text-decoration: underline;
 }
 
-.ruta{
+.ruta {
     display: flex;
     justify-self: start;
+    gap: 5px;
+    flex-wrap: wrap;
 }
 .ruta p{
     font-size: small;
@@ -291,12 +307,16 @@ header > .enlace-logo { justify-self: center; }
 body.oscuro .menu, body.oscuro .cuenta, body.oscuro .buscador,
 body.oscuro header .logo, body.oscuro .menu-cabecera .logo { filter: invert(1); }
 .ruta a { color: var(--color-texto); }
-.ruta { gap: 5px; flex-wrap: wrap; }
 #controles-menu { display: grid; gap: 22px; }
 #controles-menu .botones { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 4px; }
 #controles-menu .btn-opcion { min-width: 0; padding: 8px 3px; font-size: .85rem; }
 #controles-menu .btn-opcion[aria-pressed="true"]::before { content: ""; }
 #controles-menu .btn-opcion[aria-pressed="true"] { text-decoration: underline; }
+@media (max-width: 800px) {
+    .footer-contenido { grid-template-columns: 1fr; }
+    .hderecha { gap: 12px; }
+}
+
 @media (max-width: 550px) {
     header { grid-template-columns: minmax(0, 1fr) auto minmax(0, 1fr); padding: 6px; }
     .menu, .cuenta, .buscador { width: 35px; }
@@ -308,13 +328,11 @@ body.oscuro header .logo, body.oscuro .menu-cabecera .logo { filter: invert(1); 
 }
 .navegacion {
     display: flex;
+    flex-wrap: wrap;
     justify-content: center;
     gap: 20px;
     margin-bottom: 20px;
-    padding-top: 0px;
-    padding-bottom: 10px;
-    padding-left: 0;
-    padding-right: 0;
+    padding: 0 0 10px;
     border-bottom: 1px solid var(--color-texto);
 
 }
@@ -330,4 +348,162 @@ main {
     background-color: var(--color-fondo);
     color: var(--color-texto);
     padding: 30px 5%;
+}
+/* ==================================
+   TAMAÑOS DE TEXTO COMUNES
+   ================================== */
+
+body {
+    font-size: 1rem;
+}
+
+/* Encabezados */
+
+h1 {
+    font-size: 2rem;
+}
+
+h2 {
+    font-size: 1.5rem;
+}
+
+h3 {
+    font-size: 1.17rem;
+}
+
+h4 {
+    font-size: 1rem;
+}
+
+h5 {
+    font-size: 0.875rem;
+}
+
+h6 {
+    font-size: 0.75rem;
+}
+
+/* Elementos de formularios */
+
+button,
+input,
+select,
+textarea {
+    font-family: inherit;
+    font-size: inherit;
+}
+
+/* Encabezado */
+
+.suscripcion {
+    font-size: 1rem;
+}
+
+/* Navegación horizontal */
+
+.navegacion {
+    flex-wrap: wrap;
+}
+
+.navegacion a {
+    font-size: 1rem;
+}
+
+/* Ruta de navegación */
+
+.ruta p,
+.ruta a {
+    font-size: 0.875rem;
+}
+
+/* Menú lateral */
+
+.cerrar-menu {
+    font-size: 2rem;
+}
+
+.menu-navegacion a {
+    font-size: 1.25rem;
+}
+
+/* Accesibilidad */
+
+.accesibilidad h3 {
+    font-size: 0.875rem;
+}
+
+.accesibilidad label,
+.accesibilidad legend,
+.accesibilidad select {
+    font-size: 1rem;
+}
+
+#controles-menu .btn-opcion {
+    font-size: 0.85rem;
+    overflow-wrap: anywhere;
+}
+
+/* Pie de página */
+
+.footer-logo p {
+    font-size: 0.875rem;
+}
+
+.footer-columna h1 {
+    font-size: 1.125rem;
+}
+
+footer a {
+    font-size: 0.9375rem;
+}
+
+/* Evitar desbordamientos al aumentar el texto */
+
+.hderecha {
+    flex-wrap: wrap;
+}
+
+.pagina,
+.footer-columna,
+.menu-navegacion,
+.accesibilidad {
+    overflow-wrap: anywhere;
+}
+
+/* Adaptación del menú con texto grande */
+
+html.tam-grande #controles-menu .botones {
+    grid-template-columns: repeat(
+        auto-fit, minmax(75px, 1fr)
+    );
+}
+
+/* Responsive */
+
+@media (max-width: 550px) {
+
+    header .suscripcion {
+        font-size: 0.75rem;
+    }
+
+    .navegacion {
+        gap: 12px;
+    }
+
+    .pagina h1 {
+        font-size: 1.75rem;
+    }
+
+    .footer-contenido {
+        grid-template-columns: 1fr;
+    }
+
+    html.tam-grande header {
+        grid-template-columns: auto 1fr;
+    }
+
+    html.tam-grande .hderecha {
+        grid-column: 1 / -1;
+        justify-content: center;
+    }
 }

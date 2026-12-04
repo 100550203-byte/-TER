@@ -1,8 +1,4 @@
-
 /* Estilos para el contenido principal */
-
-
-
 
 /* Estilo de main contenido */
 .destacado {
@@ -30,7 +26,8 @@
     color: var(--color-texto);
 }
 
-.destacado-texto h1 {
+.destacado-texto h1,
+.novedades h1 {
     font-family: Georgia, serif;
     font-size: 2rem;
     margin: 15px 0;
@@ -45,15 +42,18 @@
     line-height: 1.6;
 }
 
-.destacado-texto a {
-    color: var(--color-texto);
+.destacado-texto p:not(.categoria) {
+    font-size: var(--tam-texto);
 }
 
-.novedades h1{
-    font-family: Georgia, serif;
-    font-size: 2rem;
-    margin: 15px 0;
+.destacado-texto a {
+    color: var(--color-texto);
+    font-size: 1rem;
+}
+
+.novedades h1 {
     text-decoration: underline;
+    font-size: 2rem;
 }
 /* Portada */
 .novedades { margin-top: 45px; }
@@ -65,5 +65,15 @@
 /* El texto destacado se posiciona respecto a su imagen */
 @media (max-width: 700px) {
     .destacado-imagen { height: 300px; }
-    .destacado-texto { position: static; width: 100%; }
+    .destacado-texto { position: static; width: 100%;overflow-wrap: anywhere; }
+}
+.destacado-texto .categoria {
+    font-size: 0.85rem;
+}
+
+/* Adaptación de la portada con texto grande */
+
+html.tam-grande .destacado-texto {
+    position: static;
+    width: 100%;
 }
