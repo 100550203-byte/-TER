@@ -8,10 +8,13 @@
         <link rel="stylesheet" href="./estilo/Global.css">
     <link rel="stylesheet" href="./estilo/Principal.css">
     <link rel="stylesheet" href="./estilo/Componentes.css">
+        <link rel="stylesheet" href="./estilo/suscripcion.css">
+
     <script src="./script/articulos.js" defer></script>
     <script src="./script/Traducciones.js" defer></script>
     <script src="./script/Principal.js" defer></script>
     <script src="./script/Funcionalidades.js" defer></script>
+    <script src="./script/suscripcion.js" defer></script>
     </head>
     <body>
         <a class="saltar" href="#contenido">Saltar al contenido</a>
@@ -62,7 +65,46 @@
                 <p>-&gt;</p>
                 <a href="./suscripcion.html"><p>Suscripción</p></a>   
             </section>
+        
+            <!-- Suscripción -->
             <h1>SUSCRIPCIÓN</h1>
+            </div>
+            <section class="sus-intro">
+                <p class="sus-lema">Lee ÉTER sin límites</p>
+                    <p>Suscríbete sin coste y recibe lo último en moda, belleza, cultura y estilo de vida.</p>
+                </section>
+
+            <!-- Formulario -->
+                <section class="sus-formulario">
+                    <h2 id="sus-form-titulo">Quiero suscribirme</h2>
+                    <p class="sus-avisos">Todos los campos son obligatorios</p>
+                        <form id = "sus-form" novalidate>
+                        <div class="sus-campo">
+                            <label for="sus-nombre">Nombre</label>
+                            <input type="text" id="sus-nombre" placeholder="Nombre" required>
+                            <p id="error-nombre" class="sus-error"></p>
+
+                        </div>
+                        <div class="sus-campo">
+                            <label for="sus-correo">Correo electrónico</label>
+                            <input type="email" id="sus-correo" placeholder="Email" required>
+                            <p id="error-email" class="sus-error"></p>
+
+                        </div>
+
+                <!-- Se añade casilla de verificación para aceptar la política de privacidad -->
+                        <div class="sus-check">
+                            <input type="checkbox" id="sus-acepto" required>
+                            <label for="sus-acepto">Acepto la política de privacidad</label>
+                        </div>
+                        <p id="error-aceptar" class="sus-error"></p>
+                        <button type="submit" class="sus-boton">Suscribirme</button>
+                        <p id="sus-mensaje" class="sus-mensaje" role="status" aria-live="polite"></p>
+                    </form>
+                </section>
+            </div>
+
+            </section>
             </div>
         </main>
         <!-- Añadir pie de página que en todas las páginas podemos usar -->

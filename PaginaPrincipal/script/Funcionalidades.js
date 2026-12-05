@@ -233,9 +233,18 @@
         es: {},
         en: {
             ...ESTATICO_EN,
-            ...ESTATICO_EN_EXTRA
+            ...ESTATICO_EN_EXTRA,
+            ...QUIENES_SOMOS_EN,
+            ...CONTACTO_EN,
+            ...SUSCRIPCION_EN
         },
-        it: ESTATICO_IT
+        it:{
+            ...ESTATICO_IT,
+            ...QUIENES_SOMOS_IT,
+            ...CONTACTO_IT,
+            ...SUSCRIPCION_IT
+
+        } 
     };
 
     const diccionario = diccionarios[estado.idioma];
@@ -250,7 +259,15 @@
         .novedades > h1,
         .destacado-texto *,
         .saltar,
-        .articulo-pie a
+        .articulo-pie a,
+        .qs-lema,
+        .qs-intro *,
+        .qs-bloques *,
+        .qs-suscripcion *,
+        .lista-contacto *,
+        .sus-intro *,
+        .sus-formulario *,
+        .sus-mensaje
     `;
 
     $$(sel).forEach(function (el) {
@@ -262,7 +279,6 @@
         }
 
         const original = el.dataset.es.trim();
-
         el.textContent =
             diccionario[original] || el.dataset.es;
     });

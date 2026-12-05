@@ -1,0 +1,129 @@
+
+/* Estilo específico de la página suscripción*/
+
+
+/*Introducion*/
+.sus-intro{
+    margin:30px;
+}
+
+.sus-intro .sus-lema {
+    font-family: Georgia;
+    font-size: 1.75rem;
+    text-align: center;
+
+}
+
+.sus-intro p {
+    font-size: 1.25rem;
+    text-align: center;
+}
+
+
+/*formulario**/
+.sus-formulario {
+    margin: 50px auto 0;
+    padding: 30px;
+    border: 1px solid var(--color-borde);
+    border-radius: 8px;
+    max-width: 600px;
+    border-top: 2px solid var(--color-borde);
+
+}
+
+.sus-formulario h2 {
+    font-family: Georgia, serif;
+    text-align: center;
+    margin: 0 0 10px;
+}
+
+.sus-aviso {
+    text-align: center;
+    margin: 0 0 22px;
+    font-size: 1rem;
+}
+
+.sus-campo {
+    display: grid;
+    gap: 6px;
+    margin-bottom: 18px;
+}
+
+.sus-campo label {
+    font-size: 1rem;
+    font-weight: bold;
+}
+
+.sus-campo input[type="text"],
+.sus-campo input[type="email"] {
+    font: inherit;
+    font-size: 1rem;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid var(--color-texto);
+    border-radius: 4px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+    width: 100%;
+}
+
+/*Casilla privacidad*/
+
+.sus-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+    font-size: 1rem;
+    margin-bottom: 20px;
+}
+.sus-check input {
+    width: 20px;
+    height: 20px;
+    margin: 0;
+}
+
+.sus-boton {
+    width: 100%;
+    padding: 14px 20px;
+    font-size: 1.2rem;
+    border-radius: 6px;
+    cursor: pointer;
+    background-color: #222222;
+    color: white; 
+
+}
+
+.sus-boton:hover,
+.sus-boton:focus-visible {
+    text-decoration: underline;
+}
+
+/* Mensajes de error */
+.sus-error {
+    color: red;
+    font-size: 0.9rem;
+    margin: 4px 0 0;
+}
+
+/* Mensaje de registro*/
+.sus-mensaje {
+    color: green;
+    font-size: 1rem;
+    margin-top: 5px;
+}
+
+/* ---------- Móviles ---------- */
+@media (max-width: 550px) {
+    .sus-intro .sus-lema {
+        font-size: 1.5rem;
+    }
+
+    .sus-intro p {
+        font-size: 1.05rem;
+    }
+
+    .sus-plan {
+        padding: 18px;
+    }
+}
