@@ -1,0 +1,22 @@
+
+/* Lista de datos de contacto */
+.lista-contacto {
+    list-style: none;
+    padding: 0;
+    display: grid;
+    gap: 14px;
+    font-size: 1.1rem;
+    overflow-wrap: anywhere;
+}
+
+/* Móviles */
+@media (max-width: 550px) {
+    .contacto {
+        padding: 18px;
+    }
+
+    .lista-contacto,
+    .contacto p {
+        font-size: 1rem;
+    }
+}
