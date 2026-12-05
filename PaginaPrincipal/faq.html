@@ -1,0 +1,176 @@
+<!DOCTYPE html>
+<html lang="es">
+    <head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>ÉTER - Preguntas frecuentes</title>
+    <link rel="icon" type="image/png" href="./imagenes/IconoPrincipal.png">
+        <link rel="stylesheet" href="./estilo/Global.css">
+    <link rel="stylesheet" href="./estilo/Principal.css">
+    <link rel="stylesheet" href="./estilo/Componentes.css">
+    <link rel="stylesheet" href="./estilo/Ayuda.css">
+
+    <script src="./script/Traducciones.js" defer></script>
+    <script src="./script/Principal.js" defer></script>
+    <script src="./script/Funcionalidades.js" defer></script>
+    </head>
+<body>
+    <a class="saltar" href="#contenido">Saltar al contenido</a> 
+
+    <header> 
+        <button type="button" class="boton-menu" onclick="abrirMenu()" 
+            aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false"> 
+            <img class="menu" src="./imagenes/menu.png" alt=""> 
+        </button> 
+
+        <a class="enlace-logo" href="./Principal.html"> 
+            <img class="logo" src="./imagenes/logo.png" alt="ÉTER - Inicio"> 
+        </a> 
+
+        <section class="hderecha"> 
+            <a class="suscripcion" href="./suscripcion.html">Suscríbete</a> 
+            <a href="./cuenta.html"><img class="cuenta" src="./imagenes/cuenta.png" alt="Cuenta"></a> 
+            <a href="./buscador.html"><img class="buscador" src="./imagenes/buscador.png" alt="Buscador"></a> 
+        </section> 
+    </header> 
+
+    <dialog id="menu-lateral" aria-label="Menú de navegación"> 
+        <div class="menu-cabecera"> 
+            <a href="./Principal.html"><img class="logo" src="./imagenes/logo.png" alt="ÉTER"></a> 
+            <button type="button" class="cerrar-menu" onclick="cerrarMenu()" aria-label="Cerrar menú">&times;</button> 
+        </div> 
+
+        <nav class="menu-navegacion" aria-label="Secciones"> 
+            <a href="./moda.html"><span>Moda</span><span aria-hidden="true">→</span></a> 
+            <a href="./belleza.html"><span>Belleza</span><span aria-hidden="true">→</span></a> 
+            <a href="./cultura.html"><span>Cultura</span><span aria-hidden="true">→</span></a> 
+            <a href="./estiloVida.html"><span>Estilo de vida</span><span aria-hidden="true">→</span></a> 
+            <a href="./guardados.html"><span>Guardados</span><span aria-hidden="true">→</span></a> 
+        </nav> 
+
+        <section class="accesibilidad"> 
+            <h3 data-t="accesibilidad">ACCESIBILIDAD</h3> 
+            <div id="controles-menu"></div> 
+        </section> 
+    </dialog> 
+
+    <main id="contenido"> 
+        <section class="navegacion"> 
+            <a href="./moda.html">Moda</a> 
+            <a href="./belleza.html">Belleza</a> 
+            <a href="./cultura.html">Cultura</a> 
+            <a href="./estiloVida.html">Estilo de vida</a> 
+            <a href="./guardados.html">Guardados</a> 
+        </section> 
+
+        <div class="pagina"> 
+            <section class="ruta"> 
+                <a href="./Principal.html"><p>Página principal</p></a> 
+                <p>-&gt;</p> 
+                <a href="./faq.html"><p>Preguntas frecuentes</p></a> 
+                </section> 
+            <h1>PREGUNTAS FRECUENTES</h1> 
+        </div> 
+
+        <section class="ayuda-intro"> 
+            <p>¿Tienes alguna duda sobre ÉTER? Aquí encontrarás respuestas a las preguntas más habituales sobre nuestra revista digital y sus funcionalidades.</p> 
+        </section> 
+
+        <section class="ayuda-contenido"> 
+            <h2>Sobre ÉTER</h2> 
+
+            <details class="pregunta"> 
+                <summary>¿Qué es ÉTER?</summary> 
+                <p>ÉTER es una revista digital centrada en la moda, la belleza, la cultura y el estilo de vida. Nuestro objetivo es ofrecer contenidos, reportajes y propuestas para descubrir nuevas tendencias e ideas.</p> 
+            </details> 
+
+            <details class="pregunta"> 
+                <summary>¿Qué tipo de contenidos puedo encontrar?</summary> 
+                <p>En nuestra revista encontrarás artículos, entrevistas, reportajes y recomendaciones organizados en cuatro secciones: Moda, Belleza, Cultura y Estilo de vida.</p> 
+            </details> 
+
+            <h2>Navegación y artículos</h2> 
+
+            <details class="pregunta"> 
+                <summary>¿Cómo puedo encontrar un artículo?</summary> 
+                <p>Puedes navegar por las distintas secciones de la revista o utilizar el buscador para localizar contenidos.</p> 
+            </details> 
+
+            <details class="pregunta"> 
+                <summary>¿Puedo guardar artículos para leerlos más tarde?</summary> 
+                <p>Sí. Puedes guardar los artículos que te interesen y consultarlos más tarde desde tu sección de Guardados.</p> 
+            </details> 
+
+            <details class="pregunta"> 
+                <summary>¿Puedo acceder a ÉTER desde el móvil?</summary> 
+                <p>Sí. La página está diseñada para adaptarse a diferentes tamaños de pantalla, incluidos ordenadores, tabletas y teléfonos móviles.</p> 
+            </details> 
+
+            <h2>Accesibilidad</h2> 
+
+            <details class="pregunta"> 
+                <summary>¿Puedo cambiar el aspecto de la página?</summary> 
+                <p>Sí. Desde el menú lateral puedes acceder a los controles de accesibilidad y modificar las opciones disponibles, como el tema visual o el tamaño del texto.</p> 
+            </details> 
+
+            <details class="pregunta"> 
+                <summary>¿Qué temas visuales están disponibles?</summary> 
+                <p>ÉTER ofrece diferentes opciones de visualización, entre ellas los temas claro, oscuro y sepia.</p> 
+            </details> 
+
+            <h2>Suscripción y contacto</h2> 
+
+            <details class="pregunta"> 
+                <summary>¿Cómo puedo suscribirme?</summary> 
+                <p>Puedes consultar la sección de <a href="./suscripcion.html">Suscripción</a> para conocer las opciones disponibles.</p> 
+            </details> 
+
+            <details class="pregunta"> 
+                <summary>¿Cómo puedo contactar con ÉTER?</summary> 
+                <p>Puedes visitar nuestra página de <a href="./contacto.html">Contacto</a> para consultar nuestros datos de contacto.</p> 
+            </details> 
+        </section> 
+
+        <section class="ayuda-final"> 
+            <h2>¿No encuentras lo que buscas?</h2> 
+            <p>Si tienes alguna otra pregunta, puedes ponerte en contacto con nosotros.</p> 
+            <a class="ayuda-boton" href="./contacto.html">Contactar</a> 
+        </section> 
+    </main> 
+
+    <footer> 
+        <div class="footer-logo"> 
+            <a href="./Principal.html"> 
+                <img class="logo" src="./imagenes/logo.png" alt="ÉTER - Inicio"> 
+            </a> 
+            <p>Más allá de lo visible.</p> 
+            <p>MODA</p> 
+        </div> 
+
+        <div class="footer-contenido"> 
+            <section class="footer-columna"> 
+                <h1>Secciones</h1> 
+                <a href="./moda.html">Moda</a> 
+                <a href="./belleza.html">Belleza</a> 
+                <a href="./cultura.html">Cultura</a> 
+                <a href="./estiloVida.html">Estilo de vida</a> 
+                <a href="./guardados.html">Guardados</a> 
+            </section> 
+
+            <section class="footer-columna"> 
+                <h1>ÉTER</h1> 
+                <a href="./quienessomos.html">Quiénes somos</a> 
+                <a href="./contacto.html">Contacto</a> 
+                <a href="./suscripcion.html">Suscríbete</a> 
+            </section> 
+
+            <section class="footer-columna"> 
+                <h1>Ayuda</h1> 
+                <a href="./faq.html">Preguntas frecuentes</a> 
+                <a href="./privacidad.html">Política de privacidad</a> 
+                <a href="./aviso-legal.html">Aviso legal</a> 
+            </section> 
+        </div> 
+    </footer>
+</body>
+</html>

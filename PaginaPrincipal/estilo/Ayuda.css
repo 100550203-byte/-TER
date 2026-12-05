@@ -1,0 +1,131 @@
+
+/*Introducción*/
+.ayuda-intro {
+    max-width: 850px;
+    margin: 35px auto;
+    line-height: 1.7;
+    font-size: 1.05rem;
+    overflow-wrap: anywhere;
+    }
+
+.ayuda-intro p {
+    margin-bottom: 12px;
+}
+
+/* Contenido de las páginas */
+.ayuda-contenido,
+.documento-legal {
+    max-width: 850px;
+    margin: 40px auto;
+    line-height: 1.7;
+    overflow-wrap: anywhere;
+}
+
+.ayuda-contenido h2,
+.documento-legal h2 {
+    font-family: Georgia, serif;
+    font-size: 1.5rem;
+    margin: 35px 0 15px;
+    padding-bottom: 10px;
+    border-bottom: 1px solid var(--color-borde);
+}
+
+.documento-legal p { 
+    margin: 12px 0;
+}
+
+.documento-legal ul { 
+    padding-left: 25px; 
+    margin: 15px 0;
+}
+
+.documento-legal li { 
+    margin-bottom: 8px;
+}
+
+.documento-legal a,
+.ayuda-contenido a { 
+    color: var(--color-texto); 
+    text-decoration: underline; 
+    text-underline-offset: 3px;
+}
+
+/* Preguntas frecuentes */
+.pregunta { 
+    margin: 12px 0; 
+    padding: 18px 20px; 
+    background-color: var(--color-tarjeta); 
+    border: 1px solid var(--color-borde);
+}
+
+.pregunta summary {
+    font-weight: bold;
+    font-size: 1.05rem;
+    cursor: pointer;
+    line-height: 1.5;
+}
+
+.pregunta summary:hover { 
+    text-decoration: underline; 
+    text-underline-offset: 4px;
+}
+
+.pregunta p{ 
+    margin: 15px 0 0; 
+    line-height: 1.7;
+}
+
+/* Sección final */
+.ayuda-final { 
+    max-width: 850px; 
+    margin: 50px auto 20px; 
+    padding: 30px 20px; 
+    text-align: center; 
+    border-top: 1px solid var(--color-borde);
+}
+
+.ayuda-final h2 { 
+    font-family: Georgia, serif; 
+    margin-bottom: 12px;
+}
+
+.ayuda-final p { 
+    margin-bottom: 22px;
+}
+
+.ayuda-boton { 
+    display: inline-block; 
+    min-height: 44px; 
+    box-sizing: border-box; 
+    padding: 12px 28px; 
+    background-color: var(--color-texto); 
+    color: var(--color-fondo); 
+    border: 1px solid var(--color-texto); 
+    text-decoration: none; 
+    text-transform: uppercase; 
+    letter-spacing: 1px; 
+    font-size: 0.9rem;
+}
+
+.ayuda-boton:hover,
+.ayuda-boton:focus-visible { 
+    text-decoration: underline;
+}
+
+/* Adaptación a móviles */
+@media (max-width: 800px) { 
+    .ayuda-intro, 
+    .ayuda-contenido, 
+    .documento-legal { 
+        margin: 25px 0; 
+    } 
+
+    .ayuda-contenido h2, 
+    .documento-legal h2 { 
+        font-size: 1.3rem; 
+    } 
+
+    .pregunta { 
+        padding: 15px; 
+    }
+}
