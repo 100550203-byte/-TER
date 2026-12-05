@@ -93,6 +93,8 @@ const ESTATICO_IT = {
     'Cuenta': 'Account',
     'Suscripción': 'Abbonamento',
     'Artículo': 'Articolo',
+    'Página principal': 'Home',
+
 
     'MODA': 'MODA',
     'BELLEZA': 'BELLEZZA',
@@ -113,11 +115,8 @@ const ESTATICO_IT = {
     'Volver a la portada': 'Torna alla pagina iniziale',
     'Índice del artículo': 'Indice dell’articolo',
     'Herramientas de lectura': 'Strumenti di lettura',
-
     'Roberto Siguero, maquillador': 'Roberto Siguero, truccatore',
 
-    '"Una tendencia que estamos viendo mucho estos últimos años consiste en escoger un color y aplicarlo a todo el rostro para un maquillaje fresco y dinámico"':
-    '«Una tendenza che vediamo spesso negli ultimi anni consiste nello scegliere un colore e applicarlo a tutto il viso per un trucco fresco e dinamico»'
 };
 
 
@@ -130,18 +129,112 @@ const ESTATICO_EN_EXTRA = {
     'Abrir menú': 'Open menu',
     'Cerrar menú': 'Close menu',
     'Menú de navegación': 'Navigation menu',
+    'Página principal': 'Home',
     'ÉTER - Inicio': 'ÉTER - Home',
     'Maquillaje': 'Makeup',
     'Imagen de portada pendiente': 'Cover image pending',
     'Volver a la portada': 'Back to the homepage',
     'Índice del artículo': 'Article contents',
     'Herramientas de lectura': 'Reading tools',
-
+    'QUIÉNES SOMOS': 'ABOUT US',
     'Roberto Siguero, maquillador':
     'Roberto Siguero, makeup artist',
+    'Suscríbete': 'Subscribe',
+};
+/* ==================================
+   TRADUCCIÓN DE QUIENES SOMOS
+   ================================== */
+   const QUIENES_SOMOS_IT = {
+        'QUIÉNES SOMOS': 'CHI SIAMO',
+'QUIÉNES SOMOS': 'CHI SIAMO',
+    'Más allá de lo visible': 'Oltre il visibile',
+    'Equipo de la redacción de ÉTER reunido en la oficina': 'Il team di redazione di ÉTER riunito in ufficio',
+    'ÉTER es una revista digital centrada en la moda, pero también habla de belleza, cultura y estilo de vida. Ofrecemos un espacio donde descubrir nuevas propuestas, conocer diferentes estilos de vestir y mantenerse al día de todo lo que ocurre en el sector. Pensamos que la moda debe estar al alcance de todos. Por eso, hemos reunido contenidos y editoriales en una plataforma diseñada para que cualquier persona pueda disfrutar de la lectura, independientemente del dispositivo, la experiencia o la edad.':
+        'ÉTER è una rivista digitale dedicata alla moda, ma parla anche di bellezza, cultura e stile di vita. Offriamo uno spazio in cui scoprire nuove proposte, conoscere diversi stili di abbigliamento e rimanere aggiornati su tutto ciò che accade nel settore. Crediamo che la moda debba essere accessibile a tutti. Per questo abbiamo raccolto contenuti ed editoriali in una piattaforma progettata affinché chiunque possa godersi la lettura, indipendentemente dal dispositivo, dall’esperienza o dall’età.',
+    'Qué ofrece': 'Cosa offriamo',
+    'Nos encargamos de contar lo que hay detrás de las tendencias: las personas, las ideas y los oficios que dan forma a lo que vestimos, lo que vemos y lo que vivimos. Apostamos por contenidos de calidad y una experiencia digital sencilla, intuitiva y cuidada.':
+        'Ci occupiamo di raccontare ciò che si nasconde dietro le tendenze: le persone, le idee e i mestieri che danno forma a ciò che indossiamo, vediamo e viviamo. Puntiamo su contenuti di qualità e su un’esperienza digitale semplice, intuitiva e curata.',
+    'Qué encontrarás': 'Cosa troverai',
+    'Reportajes, entrevistas y guías en cuatro secciones: Moda, Belleza, Cultura y Estilo de vida. Además, puedes guardar tus artículos favoritos para leerlos cuando quieras.':
+        'Reportage, interviste e guide in quattro sezioni: Moda, Bellezza, Cultura e Stile di vita. Inoltre, puoi salvare i tuoi articoli preferiti per leggerli quando vuoi.',
+    '¿Quieres formar parte de ÉTER?': 'Vuoi entrare a far parte di ÉTER?',
+    'Descubre todo lo que ofrecemos y únete a nuestra comunidad.': 'Scopri tutto ciò che offriamo ed entra a far parte della nostra comunità.'
+};
 
-    '"Una tendencia que estamos viendo mucho estos últimos años consiste en escoger un color y aplicarlo a todo el rostro para un maquillaje fresco y dinámico"':
-    '“One trend we have seen a lot in recent years is choosing a colour and applying it all over the face for a fresh, dynamic makeup look.”'
+const QUIENES_SOMOS_EN = {
+    'Más allá de lo visible': 'Beyond the visible',
+    'Equipo de la redacción de ÉTER reunido en la oficina': 'ÉTER editorial team gathered in the office',
+    'ÉTER es una revista digital centrada en la moda, pero también habla de belleza, cultura y estilo de vida. Ofrecemos un espacio donde descubrir nuevas propuestas, conocer diferentes estilos de vestir y mantenerse al día de todo lo que ocurre en el sector. Pensamos que la moda debe estar al alcance de todos. Por eso, hemos reunido contenidos y editoriales en una plataforma diseñada para que cualquier persona pueda disfrutar de la lectura, independientemente del dispositivo, la experiencia o la edad.':
+        'ÉTER is a digital magazine focused on fashion, but it also covers beauty, culture and lifestyle. We offer a space where you can discover new ideas, explore different clothing styles and keep up with everything happening in the industry. We believe that fashion should be accessible to everyone. That is why we have brought together content and editorials on a platform designed so that anyone can enjoy reading, regardless of their device, experience or age.',
+    'Qué ofrece': 'What we offer',
+    'Nos encargamos de contar lo que hay detrás de las tendencias: las personas, las ideas y los oficios que dan forma a lo que vestimos, lo que vemos y lo que vivimos. Apostamos por contenidos de calidad y una experiencia digital sencilla, intuitiva y cuidada.':
+        'We focus on telling the stories behind the trends: the people, ideas and crafts that shape what we wear, what we see and what we experience. We are committed to quality content and a simple, intuitive and carefully designed digital experience.',
+    'Qué encontrarás': 'What you will find',
+    'Reportajes, entrevistas y guías en cuatro secciones: Moda, Belleza, Cultura y Estilo de vida. Además, puedes guardar tus artículos favoritos para leerlos cuando quieras.':
+        'Features, interviews and guides across four sections: Fashion, Beauty, Culture and Lifestyle. You can also save your favourite articles to read whenever you want.',
+    '¿Quieres formar parte de ÉTER?': 'Would you like to be part of ÉTER?',
+    'Descubre todo lo que ofrecemos y únete a nuestra comunidad.': 'Discover everything we offer and join our community.',
+};
+
+/* ==================================
+   TRADUCCIÓN DE CONTACTO
+   ================================== */
+const CONTACTO_IT = {
+    'CONTACTO': 'CONTATTI',
+    'Correo:': 'E-mail:',
+    'Teléfono:': 'Telefono:',
+    'Dirección:': 'Indirizzo:',
+    'Horario:': 'Orari:',
+    ' De lunes a viernes, 9:00-19:00': 'Dal lunedì al venerdì, dalle 9:00 alle 19:00'
+};
+const CONTACTO_EN = {
+    'CONTACTO': 'CONTACT',
+    'Correo:': 'Email:',
+    'Teléfono:': 'Phone:',
+    'Dirección:': 'Address:',
+    'Horario:': 'Opening hours:',
+    'De lunes a viernes, 9:00-19:00': 'Monday to Friday, 9:00 AM–7:00 PM'
+};
+
+
+/* ==================================
+   TRADUCCIÓN DE SUSCRIPCION
+   ================================== */
+
+const SUSCRIPCION_IT = {
+    "SUSCRIPCIÓN": "ABBONAMENTO",
+    "Lee ÉTER sin límites": "Leggi ÉTER senza limiti",
+    "Suscríbete sin coste y recibe lo último en moda, belleza, cultura y estilo de vida.": "Iscriviti gratuitamente e ricevi le ultime novità su moda, bellezza, cultura e stile di vita.",
+    "Quiero suscribirme": "Voglio iscrivermi",
+    "Todos los campos son obligatorios": "Tutti i campi sono obbligatori",
+    "Nombre": "Nome",
+    "Correo electrónico": "Indirizzo email",
+    "Acepto la política de privacidad": "Accetto l'informativa sulla privacy",
+    "Suscribirme": "Iscriviti",
+    "El nombre no puede estar vacío.": "Il nome non può essere vuoto.",
+    "El nombre debe tener al menos 3 caracteres.": "Il nome deve contenere almeno 3 caratteri.",
+    "El email no puede estar vacío.": "L'email non può essere vuota.",
+    "El email tiene un formato incorrecto.": "L'indirizzo email non è valido.",
+    "Debe aceptar la política de privacidad.": "Devi accettare l'informativa sulla privacy.",
+    "Registro completado correctamente.": "Registrazione completata con successo."
+};
+
+const SUSCRIPCION_EN = {
+    "SUSCRIPCIÓN": "SUBSCRIPTION",
+    "Lee ÉTER sin límites": "Read ÉTER without limits",
+    "Suscríbete sin coste y recibe lo último en moda, belleza, cultura y estilo de vida.": "Subscribe for free and receive the latest news on fashion, beauty, culture and lifestyle.",
+    "Quiero suscribirme": "I want to subscribe",
+    "Todos los campos son obligatorios": "All fields are required",
+    "Nombre": "Name",
+    "Correo electrónico": "Email address",
+    "Acepto la política de privacidad": "I accept the privacy policy",
+    "Suscribirme": "Subscribe",
+    "El nombre no puede estar vacío.": "Name cannot be empty.",
+    "El nombre debe tener al menos 3 caracteres.": "Name must contain at least 3 characters.",
+    "El email no puede estar vacío.": "Email cannot be empty.",
+    "El email tiene un formato incorrecto.": "Email address is invalid.",
+    "Debe aceptar la política de privacidad.": "You must accept the privacy policy.",
+    "Registro completado correctamente.": "Registration completed successfully."
 };
 
 
