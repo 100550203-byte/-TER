@@ -236,14 +236,15 @@
             ...ESTATICO_EN_EXTRA,
             ...QUIENES_SOMOS_EN,
             ...CONTACTO_EN,
-            ...SUSCRIPCION_EN
+            ...SUSCRIPCION_EN,
+            ...FAQ_EN
         },
         it:{
             ...ESTATICO_IT,
             ...QUIENES_SOMOS_IT,
             ...CONTACTO_IT,
-            ...SUSCRIPCION_IT
-
+            ...SUSCRIPCION_IT,
+            ...FAQ_IT
         } 
     };
 
@@ -267,8 +268,18 @@
         .lista-contacto *,
         .sus-intro *,
         .sus-formulario *,
-        .sus-mensaje
+        .sus-mensaje,
+
+        /*Páginas de ayuda*/
+        .ayuda-intro *,
+        .ayuda-contenido *,
+        .ayuda-final *
     `;
+    //Traducir el título de la pestaña
+    if (!document.documentElement.dataset.tituloEs){
+        document.documentElement.dataset.tituloEs = document.title;
+    }
+    document.title = diccionario[document.documentElement.dataset.tituloEs] || document.documentElement.dataset.tituloEs;
 
     $$(sel).forEach(function (el) {
 

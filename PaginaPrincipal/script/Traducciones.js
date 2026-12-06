@@ -88,12 +88,12 @@ const ESTATICO_IT = {
     'Más allá de lo visible.': 'Oltre il visibile.',
     'Novedades': 'Novità',
     'Leer más': 'Leggi di più',
-    'PaginaPrincipal': 'Home',
+    'PaginaPrincipal': 'Pagina iniziale',
     'Buscador': 'Ricerca',
     'Cuenta': 'Account',
     'Suscripción': 'Abbonamento',
     'Artículo': 'Articolo',
-    'Página principal': 'Home',
+    'Página principal': 'Pagina iniziale',
 
 
     'MODA': 'MODA',
@@ -146,7 +146,6 @@ const ESTATICO_EN_EXTRA = {
    ================================== */
    const QUIENES_SOMOS_IT = {
         'QUIÉNES SOMOS': 'CHI SIAMO',
-'QUIÉNES SOMOS': 'CHI SIAMO',
     'Más allá de lo visible': 'Oltre il visibile',
     'Equipo de la redacción de ÉTER reunido en la oficina': 'Il team di redazione di ÉTER riunito in ufficio',
     'ÉTER es una revista digital centrada en la moda, pero también habla de belleza, cultura y estilo de vida. Ofrecemos un espacio donde descubrir nuevas propuestas, conocer diferentes estilos de vestir y mantenerse al día de todo lo que ocurre en el sector. Pensamos que la moda debe estar al alcance de todos. Por eso, hemos reunido contenidos y editoriales en una plataforma diseñada para que cualquier persona pueda disfrutar de la lectura, independientemente del dispositivo, la experiencia o la edad.':
@@ -236,6 +235,85 @@ const SUSCRIPCION_EN = {
     "Debe aceptar la política de privacidad.": "You must accept the privacy policy.",
     "Registro completado correctamente.": "Registration completed successfully."
 };
+
+
+/* ========================================================================
+    PREGUNTAS FRECUENTES - INGLÉS
+    =======================================================================*/
+const FAQ_EN = {
+    'ÉTER - Preguntas frecuentes': 'ÉTER - Frequently Asked Questions',
+    'PREGUNTAS FRECUENTES': 'FREQUENTLY ASKED QUESTIONS',
+    'Preguntas frecuentes': 'FAQs',
+    '¿Tienes alguna duda sobre ÉTER? Aquí encontrarás respuestas a las preguntas más habituales sobre nuestra revista digital y sus funcionalidades.': 'Do you have any questions about ÉTER? Here you will find answers to the most common questions about our digital magazine and its features.',
+    'Sobre ÉTER':'About ÉTER',
+    '¿Qué es ÉTER?':'What is ÉTER?',
+    'ÉTER es una revista digital centrada en la moda, la belleza, la cultura y el estilo de vida. Nuestro objetivo es ofrecer contenidos, reportajes y propuestas para descubrir nuevas tendencias e ideas.':'ÉTER is a digital magazine focused on fashion, beauty, culture and lifestyle. Our goal is to offer content, features and recommendations to discover new trends and ideas.',
+    '¿Qué tipo de contenidos puedo encontrar?':'What kind of content can I find?',
+    'En nuestra revista encontrará artículos, entrevistas, reportajes y recomendaciones organizadas en cuatro secciones: Moda, Belleza, Cultura y Estilo de vida.':'In our magazine, you will find articles, interviews, features and recommendations organised into four sections: Fashion, Beauty, Culture and Lifestyle.',
+    'Navegación y artículos':'Navigation and articles',
+    '¿Cómo puedo encontrar un artículo?':'How can I find an article?',
+    'Puedes navegar por las distintas secciones de la revista o utilizar el buscador para localizar contenidos.':'You can browse the different sections of the magazine or use the search tool to find content.',
+    '¿Puedo guardar artículos para leerlos más tarde?': 'Can I save articles to read later?',
+    'Sí. Puedes guardar los artículos que te interesan y consultarlos más tarde desde tu sección de Guardados.': 'Yes. You can save articles that interest you and access them later from your Saved section.',
+    '¿Puedo acceder a ÉTER desde el móvil?': 'Can I access ÉTER from my mobile phone?',
+    'Sí. La página está diseñada para adaptarse a diferentes tamaños de pantalla, incluidos ordenadores, tabletas y teléfonos móviles.': 'Yes. The website is designed to adapt to different screen sizes, including computers, tablets, and mobile phones.',
+    'Accesibilidad': 'Accessibility',
+    '¿Puedo cambiar el aspecto de la página?': 'Can I change the appearance of the website?',
+    'Sí. Desde el menú lateral puedes acceder a los controles de accesibilidad y modificar las opciones disponibles, como el tema visual o el tamaño del texto.': 'Yes. From the side menu, you can access the accessibility controls and change the available options, such as the colour theme or text size.',
+    '¿Qué temas visuales están disponibles?': 'Which visual themes are available?',
+    'ÉTER ofrece diferentes opciones de visualización, entre ellas los temas claro, oscuro y sepia.': 'ÉTER offers different display options, including light, dark and sepia themes.',
+    'Suscripción y contacto': 'Subscription and contact',
+    '¿Cómo puedo suscribirme?': 'How can I subscribe?',
+    'Puedes consultar la sección de': 'You can visit the',
+    'Suscripción': 'Subscription',
+    'para conocer las opciones disponibles.': 'section to find out about the available options.',
+    '¿Cómo puedo contactar con ÉTER?': 'How can I contact ÉTER?',
+    'Puedes visitar nuestra página de': 'You can visit our',
+    'Contacto': 'Contact',
+    'para consultar nuestros datos de contacto.': 'page to find our contact details.',
+    '¿No encuentras lo que buscas?': 'Can’t find what you’re looking for?',
+    'Si tienes alguna otra pregunta, puedes ponerte en contacto con nosotros.': 'If you have any other questions, you can get in touch with us.',
+    'Contactar': 'Contact us',
+}
+
+/* ========================================================================
+    PREGUNTAS FRECUENTES - ITALIANO
+    =======================================================================*/
+const FAQ_IT = {
+    'ÉTER - Preguntas frecuentes': 'ÉTER - Domande frequenti',
+    'PREGUNTAS FRECUENTES': 'DOMANDE FREQUENTI',
+    'Preguntas frecuentes': 'Domande frequenti',
+    '¿Tienes alguna duda sobre ÉTER? Aquí encontrarás respuestas a las preguntas más habituales sobre nuestra revista digital y sus funcionalidades.': 'Hai domande su ÉTER? Qui troverai le risposte alle domande più frequenti sulla nostra rivista digitale e sulle sue funzionalità.',
+    'Sobre ÉTER':'Su ÉTER',
+    '¿Qué es ÉTER?':'Che cos’è ÉTER?',
+    'ÉTER es una revista digital centrada en la moda, la belleza, la cultura y el estilo de vida. Nuestro objetivo es ofrecer contenidos, reportajes y propuestas para descubrir nuevas tendencias e ideas.':'ÉTER è una rivista digitale dedicata alla moda, alla bellezza, alla cultura e allo stile di vita. Il nostro obiettivo è offrire contenuti, articoli e suggerimenti per scoprire nuove tendenze e idee.',
+    '¿Qué tipo de contenidos puedo encontrar?':'Che tipo di contenuti posso trovare?',
+    'En nuestra revista encontrará artículos, entrevistas, reportajes y recomendaciones organizadas en cuatro secciones: Moda, Belleza, Cultura y Estilo de vida.':'Nella nostra rivista troverai articoli, interviste, approfondimenti e consigli organizzati in quattro sezioni: Moda, Bellezza, Cultura e Stile di vita.',
+    'Navegación y artículos':'Navigazione e articoli',
+    '¿Cómo puedo encontrar un artículo?':'Come posso trovare un articolo?',
+    'Puedes navegar por las distintas secciones de la revista o utilizar el buscador para localizar contenidos.':'Puoi navigare tra le diverse sezioni della rivista oppure utilizzare il motore di ricerca per trovare i contenuti.',
+    '¿Puedo guardar artículos para leerlos más tarde?': 'Posso salvare gli articoli per leggerli più tardi?',
+    'Sí. Puedes guardar los artículos que te interesan y consultarlos más tarde desde tu sección de Guardados.': 'Sì. Puoi salvare gli articoli che ti interessano e consultarli in seguito nella sezione Salvati.',
+    '¿Puedo acceder a ÉTER desde el móvil?': 'Posso accedere a ÉTER dal cellulare?',
+    'Sí. La página está diseñada para adaptarse a diferentes tamaños de pantalla, incluidos ordenadores, tabletas y teléfonos móviles.': 'Sì. Il sito è progettato per adattarsi a diverse dimensioni dello schermo, inclusi computer, tablet e telefoni cellulari.',
+    'Accesibilidad': 'Accessibilità',
+    '¿Puedo cambiar el aspecto de la página?': 'Posso modificare l’aspetto del sito?',
+    'Sí. Desde el menú lateral puedes acceder a los controles de accesibilidad y modificar las opciones disponibles, como el tema visual o el tamaño del texto.': 'Sì. Dal menu laterale puoi accedere ai controlli di accessibilità e modificare le opzioni disponibili, come il tema grafico o la dimensione del testo.',
+    '¿Qué temas visuales están disponibles?': 'Quali temi grafici sono disponibili?',
+    'ÉTER ofrece diferentes opciones de visualización, entre ellas los temas claro, oscuro y sepia.': 'ÉTER offre diverse opzioni di visualizzazione, tra cui temi chiaro, scuro e seppia.',
+    'Suscripción y contacto': 'Abbonamento e contatti',
+    '¿Cómo puedo suscribirme?': 'Come posso abbonarmi?',
+    'Puedes consultar la sección de': 'Puoi consultare la sezione',
+    'Suscripción': 'Abbonamento',
+    'para conocer las opciones disponibles.': 'per conoscere le opzioni disponibili.',
+    '¿Cómo puedo contactar con ÉTER?': 'Come posso contattare ÉTER?',
+    'Puedes visitar nuestra página de': 'Puoi visitare la nostra pagina di',
+    'Contacto': 'Contatti',
+    'para consultar nuestros datos de contacto.': 'per consultare i nostri recapiti.',
+    '¿No encuentras lo que buscas?': 'Non trovi quello che cerchi?',
+    'Si tienes alguna otra pregunta, puedes ponerte en contacto con nosotros.': 'Se hai altre domande, puoi contattarci.',
+    'Contactar': 'Contattaci',
+}
 
 
 /* ==================================
@@ -1085,3 +1163,4 @@ function localizarArticulo(a, idioma) {
         )
     };
 }
+
