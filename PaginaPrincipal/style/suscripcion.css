@@ -126,9 +126,10 @@
 
     .sus-intro p {
         font-size: 1.05rem;
+        margin: 20px 10 px;
     }
 
-    .sus-plan {
+    .sus-formulario {
         padding: 18px;
     }
 }

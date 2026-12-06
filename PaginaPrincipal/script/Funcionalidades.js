@@ -515,6 +515,7 @@
             onclick: function () { alternarGuardado(a.id); }
         });
         pintarBotonGuardar(b);
+
         return b;
     }
     function pintarBotonGuardar(b) {
@@ -767,7 +768,9 @@
                 crear('p', { class: 'tarjeta-resumen', lang: lc }, a.resumen),
                 crear('p', { class: 'meta' }, textoMeta(palabras)),
                 portada ? null : etiquetas,
-                crearBotonGuardar(a));
+                crear('div', { class: 'tarjeta-acciones' },
+                    crearBotonGuardar(a),
+                    crearBotonCompartir(a)));
             resaltar($('.tarjeta-titulo', tarjeta), terminosDe(filtro.q));
             resaltar($('.tarjeta-resumen', tarjeta), terminosDe(filtro.q));
             return tarjeta;

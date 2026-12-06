@@ -78,13 +78,19 @@ html { scroll-behavior: smooth; }
     color: var(--color-fondo);
     font-weight: bold;
 }
-/*Establecer distancia entre boton guardar y compartir*/
+/*Establecer espacios entre boton guardar y compartir*/
 #art-acciones {
     display: flex;
     align-items: center;
     gap: 12px;
 }
-
+.tarjeta-acciones {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 12px;
+    margin-top: auto;
+}
 .etiqueta[aria-pressed="true"] {
     background-color: transparent;
     color: var(--color-texto);
@@ -92,6 +98,7 @@ html { scroll-behavior: smooth; }
     text-decoration: underline;
     text-underline-offset: 5px;
 }
+
 
 /* ---------- Controles de accesibilidad ---------- */
 .grupo-ajuste {
