@@ -37,15 +37,22 @@ formulario.addEventListener("submit", function(event) {
     errorEmail.textContent = "";
     errorAceptar.textContent = "";
     mensajes.textContent = "";
+    //eliminar  bordes rojos
+    nombre.classList.remove("campo-error");
+    email.classList.remove("campo-error");
 
      let correcto = true;
 
     //valido nombre
     if (nombre.value.trim()===""){
         errorNombre.textContent = traducirSuscripcion("El nombre no puede estar vacío.");
+        nombre.classList.add("campo-error");
+
         correcto = false;    }
     else if (nombre.value.trim().length<3){
         errorNombre.textContent = traducirSuscripcion("El nombre debe tener al menos 3 caracteres.");
+        nombre.classList.add("campo-error");
+
         correcto = false;
     }
     //valido email
@@ -53,15 +60,19 @@ const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
     if (email.value.trim()===""){
         errorEmail.textContent = traducirSuscripcion("El email no puede estar vacío.");
+        email.classList.add("campo-error");
+
         correcto = false;
     }
     else if (!patron.test(email.value.trim())){
         errorEmail.textContent = traducirSuscripcion("El email tiene un formato incorrecto.");
-        correcto = false;
+        email.classList.add("campo-error");
+    correcto = false;
     }
     //Comprobar la aceptación de la política de privacidad
      if (!aceptar.checked){
-         errorAceptar.textContent = traducirSuscripcion("Debe aceptar la política de privacidad.");
+        errorAceptar.textContent = traducirSuscripcion("Debe aceptar la política de privacidad.");
+        email.classList.add("campo-error");
         correcto = false;
     }
     

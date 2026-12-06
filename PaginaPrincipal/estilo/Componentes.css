@@ -52,6 +52,7 @@ html { scroll-behavior: smooth; }
 /* ---------- Botones comunes ---------- */
 .btn-opcion,
 .btn-guardar,
+.btn-compartir,
 .btn-secundario {
     font: inherit;
     font-size: 0.95rem;
@@ -66,14 +67,22 @@ html { scroll-behavior: smooth; }
 .btn-opcion:hover,
 .etiqueta:hover,
 .btn-guardar:hover,
+.btn-compartir:hover,
 .btn-secundario:hover {
     text-decoration: underline;
 }
 .btn-opcion[aria-pressed="true"],
-.btn-guardar[aria-pressed="true"] {
+.btn-guardar[aria-pressed="true"],
+.btn-compartir[aria-pressed="true"] {
     background-color: var(--color-texto);
     color: var(--color-fondo);
     font-weight: bold;
+}
+/*Establecer distancia entre boton guardar y compartir*/
+#art-acciones {
+    display: flex;
+    align-items: center;
+    gap: 12px;
 }
 
 .etiqueta[aria-pressed="true"] {

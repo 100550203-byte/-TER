@@ -99,6 +99,11 @@
     text-decoration: underline;
 }
 
+/*  Borde rojo cuando hay un error */
+.sus-campo input.campo-error {
+    border: 2px solid red;
+}
+
 /* Mensajes de error */
 .sus-error {
     color: red;

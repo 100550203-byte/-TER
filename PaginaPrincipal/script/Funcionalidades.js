@@ -575,35 +575,82 @@
             });
             if (pos < txt.length) { frag.append(txt.slice(pos)); }
             nodo.replaceWith(frag);
-        });
-    }
+        }); }
+    
+        /* ============================================================
+        * Función adicional: Compartir artículos
+        * ============================================================ */
+    
+        function crearBotonCompartir(a) {
+            const b = crear('button', {
+                type: 'button',
+                class: 'btn-compartir',
+                'aria-label': 'Compartir artículo',
+                onclick: async function () {
+                    const url = new URL(
+                        './articulo.html?id=' + encodeURIComponent(a.id),
+                        window.location.href
+                    ).href;
 
-    /* ============================================================
-     * Índice interactivo (con resalte del elemento visible)
-     * ============================================================ */
-    let observador = null;
-    function observarIndice(enlaces, destinos) {
-        if (observador) { observador.disconnect(); observador = null; }
-        if (!('IntersectionObserver' in window) || !destinos.length) { return; }
-        const visibles = new Set();
-        observador = new IntersectionObserver(function (entradas) {
-            entradas.forEach(function (e) {
-                if (e.isIntersecting) { visibles.add(e.target.id); } else { visibles.delete(e.target.id); }
+                    try {
+                        if (navigator.share) {
+                            await navigator.share({
+                                title: a.titulo,
+                                url: url
+                            });
+                        } else {
+                            await navigator.clipboard.writeText(url);
+                            anunciar('Enlace copiado correctamente');
+                        }
+                    } catch (e) {
+                        if (e.name !== 'AbortError') {
+                            anunciar('No se ha podido compartir el artículo');
+                        }
+                    }
+                }
             });
-            let actual = null;
-            for (let i = 0; i < destinos.length; i++) {
-                if (visibles.has(destinos[i].id)) { actual = destinos[i].id; break; }
-            }
-            enlaces.forEach(function (a) {
-                if (actual && a.getAttribute('href') === '#' + actual) { a.setAttribute('aria-current', 'true'); }
-                else { a.removeAttribute('aria-current'); }
-            });
-        }, { rootMargin: '-100px 0px -55% 0px' });
-        destinos.forEach(function (d) { observador.observe(d); });
-    }
-    function abrirDetallesSegunAncho(detalles) {
-        detalles.open = window.matchMedia('(min-width: 801px)').matches;
-    }
+
+    b.innerHTML = `
+        <svg viewBox="0 0 24 24" width="18" height="18"
+             fill="none" stroke="currentColor"
+             stroke-width="2" stroke-linecap="round"
+             stroke-linejoin="round" aria-hidden="true">
+            <circle cx="18" cy="5" r="3"/>
+            <circle cx="6" cy="12" r="3"/>
+            <circle cx="18" cy="19" r="3"/>
+            <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
+        </svg>
+        Compartir
+    `;
+
+    return b;
+}
+        /* ============================================================
+        * Índice interactivo (con resalte del elemento visible)
+        * ============================================================ */
+        let observador = null;
+        function observarIndice(enlaces, destinos) {
+            if (observador) { observador.disconnect(); observador = null; }
+            if (!('IntersectionObserver' in window) || !destinos.length) { return; }
+            const visibles = new Set();
+            observador = new IntersectionObserver(function (entradas) {
+                entradas.forEach(function (e) {
+                    if (e.isIntersecting) { visibles.add(e.target.id); } else { visibles.delete(e.target.id); }
+                });
+                let actual = null;
+                for (let i = 0; i < destinos.length; i++) {
+                    if (visibles.has(destinos[i].id)) { actual = destinos[i].id; break; }
+                }
+                enlaces.forEach(function (a) {
+                    if (actual && a.getAttribute('href') === '#' + actual) { a.setAttribute('aria-current', 'true'); }
+                    else { a.removeAttribute('aria-current'); }
+                });
+            }, { rootMargin: '-100px 0px -55% 0px' });
+            destinos.forEach(function (d) { observador.observe(d); });
+        }
+        function abrirDetallesSegunAncho(detalles) {
+            detalles.open = window.matchMedia('(min-width: 801px)').matches;
+        }
 
     /* ============================================================
      * Listados (portada, secciones, buscador, guardados)
@@ -864,7 +911,7 @@
         });
 
         // 5. Guardar
-        $('#art-acciones', raiz).replaceChildren(crearBotonGuardar(a));
+        $('#art-acciones', raiz).replaceChildren(crearBotonGuardar(a),crearBotonCompartir(a));
 
         // 7. Índice automático con los subtítulos (h2)
         const ol = $('#art-indice');
