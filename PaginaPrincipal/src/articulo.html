@@ -1,47 +1,60 @@
 <!DOCTYPE html>
 <html lang="es">
     <head>
+    <!--Permite mostrar correctamente tildes, ñ y otros caracteres especiales -->
     <meta charset="UTF-8">
+    <!--adapta la página al tamaño de la pantalla -->
     <meta name="viewport" content="width=device-width, initial-scale=1">
-    <title>ÉTER - Cultura</title>
-    <link rel="icon" type="image/png" href="./imagenes/IconoPrincipal.png">
-        <link rel="stylesheet" href="./estilo/Global.css">
-    <link rel="stylesheet" href="./estilo/Principal.css">
-    <link rel="stylesheet" href="./estilo/Componentes.css">
-    <script src="./script/articulos.js" defer></script>
-    <script src="./script/Traducciones.js" defer></script>
-    <script src="./script/Principal.js" defer></script>
-    <script src="./script/Funcionalidades.js" defer></script>
+    <title>ÉTER - Artículo</title>
+    <!--icono de la pestaña del navegador-->
+    <link rel="icon" type="image/png" href="../images/IconoPrincipal.png">
+    <!--archivos CSS-->
+    <link rel="stylesheet" href="../style/Global.css">
+    <link rel="stylesheet" href="../style/Principal.css">
+    <link rel="stylesheet" href="../style/Componentes.css">
+    <!--archivos JS-->
+    <script src="../script/articulos.js" defer></script>
+    <script src="../script/Traducciones.js" defer></script>
+    <script src="../script/Principal.js" defer></script>
+    <script src="../script/Funcionalidades.js" defer></script>
     </head>
     <body>
-        <a class="saltar" href="#contenido">Saltar al contenido</a>
-<!-- Añadir cabecera que en todas las páginas podemos usar -->
+        <!-- Barra de progreso de lectura -->
+        <div class="progreso" role="progressbar" aria-label="Progreso de lectura" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0">
+            <div class="progreso-barra"></div>
+        </div>
+        <!-- Añadir cabecera que en todas las páginas podemos usar -->
         <header>
+            <!--definir un botón para abrir el menú lateral que inicialmente está cerrado-->
             <button type="button" class="boton-menu" onclick="abrirMenu()" aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false">
-                <img class="menu" src="./imagenes/menu.png" alt="">
+                <img class="menu" src="../images/menu.png" alt="">
             </button>
             <a class="enlace-logo" href="./Principal.html">
-                <img class="logo" src="./imagenes/logo.png" alt="ÉTER - Inicio">
+                <img class="logo" src="../images/logo.png" alt="ÉTER - Inicio">
             </a>
             <section class="hderecha">
                 <a class="suscripcion" href="./suscripcion.html">Suscríbete</a>
-                <a href="./cuenta.html"><img class="cuenta" src="./imagenes/cuenta.png" alt="Cuenta"></a>
-                <a href="./buscador.html"><img class="buscador" src="./imagenes/buscador.png" alt="Buscador"></a>
+                <a href="./cuenta.html"><img class="cuenta" src="../images/cuenta.png" alt="Cuenta"></a>
+                <a href="./buscador.html"><img class="buscador" src="../images/buscador.png" alt="Buscador"></a>
             </section>
         </header>
         <!-- Menú lateral común -->
         <dialog id="menu-lateral" aria-label="Menú de navegación">
             <div class="menu-cabecera">
-                <a href="./Principal.html"><img class="logo" src="./imagenes/logo.png" alt="ÉTER"></a>
+                <a href="./Principal.html"><img class="logo" src="../images/logo.png" alt="ÉTER"></a>
+                <!--&times; es una entidad HTML que representa el símbolo ×-->
                 <button type="button" class="cerrar-menu" onclick="cerrarMenu()" aria-label="Cerrar menú">&times;</button>
             </div>
             <nav class="menu-navegacion" aria-label="Secciones">
+                <!--Enlaces a las diferentes secciones del sitio-->
                 <a href="./moda.html"><span>Moda</span><span aria-hidden="true">→</span></a>
                 <a href="./belleza.html"><span>Belleza</span><span aria-hidden="true">→</span></a>
                 <a href="./cultura.html"><span>Cultura</span><span aria-hidden="true">→</span></a>
                 <a href="./estiloVida.html"><span>Estilo de vida</span><span aria-hidden="true">→</span></a>
                 <a href="./guardados.html"><span>Guardados</span><span aria-hidden="true">→</span></a>
             </nav>
+            <!-- Sección de accesibilidad en el menú lateral -->
+             <!--los contenidos se encuentra en funciones.js-->
             <section class="accesibilidad">
                 <h3 data-t="accesibilidad">ACCESIBILIDAD</h3>
                 <div id="controles-menu"></div>
@@ -60,17 +73,38 @@
             <section class="ruta">
                 <a href="./Principal.html"><p>PaginaPrincipal</p></a> 
                 <p>-&gt;</p>
-                <a href="./cultura.html"><p>Cultura</p></a>   
+                <a href="./articulo.html"><p>Artículo</p></a>   
             </section>
-            <h1>CULTURA</h1>
             </div>
-            <div class="listado" data-buscador="false" data-seccion="cultura"></div>
+            <div class="herramientas" id="herramientas-lectura" role="region" aria-label="Herramientas de lectura"></div>
+            <div class="articulo-layout">
+                <article id="articulo">
+                    <div class="articulo-cabecera">
+                        <p class="categoria" id="art-categoria"></p>
+                        <h1 id="art-titulo">Cargando…</h1>
+                        <p class="articulo-resumen" id="art-resumen"></p>
+                        <p class="meta" id="art-meta"></p>
+                        <ul class="lista-etiquetas" id="art-etiquetas"></ul>
+                        <div id="art-acciones"></div>
+                    </div>
+                    <div class="articulo-cuerpo" id="art-cuerpo"></div>
+                    <p class="articulo-pie"><a href="./Principal.html">Volver a la portada</a></p>
+                </article>
+                <aside class="indice-lateral">
+                    <details class="indice" id="art-detalles" open>
+                        <summary id="art-indice-titulo">En este artículo</summary>
+                        <nav aria-label="Índice del artículo">
+                            <ol id="art-indice"></ol>
+                        </nav>
+                    </details>
+                </aside>
+            </div>
         </main>
         <!-- Añadir pie de página que en todas las páginas podemos usar -->
         <footer>
             <div class="footer-logo">
             <a href="./Principal.html">
-                <img class="logo" src="./imagenes/logo.png" alt="ÉTER - Inicio">
+                <img class="logo" src="../images/logo.png" alt="ÉTER - Inicio">
             </a>
             <p>Más allá de lo visible.</p>
             <p>MODA</p>
