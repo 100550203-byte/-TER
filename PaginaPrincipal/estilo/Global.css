@@ -349,6 +349,7 @@ main {
     color: var(--color-texto);
     padding: 30px 5%;
 }
+
 /* ==================================
    TAMAÑOS DE TEXTO COMUNES
    ================================== */
@@ -507,3 +508,5 @@ html.tam-grande #controles-menu .botones {
         justify-content: center;
     }
 }
+
+
