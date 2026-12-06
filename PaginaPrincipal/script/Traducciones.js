@@ -144,7 +144,6 @@ const ESTATICO_EN_EXTRA = {
     'Roberto Siguero, maquillador':
     'Roberto Siguero, makeup artist',
     'Suscríbete': 'Subscribe',
-
 };
 /* ==================================
    TRADUCCIÓN DE QUIENES SOMOS
@@ -248,7 +247,7 @@ const SUSCRIPCION_EN = {
 const FAQ_EN = {
     'ÉTER - Preguntas frecuentes': 'ÉTER - Frequently Asked Questions',
     'PREGUNTAS FRECUENTES': 'FREQUENTLY ASKED QUESTIONS',
-    'Preguntas frecuentes': 'FAQs',
+    'Preguntas frecuentes': 'Frequently Asked Questions',
     '¿Tienes alguna duda sobre ÉTER? Aquí encontrarás respuestas a las preguntas más habituales sobre nuestra revista digital y sus funcionalidades.': 'Do you have any questions about ÉTER? Here you will find answers to the most common questions about our digital magazine and its features.',
     'Sobre ÉTER':'About ÉTER',
     '¿Qué es ÉTER?':'What is ÉTER?',
@@ -319,6 +318,99 @@ const FAQ_IT = {
     'Si tienes alguna otra pregunta, puedes ponerte en contacto con nosotros.': 'Se hai altre domande, puoi contattarci.',
     'Contactar': 'Contattaci',
 }
+
+/* ========================================================================
+    PRIVACIDAD - INGLÉS
+    =======================================================================*/
+const PRIVACIDAD_EN = {
+    'ÉTER - Política de privacidad': 'ÉTER - Privacy Policy',
+    'Política de privacidad': 'Privacy Policy',
+    'POLÍTICA DE PRIVACIDAD': 'PRIVACY POLICY',
+    'En ÉTER nos importa la privacidad de las personas que visitan nuestra revista. En esta página explicamos cómo se tratarían los datos personales en relación con el uso de nuestro sitio web.': 'At ÉTER, we care about the privacy of the people who visit our magazine. This page explains how personal data would be processed in connection with the use of our website.',
+    'Última actualización:': 'Last updated:',
+    '[Indicar fecha de actualización].': '[Enter update date].',
+    '1. Responsable del tratamiento': '1. Data Controller',
+        'El responsable del tratamiento de los datos personales relacionados con esta página web es:': 'The controller responsible for processing personal data related to this website is:',
+        'Titular:': 'Owner:',
+        '[Nombre del titular o entidad].': '[Name of the owner or entity].',
+        'Nombre del sitio web:': 'Website name:',
+        'Correo electrónico:': 'Email address:',
+        'Domicilio:': 'Address:',
+    '2. Datos personales': 'Personal Data',
+        'Los datos personales que podrían tratarse dependerán de las funcionalidades que estén habilitadas en la web. Por ejemplo, podrían incluir los datos facilitados voluntariamente al utilizar formularios de contacto, registro o suscripción.': 'The personal data that may be processed will depend on the features enabled on the website. For example, it may include information voluntarily provided through contact, registration or subscription forms.',
+        'ÉTER no debe solicitar datos personales que no sean necesarios para la finalidad correspondiente.': 'ÉTER should not request personal data that is not necessary for the relevant purpose.',
+    '3. Finalidad del tratamiento': '3. Purpose of Processing',
+        'Cuando exista un tratamiento efectivo de datos, estos se utilizarán únicamente para las finalidades informadas al usuario, como por ejemplo:': 'Whenever personal data is actually processed, it will only be used for the purposes communicated to the user, such as:',
+        'Atender consultas y solicitudes de contacto.': 'Responding to enquiries and contact requests.',
+        'Gestionar el registro de usuarios, si está habilitado.': 'Managing user registration, if enabled.',
+        'Gestionar las suscripciones, si existe un servicio de suscripción activo.': 'Managing subscriptions, if an active subscription service is available.',
+        'Permitir el funcionamiento de las funcionalidades solicitadas por el usuario.': 'Enabling the features requested by the user.',
+    '4. Base jurídica': '4. Legal Basis',
+        'El tratamiento de datos personales deberá contar con una base jurídica válida, como el consentimiento del usuario, la ejecución de un servicio solicitado o el cumplimiento de una obligación legal, según corresponda a cada caso.': 'The processing of personal data must have a valid legal basis, such as the user’s consent, the provision of a requested service, or compliance with a legal obligation, as applicable in each case.',
+    '5. Conservación de los datos': '5. Data Retention',
+        'Los datos personales se conservarán durante el tiempo necesario para cumplir la finalidad para la que fueron recogidos y, cuando corresponda, durante los plazos exigidos por la legislación aplicable.': 'Personal data will be retained for as long as necessary to fulfil the purpose for which it was collected and, where applicable, for the periods required by applicable law.',
+    '6. Comunicación de datos a terceros': '6. Disclosure of Data to Third Parties',
+        'Los datos personales no deberán comunicarse a terceros salvo que exista una base jurídica que lo permita o sea necesario para prestar un servicio solicitado por el usuario.': 'Personal data shall not be disclosed to third parties unless there is a legal basis permitting it or it is necessary to provide a service requested by the user.',
+    '7. Cookies y almacenamiento local': '7. Cookies and Local Storage',
+        'El sitio web puede utilizar mecanismos de almacenamiento del navegador para recordar determinadas preferencias o funcionalidades. El uso real de cookies o tecnologías similares deberá describirse de acuerdo con las herramientas que se encuentren implementadas.': 'The website may use browser storage mechanisms to remember certain preferences or features. The actual use of cookies or similar technologies must be described in accordance with the tools implemented on the website.',
+        'Si se incorporan cookies no necesarias, deberán aplicarse los mecanismos de información y consentimiento que exija la normativa.': 'If non-essential cookies are introduced, the information and consent mechanisms required by law must be implemented.',
+    '8. Derechos de los usuarios': '8. Users’ Rights',
+        'Las personas interesadas pueden ejercer, cuando resulte aplicable, los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de sus datos personales.': 'Data subjects may exercise, where applicable, their rights of access, rectification, erasure, objection, restriction of processing and data portability.',
+        'Para ejercer estos derechos, podrán dirigirse al responsable mediante el correo electrónico indicado en esta política.': 'To exercise these rights, they may contact the controller using the email address provided in this policy.',
+    '9. Seguridad': '9. Security',
+        'Se deben adoptar las medidas técnicas y organizativas adecuadas para proteger los datos personales frente a accesos no autorizados, pérdida, alteración o divulgación indebida.': 'Appropriate technical and organisational measures must be adopted to protect personal data against unauthorised access, loss, alteration or improper disclosure.',
+    '10. Modificaciones': '10. Changes',
+        'Esta política podrá actualizarse para reflejar cambios en la web, en sus funcionalidades o en la normativa aplicable. La versión vigente estará disponible en esta página.': 'This policy may be updated to reflect changes to the website, its features or applicable legislation. The current version will be available on this page.',
+    '11. Legislación aplicable': '11. Applicable Law',
+        'Esta política de privacidad se interpretará conforme a la normativa aplicable en materia de protección de datos personales, incluyendo el Reglamento General de Protección de Datos (RGPD) y la legislación española que lo desarrolla, cuando corresponda.': 'This privacy policy shall be interpreted in accordance with the applicable personal data protection regulations, including the General Data Protection Regulation (GDPR) and the Spanish legislation implementing it, where applicable.',
+}
+
+/* ========================================================================
+    PRIVACIDAD - ITALIANO
+    =======================================================================*/
+const PRIVACIDAD_IT = {
+    'ÉTER - Política de privacidad': 'ÉTER - Informativa sulla privacy',
+    'Política de privacidad': 'Informativa sulla privacy',
+    'POLÍTICA DE PRIVACIDAD': 'INFORMATIVA SULLA PRIVACY',
+    'En ÉTER nos importa la privacidad de las personas que visitan nuestra revista. En esta página explicamos cómo se tratarían los datos personales en relación con el uso de nuestro sitio web.': 'In ÉTER ci sta a cuore la privacy delle persone che visitano la nostra rivista. In questa pagina spieghiamo come verrebbero trattati i dati personali in relazione all’utilizzo del nostro sito web.',
+    'Última actualización:': 'Ultimo aggiornamento:',
+    '[Indicar fecha de actualización].': '[Indicare la data di aggiornamento].',
+    '1. Responsable del tratamiento': '1. Titolare del trattamento',
+        'El responsable del tratamiento de los datos personales relacionados con esta página web es:': 'Il titolare del trattamento dei dati personali relativi a questo sito web è:',
+        'Titular:': 'Titolare:',
+        '[Nombre del titular o entidad].': '[Nome del titolare o dell’ente].',
+        'Nombre del sitio web:': 'Nome del sito web:',
+        'Correo electrónico:': 'Indirizzo e-mail:',
+        'Domicilio:': 'Indirizzo:',
+    '2. Datos personales': '2. Dati personali',
+        'Los datos personales que podrían tratarse dependerán de las funcionalidades que estén habilitadas en la web. Por ejemplo, podrían incluir los datos facilitados voluntariamente al utilizar formularios de contacto, registro o suscripción.': 'I dati personali che potrebbero essere trattati dipenderanno dalle funzionalità attive sul sito web. Ad esempio, potrebbero includere i dati forniti volontariamente tramite moduli di contatto, registrazione o abbonamento.',
+        'ÉTER no debe solicitar datos personales que no sean necesarios para la finalidad correspondiente.': 'ÉTER non deve richiedere dati personali che non siano necessari per la finalità corrispondente.',
+    '3. Finalidad del tratamiento': '3. Finalità del trattamento',
+        'Cuando exista un tratamiento efectivo de datos, estos se utilizarán únicamente para las finalidades informadas al usuario, como por ejemplo:': 'Quando avviene un effettivo trattamento dei dati, questi saranno utilizzati solo per le finalità comunicate all’utente, come ad esempio:',
+        'Atender consultas y solicitudes de contacto.': 'Rispondere a domande e richieste di contatto.',
+        'Gestionar el registro de usuarios, si está habilitado.': 'Gestire la registrazione degli utenti, se attiva.',
+        'Gestionar las suscripciones, si existe un servicio de suscripción activo.': 'Gestire gli abbonamenti, se è disponibile un servizio di abbonamento attivo.',
+        'Permitir el funcionamiento de las funcionalidades solicitadas por el usuario.': 'Consentire il funzionamento delle funzionalità richieste dall’utente.',
+    '4. Base jurídica': '4. Base giuridica',
+        'El tratamiento de datos personales deberá contar con una base jurídica válida, como el consentimiento del usuario, la ejecución de un servicio solicitado o el cumplimiento de una obligación legal, según corresponda a cada caso.': 'Il trattamento dei dati personali deve basarsi su una valida base giuridica, come il consenso dell’utente, l’esecuzione di un servizio richiesto o l’adempimento di un obbligo legale, a seconda dei casi.',
+    '5. Conservación de los datos': '5. Conservazione dei dati',
+        'Los datos personales se conservarán durante el tiempo necesario para cumplir la finalidad para la que fueron recogidos y, cuando corresponda, durante los plazos exigidos por la legislación aplicable.': 'I dati personali saranno conservati per il tempo necessario a conseguire la finalità per cui sono stati raccolti e, ove applicabile, per i periodi previsti dalla normativa vigente.',
+    '6. Comunicación de datos a terceros': '6. Comunicazione dei dati a terzi',
+        'Los datos personales no deberán comunicarse a terceros salvo que exista una base jurídica que lo permita o sea necesario para prestar un servicio solicitado por el usuario.': 'I dati personali non devono essere comunicati a terzi, salvo che esista una base giuridica che lo consenta o che la comunicazione sia necessaria per fornire un servizio richiesto dall’utente.',
+    '7. Cookies y almacenamiento local': '7. Cookie e archiviazione locale',
+        'El sitio web puede utilizar mecanismos de almacenamiento del navegador para recordar determinadas preferencias o funcionalidades. El uso real de cookies o tecnologías similares deberá describirse de acuerdo con las herramientas que se encuentren implementadas.': 'Il sito web può utilizzare meccanismi di archiviazione del browser per ricordare determinate preferenze o funzionalità. L’uso effettivo di cookie o tecnologie simili deve essere descritto in base agli strumenti implementati.',
+        'Si se incorporan cookies no necesarias, deberán aplicarse los mecanismos de información y consentimiento que exija la normativa.': 'Se vengono introdotti cookie non necessari, dovranno essere applicati i meccanismi di informazione e consenso previsti dalla normativa.',
+    '8. Derechos de los usuarios': '8. Diritti degli utenti',
+        'Las personas interesadas pueden ejercer, cuando resulte aplicable, los derechos de acceso, rectificación, supresión, oposición, limitación del tratamiento y portabilidad de sus datos personales.': 'Gli interessati possono esercitare, ove applicabile, i diritti di accesso, rettifica, cancellazione, opposizione, limitazione del trattamento e portabilità dei propri dati personali.',
+        'Para ejercer estos derechos, podrán dirigirse al responsable mediante el correo electrónico indicado en esta política.': 'Per esercitare tali diritti, possono rivolgersi al titolare tramite l’indirizzo e-mail indicato in questa informativa.',
+    '9. Seguridad': '9. Sicurezza',
+        'Se deben adoptar las medidas técnicas y organizativas adecuadas para proteger los datos personales frente a accesos no autorizados, pérdida, alteración o divulgación indebida.': 'Devono essere adottate misure tecniche e organizzative adeguate per proteggere i dati personali da accessi non autorizzati, perdita, alterazione o divulgazione indebita.',
+    '10. Modificaciones': '10. Modifiche',
+        'Esta política podrá actualizarse para reflejar cambios en la web, en sus funcionalidades o en la normativa aplicable. La versión vigente estará disponible en esta página.': 'La presente informativa potrà essere aggiornata per riflettere modifiche al sito web, alle sue funzionalità o alla normativa applicabile. La versione vigente sarà disponibile su questa pagina.',
+    '11. Legislación aplicable': '11. Normativa applicabile',
+        'Esta política de privacidad se interpretará conforme a la normativa aplicable en materia de protección de datos personales, incluyendo el Reglamento General de Protección de Datos (RGPD) y la legislación española que lo desarrolla, cuando corresponda.': 'La presente informativa sulla privacy sarà interpretata in conformità alla normativa applicabile in materia di protezione dei dati personali, compreso il Regolamento generale sulla protezione dei dati (RGPD) e la normativa spagnola che lo attua, ove applicabile.',
+}
+
 
 
 /* ==================================

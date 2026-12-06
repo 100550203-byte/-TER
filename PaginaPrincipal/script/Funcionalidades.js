@@ -245,14 +245,16 @@
             ...QUIENES_SOMOS_EN,
             ...CONTACTO_EN,
             ...SUSCRIPCION_EN,
-            ...FAQ_EN
+            ...FAQ_EN,
+            ...PRIVACIDAD_EN
         },
         it:{
             ...ESTATICO_IT,
             ...QUIENES_SOMOS_IT,
             ...CONTACTO_IT,
             ...SUSCRIPCION_IT,
-            ...FAQ_IT
+            ...FAQ_IT,
+            ...PRIVACIDAD_IT
         } 
     };
 
@@ -281,7 +283,8 @@
         /*Páginas de ayuda*/
         .ayuda-intro *,
         .ayuda-contenido *,
-        .ayuda-final *
+        .ayuda-final *,
+        .documento-legal *
     `;
     //Traducir el título de la pestaña
     if (!document.documentElement.dataset.tituloEs){
@@ -605,7 +608,7 @@
             const b = crear('button', {
                 type: 'button',
                 class: 'btn-compartir',
-                'aria-label': t('Compartir artículo'),
+                'aria-label': t('compartirAria'),
                 onclick: async function () {
                     const url = new URL(
                         './articulo.html?id=' + encodeURIComponent(a.id),
@@ -620,11 +623,11 @@
                             });
                         } else {
                             await navigator.clipboard.writeText(url);
-                            anunciar(t('Enlace copiado correctamente'));
+                            anunciar(t('enlaceCopiado'));
                         }
                     } catch (e) {
                         if (e.name !== 'AbortError') {
-                            anunciar(t('No se ha podido compartir el artículo'));
+                            anunciar(t('errorCompartir'));
                         }
                     }
                 }
