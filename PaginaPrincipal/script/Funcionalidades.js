@@ -117,7 +117,11 @@
             volver: 'Volver a la portada',
             limpiar: 'Quitar filtros',
             cargando: 'Cargando…',
-            herramientas: 'Herramientas de lectura'
+            herramientas: 'Herramientas de lectura',
+            compartir: 'Compartir',
+            compartirAria: 'Compartir artículo',
+            enlaceCopiado: 'Enlace copiado correctamente',
+            errorCompartir: 'No se ha podido compartir el artículo'
         },
         en: {
             ajustes: 'Reading settings',
@@ -159,7 +163,11 @@
             volver: 'Back to the homepage',
             limpiar: 'Clear filters',
             cargando: 'Loading…',
-            herramientas: 'Reading tools'
+            herramientas: 'Reading tools',
+            compartir: 'Share',
+            compartirAria: 'Share article',
+            enlaceCopiado: 'Link copied successfully',
+            errorCompartir: 'The article could not be shared'
         }
     };
     TEXTOS.it = TEXTOS_IT;
@@ -586,7 +594,7 @@
             const b = crear('button', {
                 type: 'button',
                 class: 'btn-compartir',
-                'aria-label': 'Compartir artículo',
+                'aria-label': t('Compartir artículo'),
                 onclick: async function () {
                     const url = new URL(
                         './articulo.html?id=' + encodeURIComponent(a.id),
@@ -601,11 +609,11 @@
                             });
                         } else {
                             await navigator.clipboard.writeText(url);
-                            anunciar('Enlace copiado correctamente');
+                            anunciar(t('Enlace copiado correctamente'));
                         }
                     } catch (e) {
                         if (e.name !== 'AbortError') {
-                            anunciar('No se ha podido compartir el artículo');
+                            anunciar(t('No se ha podido compartir el artículo'));
                         }
                     }
                 }
@@ -621,7 +629,7 @@
             <circle cx="18" cy="19" r="3"/>
             <path d="m8.7 10.7 6.6-4.4M8.7 13.3l6.6 4.4"/>
         </svg>
-        Compartir
+        ${t('compartir')}
     `;
 
     return b;

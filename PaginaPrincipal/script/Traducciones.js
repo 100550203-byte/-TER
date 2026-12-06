@@ -45,7 +45,11 @@ const TEXTOS_IT = {
     volver: 'Torna alla pagina iniziale',
     limpiar: 'Rimuovi filtri',
     cargando: 'Caricamento…',
-    herramientas: 'Strumenti di lettura'
+    herramientas: 'Strumenti di lettura',
+    compartir: 'Condividi',
+    compartirAria: 'Condividi articolo',
+    enlaceCopiado: 'Link copiato correttamente',
+    errorCompartir: 'Impossibile condividere l’articolo'
 };
 
 
@@ -140,6 +144,7 @@ const ESTATICO_EN_EXTRA = {
     'Roberto Siguero, maquillador':
     'Roberto Siguero, makeup artist',
     'Suscríbete': 'Subscribe',
+
 };
 /* ==================================
    TRADUCCIÓN DE QUIENES SOMOS
