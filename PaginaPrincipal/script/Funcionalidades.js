@@ -11,7 +11,7 @@
  *  6. Filtrado por etiquetas
  *  7. Índice (tabla de contenidos) automático e interactivo
  *  8. Buscador con resaltado de coincidencias
- *  9. Selector de idioma ES / EN (interfaz)
+ *  9. Selector de idioma ES / EN / IT (interfaz)
  * Las preferencias se guardan en localStorage.
  */
 (function () {
@@ -246,7 +246,8 @@
             ...CONTACTO_EN,
             ...SUSCRIPCION_EN,
             ...FAQ_EN,
-            ...PRIVACIDAD_EN
+            ...PRIVACIDAD_EN,
+            ...AVISO_LEGAL_EN
         },
         it:{
             ...ESTATICO_IT,
@@ -254,7 +255,8 @@
             ...CONTACTO_IT,
             ...SUSCRIPCION_IT,
             ...FAQ_IT,
-            ...PRIVACIDAD_IT
+            ...PRIVACIDAD_IT,
+            ...AVISO_LEGAL_IT
         } 
     };
 
@@ -541,12 +543,11 @@
         return b;
     }
     function pintarBotonGuardar(b) {
-    const a = localizarArticulo(
-        ARTICULOS.find(function (x) {
-            return x.id === b.dataset.id;
-        }),
-        estado.idioma
-    );       
+        const original = ARTICULOS.find(function (x){
+            return x.id === b.dataset.id;});
+        if (!original) return;
+
+    const a = localizarArticulo(original, estado.idioma);       
     const guardado = estaGuardado(b.dataset.id);
         b.setAttribute('aria-pressed', String(guardado));
         b.setAttribute('aria-label', t(guardado ? 'quitarAria' : 'guardarAria', { t: a.titulo }));
