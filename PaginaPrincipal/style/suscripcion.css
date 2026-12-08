@@ -101,12 +101,12 @@
 
 /*  Borde rojo cuando hay un error */
 .sus-campo input.campo-error {
-    border: 2px solid red;
+    border: 2px solid var(--color-error);
 }
 
 /* Mensajes de error */
 .sus-error {
-    color: red;
+    color: var(--color-error);
     font-size: 0.9rem;
     margin: 4px 0 0;
 }

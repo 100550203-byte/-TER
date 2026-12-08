@@ -7,6 +7,7 @@
     --color-texto-footer: #ffffff;
     --color-borde: #cccccc;
     --color-tarjeta: #f5f5f5;
+    --color-error: #ba0009;
 }
 /* Establecer tematica de color oscuro */
 body.oscuro {
@@ -17,6 +18,7 @@ body.oscuro {
     --color-texto-footer: #ffffff;
     --color-borde: #555555;
     --color-tarjeta: #242424;
+    --color-error: #ff2424;
 }
 /* Establecer tematica de color sepia */
 body.sepia {
@@ -27,6 +29,7 @@ body.sepia {
     --color-texto-footer: #ffffff;
     --color-borde: #b8a78d;
     --color-tarjeta: #ede3cf;
+    --color-error: #ba0009;
 }
 /* Tamaño general de la fuente */
 
