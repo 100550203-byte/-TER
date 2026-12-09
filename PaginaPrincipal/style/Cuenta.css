@@ -1,0 +1,262 @@
+/*
+ * ÉTER - Estilos de la página Cuenta
+ * Sigue las clases e ids de cuenta.html:
+ *   .cuenta > .cuenta-estado, .cuenta-bloque (#cuenta-formulario, #cuenta-perfil)
+ * Usa las variables de color globales (temas claro, oscuro y sepia).
+ */
+
+/* hidden debe ocultar siempre, aunque otra hoja asigne display */
+.cuenta-pagina [hidden] {
+    display: none !important;
+}
+
+/* ---------- Contenedor general ---------- */
+.cuenta-pagina {
+    display: block;
+    width: 100%;
+    max-width: none;
+    height: auto;
+    padding: 0 16px 60px;
+    box-sizing: border-box;
+}
+
+/* Mensaje de estado (cuenta creada, sesión cerrada) */
+.cuenta-estado {
+    max-width: 600px;
+    margin: 30px auto 0;
+    text-align: center;
+    font-weight: bold;
+}
+.cuenta-estado:empty {
+    display: none;
+}
+
+/* ---------- Caja común: formulario y perfil ---------- */
+.cuenta-bloque {
+    max-width: 600px;
+    margin: 30px auto 0;
+    padding: 30px;
+    box-sizing: border-box;
+    border: 1px solid var(--color-borde);
+    border-top: 2px solid var(--color-borde);
+    border-radius: 8px;
+}
+
+.cuenta-bloque h2 {
+    font-family: Georgia, serif;
+    text-align: center;
+    margin: 0 0 12px;
+}
+
+/* Foco visible en el título que recibe el foco desde Cuenta.js */
+.cuenta-bloque h2:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 3px;
+}
+.cuenta-bloque h2:focus:not(:focus-visible) {
+    outline: none;
+}
+
+/* ---------- Textos ---------- */
+.cuenta-texto {
+    margin: 0 0 12px;
+    line-height: 1.5;
+}
+
+.cuenta-nota {
+    font-size: 0.9rem;
+    text-align: center;
+    margin: 12px 0;
+}
+
+.cuenta-avisos {
+    font-size: 0.9rem;
+    font-style: italic;
+    margin: 16px 0;
+}
+
+.cuenta-ayuda {
+    font-size: 0.9rem;
+    margin: 4px 0 0;
+}
+
+/* ---------- Formulario ---------- */
+#cuenta-form {
+    display: flex;
+    flex-direction: column;
+    gap: 18px;
+}
+
+.cuenta-campo {
+    display: flex;
+    flex-direction: column;
+    gap: 6px;
+}
+
+.cuenta-campo label {
+    font-weight: bold;
+}
+
+.cuenta-campo input[type="text"],
+.cuenta-campo input[type="email"],
+.cuenta-campo input[type="password"] {
+    font: inherit;
+    font-size: 1rem;
+    width: 100%;
+    min-height: 44px;
+    box-sizing: border-box;
+    padding: 8px 12px;
+    border: 1px solid var(--color-texto);
+    border-radius: 4px;
+    background-color: var(--color-fondo);
+    color: var(--color-texto);
+}
+
+.cuenta-campo input:focus-visible,
+.cuenta-check input:focus-visible {
+    outline: 2px solid currentColor;
+    outline-offset: 2px;
+}
+
+/* Campo con error (clase añadida por Cuenta.js) */
+.cuenta-campo input.campo-error {
+    border: 2px solid var(--color-error, #b00020);
+}
+
+/* Mensajes de error: solo ocupan espacio si tienen texto */
+.cuenta-error {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: bold;
+    color: var(--color-error, #b00020);
+}
+.cuenta-error:empty {
+    display: none;
+}
+
+/* Casilla de aceptación */
+.cuenta-check {
+    display: flex;
+    align-items: center;
+    gap: 10px;
+}
+.cuenta-check input[type="checkbox"] {
+    width: 22px;
+    height: 22px;
+    flex-shrink: 0;
+    margin: 0;
+    accent-color: var(--color-texto);
+}
+.cuenta-check label {
+    cursor: pointer;
+}
+
+/* Mensaje bajo el botón */
+.cuenta-mensaje {
+    margin: 0;
+    text-align: center;
+    font-weight: bold;
+}
+.cuenta-mensaje:empty {
+    display: none;
+}
+
+/* ---------- Botones ---------- */
+.btn-cuenta,
+.btn-secundario {
+    font: inherit;
+    font-weight: bold;
+    min-height: 44px;           /* tamaño táctil mínimo */
+    padding: 10px 20px;
+    border-radius: 4px;
+    border: 2px solid var(--color-texto);
+    cursor: pointer;
+}
+
+.btn-cuenta {
+    width: 100%;
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+.btn-cuenta:hover {
+    opacity: 0.85;
+}
+
+.btn-secundario {
+    background-color: transparent;
+    color: var(--color-texto);
+}
+.btn-secundario:hover {
+    background-color: var(--color-texto);
+    color: var(--color-fondo);
+}
+
+.btn-cuenta:focus-visible,
+.btn-secundario:focus-visible {
+    outline: 3px solid currentColor;
+    outline-offset: 3px;
+}
+
+/* ---------- Perfil ---------- */
+.cuenta-datos {
+    margin: 16px 0 24px;
+}
+.cuenta-datos > div {
+    display: grid;
+    grid-template-columns: minmax(0, 12rem) minmax(0, 1fr);
+    gap: 1rem;
+    padding: 0.7rem 0;
+    border-bottom: 1px solid var(--color-borde);
+}
+.cuenta-datos dt {
+    font-weight: bold;
+    margin: 0;
+}
+.cuenta-datos dd {
+    margin: 0;
+    overflow-wrap: anywhere;    /* correos largos sin desbordar */
+}
+
+#cuenta-perfil > p {
+    margin: 0 0 12px;
+}
+#cuenta-perfil a {
+    color: inherit;
+    text-decoration: underline;
+    font-weight: bold;
+}
+
+#cuenta-cerrar {
+    margin-top: 8px;
+}
+
+/* Confirmación de cierre de sesión */
+.cuenta-confirmar {
+    margin-top: 16px;
+    padding: 16px;
+    border: 2px solid var(--color-borde);
+    border-radius: 6px;
+}
+.cuenta-confirmar .cuenta-texto {
+    margin-bottom: 14px;
+}
+.cuenta-botones {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 12px;
+}
+
+/* ---------- Móvil ---------- */
+@media (max-width: 550px) {
+    .cuenta-bloque {
+        padding: 18px;
+    }
+    .cuenta-datos > div {
+        grid-template-columns: 1fr;
+        gap: 0.2rem;
+    }
+    .cuenta-botones .btn-secundario,
+    #cuenta-cerrar {
+        width: 100%;
+    }
+}

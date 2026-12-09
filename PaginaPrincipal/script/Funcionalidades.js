@@ -229,7 +229,7 @@
         'Preguntas frecuentes': 'FAQ', 'Política de privacidad': 'Privacy policy',
         'Aviso legal': 'Legal notice', 'Más allá de lo visible.': 'Beyond the visible.',
         'Novedades': 'What\u2019s new', 'Leer más': 'Read more',
-        'PaginaPrincipal': 'Home', 'Buscador': 'Search', 'Cuenta': 'Account',
+        'Pagina Principal': 'Home', 'Buscador': 'Search', 'Cuenta': 'Account',
         'Suscripción': 'Subscription', 'Artículo': 'Article',
         'BELLEZA': 'BEAUTY', 'MODA': 'FASHION', 'CULTURA': 'CULTURE',
         'ESTILO DE VIDA': 'LIFESTYLE', 'BUSCADOR': 'SEARCH', 'CUENTA': 'ACCOUNT',
@@ -247,7 +247,8 @@
             ...SUSCRIPCION_EN,
             ...FAQ_EN,
             ...PRIVACIDAD_EN,
-            ...AVISO_LEGAL_EN
+            ...AVISO_LEGAL_EN,
+            ...CUENTA_EN
         },
         it:{
             ...ESTATICO_IT,
@@ -256,7 +257,8 @@
             ...SUSCRIPCION_IT,
             ...FAQ_IT,
             ...PRIVACIDAD_IT,
-            ...AVISO_LEGAL_IT
+            ...AVISO_LEGAL_IT,
+            ...CUENTA_IT
         } 
     };
 
@@ -281,6 +283,7 @@
         .sus-intro *,
         .sus-formulario *,
         .sus-mensaje,
+        .cuenta-texto
 
         /*Páginas de ayuda*/
         .ayuda-intro *,
