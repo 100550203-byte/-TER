@@ -40,6 +40,8 @@ formulario.addEventListener("submit", function(event) {
     //eliminar  bordes rojos
     nombre.classList.remove("campo-error");
     email.classList.remove("campo-error");
+    aceptar.classList.remove("campo-error");
+
 
      let correcto = true;
 
@@ -72,7 +74,7 @@ const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     //Comprobar la aceptación de la política de privacidad
      if (!aceptar.checked){
         errorAceptar.textContent = traducirSuscripcion("Debe aceptar la política de privacidad.");
-        email.classList.add("campo-error");
+        aceptar.classList.add("campo-error");
         correcto = false;
     }
     
@@ -89,7 +91,7 @@ const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
     }
 
     else{
-        mensajes.innerHTML=traducirSuscripcion("Suscripción completado correctamente");
+        mensajes.innerHTML=traducirSuscripcion("Suscripción completada correctamente");
         formulario.reset();
     }
 
