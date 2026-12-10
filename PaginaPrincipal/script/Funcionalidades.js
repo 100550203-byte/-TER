@@ -283,7 +283,13 @@
         .sus-intro *,
         .sus-formulario *,
         .sus-mensaje,
-        .cuenta-texto
+        .cuenta-texto,
+        .cuenta-bloque h2,
+        .cuenta-bloque label,
+        .cuenta-bloque button,
+        .cuenta-avisos,
+        .cuenta-error,
+        .cuenta-mensaje,
 
         /*Páginas de ayuda*/
         .ayuda-intro *,
@@ -311,15 +317,15 @@
     });
 
     // Traducir las descripciones accesibles
-    $$('header [alt], footer [alt], #menu-lateral [alt], header [aria-label], #menu-lateral[aria-label], #menu-lateral [aria-label], .destacado-imagen')
+    $$('header [alt], footer [alt], #menu-lateral [alt], header [aria-label], #menu-lateral[aria-label], #menu-lateral [aria-label], .destacado-imagen .cuenta-pagina [placeholder], .sus-formulario [placeholder]')
         .forEach(function (el) {
 
-        ['alt', 'aria-label'].forEach(function (atributo) {
+        ['alt', 'aria-label', 'placeholder'].forEach(function (atributo) {
 
             if (!el.hasAttribute(atributo)) return;
 
             const clave = 'data-original-' + atributo;
-
+        // Guarda el texto original en español la primera vez
             if (!el.hasAttribute(clave)) {
                 el.setAttribute(
                     clave,
@@ -975,6 +981,8 @@
         $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
         const barra = $('.progreso');
         if (barra) { barra.setAttribute('aria-label', t('progreso')); }
+        document.dispatchEvent(new CustomEvent('eter-renderizado'));
+
     }
 
     function iniciar() {
@@ -993,6 +1001,17 @@
         const barra = $('.progreso');
         if (barra) { barra.setAttribute('aria-label', t('progreso')); }
     }
+
+    window.ETER = {
+    t: t,
+    estado: estado,
+    leer: leer,
+    escribir: escribir,
+    leerGuardados: leerGuardados
+};
+
+/* iniciar al cargar la página */
+iniciar();
 /* iniciar al cargar la página */
     iniciar();
 })();

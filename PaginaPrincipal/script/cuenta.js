@@ -1,140 +1,96 @@
-/*
- * ÉTER - Cuenta de usuario (simulada)
- * Mismo estilo que suscripcion.js: se obtienen los elementos, se validan
- * los campos al enviar y se muestran los errores en texto junto a cada campo.
- * No hay servidor: la cuenta (nombre y correo) se guarda en localStorage.
- * La contraseña solo se valida, nunca se guarda.
- */
-
-// ---------- Elementos del formulario ----------
+// ===== Elementos =====
 const formulario = document.getElementById("cuenta-form");
 const nombre = document.getElementById("cuenta-nombre");
-const email = document.getElementById("cuenta-correo");
+const correo = document.getElementById("cuenta-correo");
 const contrasena = document.getElementById("cuenta-contraseña");
 const aceptar = document.getElementById("cuenta-acepto");
 
-// ---------- Errores y mensajes ----------
+// Errores y mensajes
 const errorNombre = document.getElementById("error-nombre");
-const errorEmail = document.getElementById("error-correo");
+const errorCorreo = document.getElementById("error-correo");
 const errorContrasena = document.getElementById("error-contraseña");
 const errorAceptar = document.getElementById("error-aceptar");
 const mensajes = document.getElementById("cuenta-mensaje");
-const estado = document.getElementById("cuenta-estado");
+const estadoCuenta = document.getElementById("cuenta-estado");
 
-// ---------- Vistas ----------
+// Vistas y cierre de sesión
 const vistaFormulario = document.getElementById("cuenta-formulario");
 const vistaPerfil = document.getElementById("cuenta-perfil");
-
-// ---------- Cierre de sesión ----------
 const botonCerrar = document.getElementById("cuenta-cerrar");
-const confirmacion = document.getElementById("cuenta-confirmar");
-const botonSi = document.getElementById("cuenta-confirmar-si");
-const botonNo = document.getElementById("cuenta-confirmar-no");
+const confirmar = document.getElementById("cuenta-confirmar");
 
 const CLAVE_CUENTA = "eter_cuenta";
-const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
-
-// ---------- Traducciones (ES se queda tal cual) ----------
-const CUENTA_EN = {
-    "El nombre no puede estar vacío.": "The name cannot be empty.",
-    "El nombre debe tener al menos 3 caracteres.": "The name must have at least 3 characters.",
-    "El email no puede estar vacío.": "The email cannot be empty.",
-    "El email tiene un formato incorrecto.": "The email has an incorrect format.",
-    "La contraseña debe tener al menos 8 caracteres.": "The password must have at least 8 characters.",
-    "Debe aceptar la política de privacidad.": "You must accept the privacy policy.",
-    "Cuenta creada correctamente.": "Account created successfully.",
-    "Has cerrado la sesión.": "You have logged out.",
-    "No se ha podido guardar la cuenta.": "The account could not be saved.",
-    "claro": "Light", "oscuro": "Dark", "sepia": "Sepia",
-    "pequeno": "Small", "mediano": "Medium", "grande": "Large"
-};
-const CUENTA_IT = {
-    "El nombre no puede estar vacío.": "Il nome non può essere vuoto.",
-    "El nombre debe tener al menos 3 caracteres.": "Il nome deve contenere almeno 3 caratteri.",
-    "El email no puede estar vacío.": "L'email non può essere vuota.",
-    "El email tiene un formato incorrecto.": "L'email ha un formato non corretto.",
-    "La contraseña debe tener al menos 8 caracteres.": "La password deve contenere almeno 8 caratteri.",
-    "Debe aceptar la política de privacidad.": "Devi accettare l'informativa sulla privacy.",
-    "Cuenta creada correctamente.": "Account creato correttamente.",
-    "Has cerrado la sesión.": "Sei uscito dal tuo account.",
-    "No se ha podido guardar la cuenta.": "Impossibile salvare l'account.",
-    "claro": "Chiaro", "oscuro": "Scuro", "sepia": "Seppia",
-    "pequeno": "Piccolo", "mediano": "Medio", "grande": "Grande"
-};
 const NOMBRES_IDIOMA = { es: "Español", en: "English", it: "Italiano" };
 
-// El idioma se lee cada vez, porque puede cambiarse desde el menú
+// ===== Idioma y traducción =====
+// Se lee cada vez que se traduce, así respeta los cambios sin recargar
+function idiomaActual() {
+    try { return localStorage.getItem("eter_idioma") || "es"; }
+    catch (e) { return "es"; }
+}
+
 function traducirCuenta(texto) {
-    const idioma = localStorage.getItem("eter_idioma") || "es";
-    if (idioma === "en") { return CUENTA_EN[texto] || texto; }
-    if (idioma === "it") { return CUENTA_IT[texto] || texto; }
-    return texto;
+    const idioma = idiomaActual();
+    let diccionario = {};
+    if (idioma === "en") { diccionario = CUENTA_EN; }
+    else if (idioma === "it") { diccionario = CUENTA_IT; }
+    return diccionario[texto] || texto;
 }
 
-// ---------- Almacenamiento ----------
+// ===== Lectura segura de localStorage =====
+function leerDato(clave, defecto) {
+    try {
+        const v = localStorage.getItem(clave);
+        return v === null ? defecto : v;
+    } catch (e) { return defecto; }
+}
+
 function leerCuenta() {
-    try {
-        const cuenta = JSON.parse(localStorage.getItem(CLAVE_CUENTA));
-        return cuenta && cuenta.nombre && cuenta.correo ? cuenta : null;
-    } catch (e) {
-        return null;
-    }
+    try { return JSON.parse(leerDato(CLAVE_CUENTA, "null")); }
+    catch (e) { return null; }
 }
 
-function contarGuardados() {
-    try {
-        const ids = JSON.parse(localStorage.getItem("eter_guardados") || "[]");
-        if (!Array.isArray(ids)) { return 0; }
-        if (typeof ARTICULOS === "undefined") { return ids.length; }
-        return ids.filter(function (id) {
-            return ARTICULOS.some(function (a) { return a.id === id; });
-        }).length;
-    } catch (e) {
-        return 0;
-    }
-}
-
-// ---------- Mostrar formulario o perfil ----------
+// ===== Mostrar formulario o perfil =====
 function mostrarVista() {
     const cuenta = leerCuenta();
     vistaFormulario.hidden = !!cuenta;
     vistaPerfil.hidden = !cuenta;
+    if (!cuenta) { return; }
 
-    if (cuenta) {
-        const tema = localStorage.getItem("eter_tema") || "claro";
-        const tam = localStorage.getItem("eter_tam") || "mediano";
-        const idioma = localStorage.getItem("eter_idioma") || "es";
+    let guardados = 0;
+    try {
+        const ids = JSON.parse(leerDato("eter_guardados", "[]"));
+        guardados = Array.isArray(ids) ? ids.length : 0;
+    } catch (e) { guardados = 0; }
 
-        document.getElementById("perfil-nombre").textContent = cuenta.nombre;
-        document.getElementById("perfil-correo").textContent = cuenta.correo;
-        document.getElementById("perfil-guardados").textContent = contarGuardados();
-        document.getElementById("perfil-tema").textContent = traducirCuenta(tema);
-        document.getElementById("perfil-tam").textContent = traducirCuenta(tam);
-        document.getElementById("perfil-idioma").textContent = NOMBRES_IDIOMA[idioma] || NOMBRES_IDIOMA.es;
-    }
+    document.getElementById("perfil-nombre").textContent = cuenta.nombre;
+    document.getElementById("perfil-correo").textContent = cuenta.correo;
+    document.getElementById("perfil-guardados").textContent = guardados;
+    document.getElementById("perfil-tema").textContent = traducirCuenta(leerDato("eter_tema", "claro"));
+    document.getElementById("perfil-tam").textContent = traducirCuenta(leerDato("eter_tam", "mediano"));
+    document.getElementById("perfil-idioma").textContent = NOMBRES_IDIOMA[idiomaActual()];
 }
 
-// ---------- Crear cuenta: comprueba el formulario al pulsar el botón ----------
-formulario.addEventListener("submit", function (event) {
-    // evita que el formulario se envíe automáticamente aunque haya fallos
-    event.preventDefault();
+// ===== Limpiar errores =====
+function limpiarErrores() {
 
-    // Limpiar mensajes anteriores
+}
+
+// ===== Validar y crear la cuenta =====
+formulario.addEventListener("submit", function (event) {
+    // Evita el envío automático aunque haya fallos
+    event.preventDefault();
     errorNombre.textContent = "";
-    errorEmail.textContent = "";
+    errorCorreo.textContent = "";
     errorContrasena.textContent = "";
     errorAceptar.textContent = "";
     mensajes.textContent = "";
-    estado.textContent = "";
-
-    // eliminar bordes rojos
     nombre.classList.remove("campo-error");
-    email.classList.remove("campo-error");
+    correo.classList.remove("campo-error");
     contrasena.classList.remove("campo-error");
-
     let correcto = true;
 
-    // valido nombre
+    // Nombre
     if (nombre.value.trim() === "") {
         errorNombre.textContent = traducirCuenta("El nombre no puede estar vacío.");
         nombre.classList.add("campo-error");
@@ -145,87 +101,95 @@ formulario.addEventListener("submit", function (event) {
         correcto = false;
     }
 
-    // valido email
-    if (email.value.trim() === "") {
-        errorEmail.textContent = traducirCuenta("El email no puede estar vacío.");
-        email.classList.add("campo-error");
+    // Correo
+    const patron = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
+    if (correo.value.trim() === "") {
+        errorCorreo.textContent = traducirCuenta("El email no puede estar vacío.");
+        correo.classList.add("campo-error");
         correcto = false;
-    } else if (!patron.test(email.value.trim())) {
-        errorEmail.textContent = traducirCuenta("El email tiene un formato incorrecto.");
-        email.classList.add("campo-error");
+    } else if (!patron.test(correo.value.trim())) {
+        errorCorreo.textContent = traducirCuenta("El email tiene un formato incorrecto.");
+        correo.classList.add("campo-error");
         correcto = false;
     }
 
-    // valido contraseña (no se recorta: los espacios también cuentan)
-    if (contrasena.value.length < 8) {
+    // Contraseña
+    if (contrasena.value === "") {
+        errorContrasena.textContent = traducirCuenta("La contraseña no puede estar vacía.");
+        contrasena.classList.add("campo-error");
+        correcto = false;
+    } else if (contrasena.value.length < 8) {
         errorContrasena.textContent = traducirCuenta("La contraseña debe tener al menos 8 caracteres.");
         contrasena.classList.add("campo-error");
         correcto = false;
     }
 
-    // comprobar la aceptación de la política de privacidad
+    // Política de privacidad
     if (!aceptar.checked) {
         errorAceptar.textContent = traducirCuenta("Debe aceptar la política de privacidad.");
         correcto = false;
     }
 
-    // mostrar resultados
+    // Resultado
     if (!correcto) {
-        // enfocar el primer campo incorrecto
-        if (errorNombre.textContent !== "") {
-            nombre.focus();
-        } else if (errorEmail.textContent !== "") {
-            email.focus();
-        } else if (errorContrasena.textContent !== "") {
-            contrasena.focus();
-        } else {
-            aceptar.focus();
-        }
-    } else {
-        const cuenta = { nombre: nombre.value.trim(), correo: email.value.trim() };
-        try {
-            localStorage.setItem(CLAVE_CUENTA, JSON.stringify(cuenta));
-        } catch (e) {
-            mensajes.textContent = traducirCuenta("No se ha podido guardar la cuenta.");
-            return;
-        }
-        formulario.reset(); // vacía también la contraseña
-        estado.textContent = traducirCuenta("Cuenta creada correctamente.");
-        mostrarVista();
-        document.getElementById("cuenta-titulo-perfil").focus();
+        // Enfocar el primer campo incorrecto
+        if (errorNombre.textContent !== "") { nombre.focus(); }
+        else if (errorCorreo.textContent !== "") { correo.focus(); }
+        else if (errorContrasena.textContent !== "") { contrasena.focus(); }
+        else { aceptar.focus(); }
+        return;
     }
+
+    // Guardar la cuenta simulada SIN la contraseña
+    try {
+        localStorage.setItem(CLAVE_CUENTA, JSON.stringify({
+            nombre: nombre.value.trim(),
+            correo: correo.value.trim()
+        }));
+    } catch (e) { /* sin almacenamiento */ }
+
+    formulario.reset();
+    mostrarVista();
+    estadoCuenta.textContent = traducirCuenta("Cuenta creada correctamente.");
+    document.getElementById("cuenta-titulo-perfil").focus();
 });
 
-// ---------- Cerrar sesión (con confirmación en la página) ----------
-function mostrarConfirmacion(visible) {
-    confirmacion.hidden = !visible;
-    botonCerrar.setAttribute("aria-expanded", String(visible));
-}
-
+// ===== Cerrar sesión con confirmación =====
 botonCerrar.addEventListener("click", function () {
-    mostrarConfirmacion(true);
-    botonSi.focus();
+    confirmar.hidden = false;
+    botonCerrar.setAttribute("aria-expanded", "true");
+    document.getElementById("cuenta-confirmar-si").focus();
 });
 
-botonNo.addEventListener("click", function () {
-    mostrarConfirmacion(false);
+document.getElementById("cuenta-confirmar-no").addEventListener("click", function () {
+    confirmar.hidden = true;
+    botonCerrar.setAttribute("aria-expanded", "false");
     botonCerrar.focus();
 });
 
-botonSi.addEventListener("click", function () {
-    // los guardados y las preferencias no se borran
-    localStorage.removeItem(CLAVE_CUENTA);
-    mostrarConfirmacion(false);
+document.getElementById("cuenta-confirmar-si").addEventListener("click", function () {
+    try { localStorage.removeItem(CLAVE_CUENTA); } catch (e) { /* ignorar */ }
+    confirmar.hidden = true;
+    botonCerrar.setAttribute("aria-expanded", "false");
     mostrarVista();
-    estado.textContent = traducirCuenta("Has cerrado la sesión.");
-    document.getElementById("cuenta-titulo-formulario").focus();
+    estadoCuenta.textContent = traducirCuenta("Sesión cerrada.");
+    nombre.focus();
 });
 
-// ---------- Actualizar al cambiar idioma, tema o tamaño desde el menú ----------
-if ("MutationObserver" in window) {
-    const observador = new MutationObserver(mostrarVista);
-    observador.observe(document.documentElement, { attributes: true, attributeFilter: ["lang", "class"] });
-    observador.observe(document.body, { attributes: true, attributeFilter: ["class"] });
+// ===== Repintar si cambian idioma, tema o tamaño desde el menú =====
+function refrescar() {
+    // setTimeout para que Funcionalidades.js guarde antes el nuevo valor
+    setTimeout(function () {
+        limpiarErrores();
+        mostrarVista();
+    }, 0);
 }
+document.addEventListener("change", function (e) {
+    if (e.target.matches("select[data-idioma]")) { refrescar(); }
+});
+document.addEventListener("click", function (e) {
+    if (e.target.closest("[data-tema], [data-tam]")) { refrescar(); }
+});
 
+// ===== Inicio =====
 mostrarVista();

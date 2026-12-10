@@ -498,34 +498,9 @@ const AVISO_LEGAL_IT = {
 
 
 /* ==================================
-   CUENTA - ITALIANO
-   ================================== */
-const CUENTA_IT = {
-    'ÉTER - Cuenta': 'ÉTER - Account',
-    'Crea tu cuenta': 'Crea il tuo account',
-    'Reúne en un solo lugar tus artículos guardados y tus preferencias de lectura.': 'Riunisci in un unico posto i tuoi articoli salvati e le tue preferenze di lettura.',
-    'Tu cuenta se guarda solo en este navegador.': 'Il tuo account viene salvato solo in questo browser.',
-    'Todos los campos son obligatorios': 'Tutti i campi sono obbligatori',
-    'Nombre': 'Nome',
-    'Correo electrónico': 'Indirizzo email',
-    'Contraseña': 'Password',
-    'Mínimo 8 caracteres.': 'Almeno 8 caratteri.',
-    'Crear cuenta': 'Crea account',
-    'Hola,': 'Ciao,',
-    'Artículos guardados': 'Articoli salvati',
-    'Tema de color': 'Tema cromatico',
-    'Tamaño del texto': 'Dimensione del testo',
-    'Idioma': 'Lingua',
-    'Ver mis artículos guardados': 'Vedi i miei articoli salvati',
-    'Puedes cambiar el tema, el tamaño del texto y el idioma desde el menú.': 'Puoi cambiare il tema, la dimensione del testo e la lingua dal menu.',
-    'Cerrar sesión': 'Esci',
-    '¿Quieres cerrar la sesión? Tus artículos guardados y tus preferencias se mantienen.': 'Vuoi uscire dal tuo account? I tuoi articoli salvati e le tue preferenze verranno mantenuti.',
-    'Sí, cerrar sesión': 'Sì, esci',
-    'Cancelar': 'Annulla'
-};
-
+   CUENTA
+   ================================= */
 const CUENTA_EN = {
-    'ÉTER - Cuenta': 'ÉTER - Account',
     'Crea tu cuenta': 'Create your account',
     'Reúne en un solo lugar tus artículos guardados y tus preferencias de lectura.': 'Keep your saved articles and reading preferences in one place.',
     'Tu cuenta se guarda solo en este navegador.': 'Your account is stored only in this browser.',
@@ -533,7 +508,8 @@ const CUENTA_EN = {
     'Nombre': 'Name',
     'Correo electrónico': 'Email address',
     'Contraseña': 'Password',
-    'Mínimo 8 caracteres.': 'At least 8 characters.',
+    'Mínimo 8 caracteres.': 'Minimum 8 characters.',
+    'Acepto la política de privacidad': 'I accept the privacy policy',
     'Crear cuenta': 'Create account',
     'Hola,': 'Hello,',
     'Artículos guardados': 'Saved articles',
@@ -548,7 +524,29 @@ const CUENTA_EN = {
     'Cancelar': 'Cancel'
 };
 
-
+const CUENTA_IT = {
+    'Crea tu cuenta': 'Crea il tuo account',
+    'Reúne en un solo lugar tus artículos guardados y tus preferencias de lectura.': 'Raccogli in un unico posto i tuoi articoli salvati e le tue preferenze di lettura.',
+    'Tu cuenta se guarda solo en este navegador.': 'Il tuo account viene salvato solo in questo browser.',
+    'Todos los campos son obligatorios': 'Tutti i campi sono obbligatori',
+    'Nombre': 'Nome',
+    'Correo electrónico': 'Indirizzo email',
+    'Contraseña': 'Password',
+    'Mínimo 8 caracteres.': 'Minimo 8 caratteri.',
+    'Acepto la política de privacidad': 'Accetto l’informativa sulla privacy',
+    'Crear cuenta': 'Crea account',
+    'Hola,': 'Ciao,',
+    'Artículos guardados': 'Articoli salvati',
+    'Tema de color': 'Tema cromatico',
+    'Tamaño del texto': 'Dimensione del testo',
+    'Idioma': 'Lingua',
+    'Ver mis artículos guardados': 'Vedi i miei articoli salvati',
+    'Puedes cambiar el tema, el tamaño del texto y el idioma desde el menú.': 'Puoi cambiare il tema, la dimensione del testo e la lingua dal menu.',
+    'Cerrar sesión': 'Esci',
+    '¿Quieres cerrar la sesión? Tus artículos guardados y tus preferencias se mantienen.': 'Vuoi uscire? I tuoi articoli salvati e le tue preferenze verranno mantenuti.',
+    'Sí, cerrar sesión': 'Sì, esci',
+    'Cancelar': 'Annulla'
+};
 
 /* ==================================
    TRADUCCIÓN DE LOS ARTÍCULOS
