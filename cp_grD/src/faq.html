@@ -6,11 +6,13 @@
     <meta name="viewport" content="width=device-width, initial-scale=1">
     <title>ÉTER - Preguntas frecuentes</title>
     <link rel="icon" type="image/png" href="../images/IconoPrincipal.png">
+    
+     <!-- Hojas de estilo para el diseño general y los componentes -->
     <link rel="stylesheet" href="../style/Global.css">
     <link rel="stylesheet" href="../style/Principal.css">
     <link rel="stylesheet" href="../style/Componentes.css">
     <link rel="stylesheet" href="../style/Ayuda.css">
-<!-- Archivos JavaScript para las traducciones y funcionalidades -->
+    <!-- Archivos JavaScript para las traducciones y funcionalidades -->
     <script src="../script/Traducciones.js" defer></script>
     <script src="../script/Principal.js" defer></script>
     <script src="../script/Funcionalidades.js" defer></script>
@@ -19,6 +21,7 @@
     <!-- Enlace para saltar directamente al contenido principal -->
     <a class="saltar" href="#contenido">Saltar al contenido</a> 
 
+    <!--Cabecera de la página con el menú, logotipo y accesos rápidos-->
     <header> 
         <button type="button" class="boton-menu" onclick="abrirMenu()" 
             aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false"> 
@@ -37,12 +40,15 @@
         </div> 
     </header> 
 
+    <!--menú lateral desplegable con las secciones y los controles de accesibilidad-->
     <dialog id="menu-lateral" aria-label="Menú de navegación"> 
+        <!--cabecera del menú con el logotipo y el botón para cerrarlo-->
         <div class="menu-cabecera"> 
             <a href="./Principal.html"><img class="logo" src="../images/logo.png" alt="ÉTER"></a> 
             <button type="button" class="cerrar-menu" onclick="cerrarMenu()" aria-label="Cerrar menú">&times;</button> 
         </div> 
 
+        <!--enlaces a las distintas secciones de la revista-->
         <nav class="menu-navegacion" aria-label="Secciones"> 
             <a href="./moda.html"><span>Moda</span><span aria-hidden="true">→</span></a> 
             <a href="./belleza.html"><span>Belleza</span><span aria-hidden="true">→</span></a> 
@@ -51,12 +57,14 @@
             <a href="./guardados.html"><span>Guardados</span><span aria-hidden="true">→</span></a> 
         </nav> 
 
+        <!--panel de accesibilidad con controles generados mediante Javascript-->
         <section class="accesibilidad"> 
             <h3 data-t="accesibilidad">ACCESIBILIDAD</h3> 
             <div id="controles-menu"></div> 
         </section> 
     </dialog> 
 
+     <!-- Contenido principal de la pag de preguntas frecuentes -->
     <main id="contenido"> 
         <!-- Barra de navegación entre las secciones de la revista -->
             <nav class="navegacion"> 
@@ -75,14 +83,16 @@
                 <a href="./faq.html"><p>Preguntas frecuentes</p></a>
             </nav>
 
-            <!--Empezar faq-->
+            <!--titulo principal de la pag de preguntas frecuentes-->
             <h1>PREGUNTAS FRECUENTES</h1>
             </div>
 
+        <!--texto introductorio que explica la finalidad de la seccion-->
         <div class="ayuda-intro"> 
             <p>¿Tienes alguna duda sobre ÉTER? Aquí encontrarás respuestas a las preguntas más habituales sobre nuestra revista digital y sus funcionalidades.</p> 
         </div> 
 
+        <!--preguntas y respuestas organizadas por temas-->
         <section class="ayuda-contenido"> 
             <h2>Sobre ÉTER</h2> 
 
@@ -147,6 +157,7 @@
 
         </section> 
 
+        <!--seccion final para dirigir al usuario a la pag de contacto si necesita mas ayuda-->
         <section class="ayuda-final"> 
             <h2>¿No encuentras lo que buscas?</h2> 
             <p>Si tienes alguna otra pregunta, puedes ponerte en contacto con nosotros.</p> 
@@ -154,7 +165,7 @@
         </section> 
     </main> 
 
-<!-- Pie de página -->
+<!-- Pie de página con enlaces a las distintas pag de la web-->
     <footer> 
         <div class="footer-logo"> 
             <a href="./Principal.html"> 
@@ -164,6 +175,7 @@
             <p>MODA</p> 
         </div> 
 
+        <!--enlaces agrupados por categorias para facilitar el acceso a otras pag-->
         <div class="footer-contenido"> 
             <!-- Enlaces para acceder a las secciones de la revista, relacionados con la información de  ÉTER  y ayudas y documentación legal -->
             <section class="footer-columna"> 
@@ -175,6 +187,7 @@
                 <a href="./guardados.html">Guardados</a> 
             </section> 
 
+            <!--enlaces relacionados con la revista y sus servicios-->
             <section class="footer-columna"> 
                 <h2>ÉTER</h2> 
                 <a href="./quienessomos.html">Quiénes somos</a> 
@@ -182,6 +195,7 @@
                 <a href="./suscripcion.html">Suscríbete</a> 
             </section> 
 
+            <!--enlaces a las pag de ayuda e informacion legal-->
             <section class="footer-columna"> 
                 <h2>Ayuda</h2> 
                 <a href="./faq.html">Preguntas frecuentes</a> 
