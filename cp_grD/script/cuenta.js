@@ -71,15 +71,13 @@ function mostrarVista() {
     document.getElementById("perfil-idioma").textContent = NOMBRES_IDIOMA[idiomaActual()];
 }
 
-// ===== Limpiar errores =====
-function limpiarErrores() {
-
-}
 
 // ===== Validar y crear la cuenta =====
 formulario.addEventListener("submit", function (event) {
     // Evita el envío automático aunque haya fallos
     event.preventDefault();
+
+    //limpia los errores
     errorNombre.textContent = "";
     errorCorreo.textContent = "";
     errorContrasena.textContent = "";

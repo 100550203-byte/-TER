@@ -31,7 +31,7 @@
     display: none;
 }
 
-/* ---------- Caja común: formulario y perfil ---------- */
+/* ----------formulario y perfil ---------- */
 .cuenta-bloque {
     max-width: 600px;
     margin: 30px auto 0;
@@ -48,7 +48,7 @@
     margin: 0 0 12px;
 }
 
-/* Foco visible en el título que recibe el foco desde Cuenta.js */
+/* Focos sea visible */
 .cuenta-bloque h2:focus-visible {
     outline: 2px solid currentColor;
     outline-offset: 3px;
@@ -80,7 +80,7 @@
     margin: 4px 0 0;
 }
 
-/* ---------- Formulario ---------- */
+/* ---------- Formulario para iniciar cuenta---------- */
 #cuenta-form {
     display: flex;
     flex-direction: column;
@@ -151,7 +151,6 @@
     cursor: pointer;
 }
 
-/* Mensaje bajo el botón */
 .cuenta-mensaje {
     margin: 0;
     text-align: center;
