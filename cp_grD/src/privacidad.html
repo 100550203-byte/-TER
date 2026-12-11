@@ -13,33 +13,42 @@
         <link rel="stylesheet" href="../style/Ayuda.css">
       
     <!-- Archivos JavaScript para las traducciones y funcionalidades -->
-        <script src="../script/Traducciones.js" defer></script>        <script src="../script/Principal.js" defer></script>
+        <script src="../script/Traducciones.js" defer></script>        
+        <script src="../script/Principal.js" defer></script>
         <script src="../script/Funcionalidades.js" defer></script>
     </head>
     <body>
     <!-- Enlace para saltar directamente al contenido principal -->
-        <a class="saltar" href="#contenido">Saltar al contenido</a>        <header>
+        <a class="saltar" href="#contenido">Saltar al contenido</a>        
+        <!--Cabecera de la página con el menú, logotipo y accesos rápidos-->
+        <header>
+            <!--Botón para abrir el menú lateral-->
             <button type="button" class="boton-menu" onclick="abrirMenu()" 
                 aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false"> 
                 <img class="menu" src="../images/menu.png" alt=""> 
             </button> 
 
+            <!--Logotipo de ÉTER con enlace a la página principal-->
             <a class="enlace-logo" href="./Principal.html"> 
                 <img class="logo" src="../images/logo.png" alt="ÉTER - Inicio"> 
             </a> 
 
+            <!-- Enlaces de acceso rápido a las principales funcionalidades -->
             <div class="hderecha"> 
                 <a class="suscripcion" href="./suscripcion.html">Suscríbete</a> 
                 <a href="./cuenta.html"><img class="cuenta" src="../images/cuenta.png" alt="Cuenta"></a> 
                 <a href="./buscador.html"><img class="buscador" src="../images/buscador.png" alt="Buscador"></a> 
             </div> 
         </header> 
+
+        <!--menú lateral desplegable con las secciones y los controles de accesibilidad-->
         <dialog id="menu-lateral" aria-label="Menú de navegación"> 
+            <!--cabecera del menú con el logotipo y el botón para cerrarlo-->
             <div class="menu-cabecera"> 
                 <a href="./Principal.html"><img class="logo" src="../images/logo.png" alt="ÉTER"></a> 
                 <button type="button" class="cerrar-menu" onclick="cerrarMenu()" aria-label="Cerrar menú">&times;</button> 
             </div> 
-
+            <!--enlaces a las distintas secciones de la revista-->
             <nav class="menu-navegacion" aria-label="Secciones"> 
                 <a href="./moda.html"><span>Moda</span><span aria-hidden="true">→</span></a> 
                 <a href="./belleza.html"><span>Belleza</span><span aria-hidden="true">→</span></a> 
@@ -48,12 +57,14 @@
                 <a href="./guardados.html"><span>Guardados</span><span aria-hidden="true">→</span></a> 
             </nav> 
 
+            <!--panel de accesibilidad con controles generados mediante Javascript-->
             <section class="accesibilidad"> 
                 <h3 data-t="accesibilidad">ACCESIBILIDAD</h3> 
                 <div id="controles-menu"></div> 
             </section> 
     </dialog> 
 
+         <!-- Contenido principal de la pag de privacidad -->
     <main id="contenido"> 
         <!-- Barra de navegación entre las secciones de la revista -->
             <nav class="navegacion"> 
@@ -64,6 +75,7 @@
             <a href="./guardados.html">Guardados</a> 
         </nav> 
 
+        <!--título de la página y ruta de navegación para indicar la ubicación actual-->
         <div class="pagina"> 
             <nav class="ruta"> 
                 <a href="./Principal.html"><p>Página principal</p></a> 
@@ -73,6 +85,7 @@
             <h1>POLÍTICA DE PRIVACIDAD</h1> 
         </div> 
 
+        <!--introduccion al documento y fecha de su utilima actualizacion-->
         <div class="ayuda-intro"> 
             <p>En ÉTER nos importa la privacidad de las personas que visitan nuestra revista. En esta página explicamos cómo se tratarían los datos personales en relación con el uso de nuestro sitio web.</p>
             <p><strong>Última actualización:</strong>
@@ -80,6 +93,7 @@
             </p> 
         </div>
 
+     <!-- Documento dividido en apartados que explican el tratamiento y la proteccion de los datos personales -->
         <article class="documento-legal">
             <h2>1. Responsable del tratamiento</h2>
             <p>El responsable del tratamiento de los datos personales relacionados con esta página web es:</p>
@@ -132,14 +146,17 @@
         </article>
     </main>
 
+    <!--pie de pag con el logotipo, secciones y enlaces informativos-->
     <footer>
+        <!--identidad visual de la revista y su lema-->
         <div class="footer-logo"> 
             <a href="./Principal.html"> 
             <img class="logo" src="../images/logo.png" alt="ÉTER - Inicio"> 
             </a> 
             <p>Más allá de lo visible.</p> 
             <p>MODA</p> 
-        </div> 
+        </div>             
+        <!--enlaces agrupados por categorias para facilitar el acceso a otras pag-->
         <div class="footer-contenido"> 
             <!-- Enlaces para acceder a las secciones de la revista, relacionados con la información de  ÉTER  y ayudas y documentación legal -->
             <section class="footer-columna"> 
@@ -149,13 +166,16 @@
                 <a href="./cultura.html">Cultura</a> 
                 <a href="./estiloVida.html">Estilo de vida</a> 
                 <a href="./guardados.html">Guardados</a> 
-            </section> 
+            </section>                 
+            
+            <!--enlaces relacionados con la revista y sus servicios-->
             <section class="footer-columna"> 
                 <h2>ÉTER</h2> 
                 <a href="./quienessomos.html">Quiénes somos</a> 
                 <a href="./contacto.html">Contacto</a> 
                 <a href="./suscripcion.html">Suscríbete</a> 
-            </section> 
+            </section>                 
+            <!--enlaces a las pag de ayuda e informacion legal-->
             <section class="footer-columna"> 
                 <h2>Ayuda</h2> 
                 <a href="./faq.html">Preguntas frecuentes</a> 
