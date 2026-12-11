@@ -138,7 +138,7 @@ formulario.addEventListener("submit", function (event) {
         return;
     }
 
-    // Guardar la cuenta simulada SIN la contraseña
+    // Guardar la cuenta  SIN la contraseña
     try {
         localStorage.setItem(CLAVE_CUENTA, JSON.stringify({
             nombre: nombre.value.trim(),
