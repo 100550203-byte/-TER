@@ -5,6 +5,7 @@
         <meta charset="UTF-8">
         <meta name="viewport" content="width=device-width, initial-scale=1">
         <title>ÉTER - Aviso legal</title>
+
         <!-- Icono de la página -->
         <link rel="icon" type="image/png" href="../images/IconoPrincipal.png">
         <!-- Hojas de estilo para el diseño general y los componentes -->
@@ -18,12 +19,17 @@
     </head>
     <body>
 <!-- Enlace para saltar directamente al contenido principal -->
-        <a class="saltar" href="#contenido">Saltar al contenido</a>        <header>
+        <a class="saltar" href="#contenido">Saltar al contenido</a>        
+        
+        <!--Cabecera de la página con el menú, logotipo y accesos rápidos-->
+        <header>
+            <!--Botón para abrir el menú lateral-->
             <button type="button" class="boton-menu" onclick="abrirMenu()" 
                 aria-label="Abrir menú" aria-controls="menu-lateral" aria-expanded="false"> 
                 <img class="menu" src="../images/menu.png" alt=""> 
             </button> 
 
+            <!--Logotipo de ÉTER con enlace a la página principal-->
             <a class="enlace-logo" href="./Principal.html"> 
                 <img class="logo" src="../images/logo.png" alt="ÉTER - Inicio"> 
             </a> 
@@ -35,12 +41,16 @@
             </div> 
         </header> 
 
+        <!--menú lateral desplegable con las secciones y los controles de accesibilidad-->
         <dialog id="menu-lateral" aria-label="Menú de navegación"> 
+            
+            <!--cabecera del menú con el logotipo y el botón para cerrarlo-->
             <div class="menu-cabecera"> 
                 <a href="./Principal.html"><img class="logo" src="../images/logo.png" alt="ÉTER"></a> 
                 <button type="button" class="cerrar-menu" onclick="cerrarMenu()" aria-label="Cerrar menú">&times;</button> 
             </div> 
 
+            <!--enlaces a las distintas secciones de la revista-->
             <nav class="menu-navegacion" aria-label="Secciones"> 
                 <a href="./moda.html"><span>Moda</span><span aria-hidden="true">→</span></a> 
                 <a href="./belleza.html"><span>Belleza</span><span aria-hidden="true">→</span></a> 
@@ -49,6 +59,7 @@
                 <a href="./guardados.html"><span>Guardados</span><span aria-hidden="true">→</span></a> 
             </nav> 
 
+            <!--panel de accesibilidad con controles generados mediante Javascript-->
             <section class="accesibilidad"> 
                 <h3 data-t="accesibilidad">ACCESIBILIDAD</h3> 
                 <div id="controles-menu"></div> 
@@ -66,6 +77,7 @@
                 <a href="./guardados.html">Guardados</a> 
             </nav> 
 
+            <!--título de la página y ruta de navegación para indicar la ubicación actual-->
             <div class="pagina"> 
                 <nav class="ruta"> 
                     <a href="./Principal.html"><p>Página principal</p></a> 
@@ -75,12 +87,14 @@
                 <h1>AVISO LEGAL</h1> 
             </div> 
 
+            <!--introduccion al documento y fecha de su utilima actualizacion-->
             <div class="ayuda-intro"> 
                 <p>El presente aviso legal regula las condiciones de acceso y utilización del sitio web ÉTER.</p> 
                 <p><strong>Última actualización:</strong> 2026/12/07.</p>
             </div>
          <!-- Documento dividido en apartados con las condiciones legales de uso de la web -->
             <article class="documento-legal">
+                <!--informacion identificativa del titular de la web-->
                 <h2>1. Datos identificativos</h2> 
                 <p>En cumplimiento de las obligaciones de información aplicables a los servicios de la sociedad de la información, se indican los datos identificativos del titular del sitio web:</p> 
                 <ul> 
@@ -92,40 +106,51 @@
                     <li><strong>Datos registrales o fiscales:</strong>
                         <span>[Cuando corresponda].</span></li> 
                 </ul> 
-
+                
+                <!--finalidad y contenidos ofrecidos-->
                 <h2>2. Objeto del sitio web</h2> 
                 <p>ÉTER es una revista digital dedicada a la publicación y difusión de contenidos relacionados con la moda, la belleza, la cultura y el estilo de vida.</p> 
                 <p>Este sitio web permite a los visitantes consultar artículos y utilizar las funcionalidades que se encuentren disponibles.</p> 
 
+                <!--normas que deben respetar los usuarios al usar la web-->
                 <h2>3. Condiciones de uso</h2> 
                 <p>El acceso a la página implica el conocimiento y aceptación de las condiciones recogidas en este aviso legal.</p> 
                 <p>El usuario se compromete a utilizar el sitio web de forma responsable, respetando la legislación vigente y los derechos de terceros.</p> 
                 <p>No está permitido utilizar la web para realizar actividades ilícitas, introducir código malicioso o perjudicar el funcionamiento del servicio.</p> 
 
+                <!--proteccionde los textos, imagenes, diseños y demas elementos-->
                 <h2>4. Propiedad intelectual e industrial</h2> 
                 <p>Los contenidos de ÉTER, incluyendo textos, fotografías, imágenes, diseños, logotipos y otros elementos, están protegidos por la normativa sobre propiedad intelectual e industrial cuando corresponda.</p> 
                 <p>Salvo autorización expresa o excepción legal aplicable, no se permite su reproducción, distribución, transformación o comunicación pública sin el permiso de los titulares de los derechos.</p> 
 
+                <!--limites de responsabilidad sobre el funcionamiento y los contenidos de la web-->
                 <h2>5. Responsabilidad</h2> 
                 <p>El titular procurará mantener la información de la web actualizada y el servicio disponible. No obstante, no garantiza la ausencia de errores, interrupciones o incidencias técnicas.</p> 
                 <p>El usuario utiliza la información y las funcionalidades del sitio bajo su propia responsabilidad, dentro de los límites establecidos por la legislación aplicable.</p> 
 
+                <!--condiciones relativas a los enlaces que dirigen a paginas externas-->
                 <h2>6. Enlaces externos</h2> 
                 <p>El sitio web puede incluir enlaces a páginas de terceros. ÉTER no controla sus contenidos ni sus políticas, por lo que la visita a dichos sitios se realizará bajo la responsabilidad del usuario.</p> 
 
+                <!--referencia a la politica de privacidad y al tratamiento de datos personales-->
                 <h2>7. Protección de datos</h2> 
                 <p>
                     <span>El tratamiento de los datos personales, cuando exista, se describe en nuestra</span>
                     <a href="./privacidad.html">Política de privacidad</a>.</p> 
 
+                <!--posibilidad de actualizar o modificar el aviso legal-->
                 <h2>8. Modificaciones</h2> 
                 <p>El titular se reserva la posibilidad de modificar los contenidos y las condiciones de este aviso legal para adaptarlos a cambios en el sitio web o en la normativa aplicable.</p> 
 
+                <!--legislacion que regula el uso del sitio web-->
                 <h2>9. Legislación aplicable</h2> 
                 <p>El presente aviso legal se regirá por la legislación española y europea que resulte aplicable. En caso de controversia, las partes se someterán a los órganos jurisdiccionales competentes conforme a la normativa vigente.</p>
             </article>
         </main>
+
+        <!--pie de pag con el logotipo, secciones y enlaces informativos-->
         <footer>
+            <!--identidad visual de la revista y su lema-->
             <div class="footer-logo">
                 <a href="./Principal.html">
                     <img class="logo" src="../images/logo.png" alt="ÉTER - Inicio"> 
@@ -133,7 +158,10 @@
                 <p>Más allá de lo visible.</p> 
                 <p>MODA</p>
             </div>
+
+            <!--enlaces agrupados por categorias para facilitar el acceso a otras pag-->
             <div class="footer-contenido">
+                <!--enlaces a las secciones principales de la revista-->
                 <section class="footer-columna"> 
                     <h2>Secciones</h2> 
                     <a href="./moda.html">Moda</a> 
@@ -142,12 +170,15 @@
                     <a href="./estiloVida.html">Estilo de vida</a> 
                     <a href="./guardados.html">Guardados</a> 
                 </section> 
+
+                <!--enlaces relacionados con la revista y sus servicios-->
                 <section class="footer-columna"> 
                     <h2>ÉTER</h2> 
                     <a href="./quienessomos.html">Quiénes somos</a> 
                     <a href="./contacto.html">Contacto</a> 
                     <a href="./suscripcion.html">Suscríbete</a> 
                 </section> 
+                <!--enlaces a las pag de ayuda e informacion legal-->
                 <section class="footer-columna"> 
                     <h2>Ayuda</h2> 
                     <a href="./faq.html">Preguntas frecuentes</a> 

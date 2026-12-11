@@ -1,10 +1,13 @@
-/* ARTÍCULOS DE LA REVISTA ÉTER */
+/* ARTÍCULOS DE LA REVISTA ÉTER 
+con id, seccion que identifica la categoriía que pertenece, titulo del articulo, imagen, alt que se trata de la descipcion  alternativa de la imagen,
+resumen del articulo, autor, fecha de publicacion, etiquetas y secciones que son apartadps que forman el cuerpo del articulo*/
 
 const ARTICULOS = [
 
-    /* ==================================
+    /* ======================================================================================
        MODA
-       ================================== */
+       Articulo relacionados con tendencias, prendas, estilos y moda sostenible
+       ===================================================================================== */
 
     {
         id: 'sastreria-oversize',
@@ -106,9 +109,10 @@ const ARTICULOS = [
     },
 
 
-    /* ==================================
+    /* ===================================================================================
        BELLEZA
-       ================================== */
+       Articulos sobre maquillaje, cuidado personal y rutinas de belleza
+       ================================================================================= */
 
     {
         id: 'maquillaje-monocromo',
@@ -210,9 +214,10 @@ const ARTICULOS = [
     },
 
 
-    /* ==================================
+    /* ============================================================================================
        CULTURA
-       ================================== */
+       Articulos relacionados con cine, literatura y otras expresiones culturales
+       ======================================================================================= */
 
     {
         id: 'cine-autor-sofa',
@@ -314,9 +319,10 @@ const ARTICULOS = [
     },
 
 
-    /* ==================================
+    /* =======================================================================================
        ESTILO DE VIDA
-       ================================== */
+       Articulos sobre bienestar, gastronomía y actividades de la vida cotidiana
+       ========================================================================================== */
 
     {
         id: 'lectura-lenta',
