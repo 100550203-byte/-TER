@@ -653,7 +653,9 @@
                 let i = norm.indexOf(w);
                 while (i !== -1) { rangos.push([i, i + w.length]); i = norm.indexOf(w, i + w.length); }
             });
+            // Si no hay coincidencias, continúa con el siguiente nodo
             if (!rangos.length) { return; }
+            // Ordena los rangos por posición inicial 
             rangos.sort(function (x, y) { return x[0] - y[0]; });
             const unidos = [];
             rangos.forEach(function (r) {
@@ -661,14 +663,18 @@
                 if (ultimo && r[0] <= ultimo[1]) { ultimo[1] = Math.max(ultimo[1], r[1]); }
                 else { unidos.push([r[0], r[1]]); }
             });
+            // Crea un fragmento para reconstruir el texto con las coincidencias resaltadas
             const frag = document.createDocumentFragment();
             let pos = 0;
             unidos.forEach(function (r) {
+                //Añade el texto anterior a la coincidencia y resalta la coincidencia con un elemento <mark>
                 if (r[0] > pos) { frag.append(txt.slice(pos, r[0])); }
                 frag.append(crear('mark', null, txt.slice(r[0], r[1])));
                 pos = r[1];
             });
+            //Añade el texto restante después de la última coincidencia
             if (pos < txt.length) { frag.append(txt.slice(pos)); }
+            //Sustituye el nodo de texto original por el fragmento con las coincidencias resaltadas
             nodo.replaceWith(frag);
         }); }
     
@@ -681,23 +687,28 @@
                 type: 'button',
                 class: 'btn-compartir',
                 'aria-label': t('compartirAria'),
+                // Ejecuta la acción de compartir al pulsar el botón
                 onclick: async function () {
+                    // Genera la URL completa del artículo a partir de su identificador
                     const url = new URL(
                         './articulo.html?id=' + encodeURIComponent(a.id),
                         window.location.href
                     ).href;
 
                     try {
+                        // Utiliza la función nativa de compartir del dispositivo si está disponible
                         if (navigator.share) {
                             await navigator.share({
                                 title: a.titulo,
                                 url: url
                             });
                         } else {
+                            // Si no está disponible, copia el enlace al portapapeles
                             await navigator.clipboard.writeText(url);
                             anunciar(t('enlaceCopiado'));
                         }
                     } catch (e) {
+                        // Muestra un aviso de error, excepto si el usuario cancela la acción
                         if (e.name !== 'AbortError') {
                             anunciar(t('errorCompartir'));
                         }
@@ -780,9 +791,11 @@
         else { raiz.replaceChildren(filtros, cuerpo); }
 
         function base() {
+            // Obtiene los artículos que corresponden al tipo de listado
             let datos = ARTICULOS.map(function (a) {
             return localizarArticulo(a, estado.idioma);
             });
+            // Filtra los artículos por sección si se ha especificado alguna
             if (seccion) { datos = datos.filter(function (a) { return a.seccion === seccion; }); }
             if (soloGuardados) {
                 const ids = leerGuardados();
@@ -790,13 +803,13 @@
             }
             return datos.sort(function (a, b) { return a.fecha < b.fecha ? 1 : -1; });
         }
-
+        // Comprueba si un artículo coincide con los términos de búsqueda
         function coincide(a, terminos) {
             const pajar = normalizar(textoArticulo(a) + ' ' + a.etiquetas.join(' ') + ' ' +
                 a.etiquetas.map(nombreEtiqueta).join(' ') + ' ' + a.autor + ' ' + nombreSeccion(a.seccion));
             return terminos.every(function (w) { return pajar.indexOf(w) >= 0; });
         }
-
+        // Actualiza los parámetros de búsqueda de la URL
         function sincronizarURL() {
             const p = new URLSearchParams();
             if (filtro.q) { p.set('q', filtro.q); }
@@ -806,7 +819,7 @@
                 window.history.replaceState(null, '', window.location.pathname + (qs ? '?' + qs : ''));
             } catch (e) { /* ignorar */ }
         }
-
+        // Genera los botones de filtrado por etiquetas
         function pintarEtiquetas(datos) {
             const todas = [];
             datos.forEach(function (a) {
@@ -827,13 +840,13 @@
             todas.forEach(function (e) { ul.append(crearChip(e, '#' + nombreEtiqueta(e))); });
             zonaEtiquetas.replaceChildren(crear('legend', null, t('etiquetas')), ul);
         }
-
+        // Activa o desactiva el filtro de una etiqueta
         function fijarEtiqueta(valor) {
             filtro.etiqueta = (filtro.etiqueta === valor) ? '' : valor;
             sincronizarURL();
             pintar();
         }
-
+        // Genera la tarjeta de un artículo
         function crearTarjeta(a) {
             const palabras = contarPalabras(textoArticulo(a));
             const lc = langContenido(a);
@@ -869,7 +882,7 @@
             resaltar($('.tarjeta-resumen', tarjeta), terminosDe(filtro.q));
             return tarjeta;
         }
-
+        // Actualiza el listado de artículos según los filtros seleccionados
         function pintar() {
             const datosBase = base();
             pintarEtiquetas(datosBase);
@@ -955,20 +968,24 @@
         const original = ARTICULOS.find(function (x) {
             return x.id === params.get('id');
         });
-
+        // Obtiene el artículo traducido y el idioma de su contenido
         const a = localizarArticulo(original, estado.idioma);        const cuerpo = $('#art-cuerpo', raiz);
         const lc = langContenido(a);
+        // Muestra un mensaje y un enlace de regreso si el artículo no existe
         if (!a) {
             $('#art-titulo', raiz).textContent = t('noEncontrado');
             cuerpo.replaceChildren(crear('p', null, crear('a', { href: './Principal.html' }, t('volver'))));
             return;
         }
+        // Actualiza el título de la pestaña del navegador
         document.title = 'ÉTER - ' + a.titulo;
-
+        // Muestra la categoría y el título del artículo
         $('#art-categoria', raiz).textContent = nombreSeccion(a.seccion);
         const titulo = $('#art-titulo', raiz);
         titulo.textContent = a.titulo;
+        // Indica el idioma del contenido para facilitar la lectura con lectores de pantalla
         if (lc) { titulo.setAttribute('lang', lc); } else { titulo.removeAttribute('lang'); }
+        // Muestra el resumen del artículo y establece su idioma
         const resumen = $('#art-resumen', raiz);
         resumen.textContent = a.resumen;
         if (lc) { resumen.setAttribute('lang', lc); } else { resumen.removeAttribute('lang'); }
@@ -985,7 +1002,9 @@
                 alt: a.alt || a.titulo
             }));
         }
+        // Establece el idioma del cuerpo del artículo
         if (lc) { cuerpo.setAttribute('lang', lc); } else { cuerpo.removeAttribute('lang'); }
+        // Genera los subtítulos y párrafos de cada sección del artículo
         a.secciones.forEach(function (s, i) {
             cuerpo.append(crear('h2', { id: 'sec-' + (i + 1) }, s.titulo));
             s.parrafos.forEach(function (p) { cuerpo.append(crear('p', null, p)); });
@@ -1037,28 +1056,39 @@
      * ============================================================ */
     function renderizarTodo() {
         $$('.listado').forEach(function (l) { if (l._repintar) { l._repintar(); } });
+        // Actualiza el contenido del artículo si existe
         const art = $('#articulo');
         if (art) { montarArticulo(art); }
+        // Actualiza el estado de los botones de guardar
         actualizarBotonesGuardar();
+        // Traduce los textos al idioma seleccionado
         $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
+        //Actualiza la barra de progreso de lectura si existe
         const barra = $('.progreso');
         if (barra) { barra.setAttribute('aria-label', t('progreso')); }
+        //Notifica que el contenido de la pagina se ha actualizado
         document.dispatchEvent(new CustomEvent('eter-renderizado'));
 
     }
 
     function iniciar() {
+        // Establece el idioma de la página y aplica las preferencias del usuario
         document.documentElement.lang = estado.idioma;
         aplicarTema();
         aplicarTam();
+        // Genera los controles de accesibilidad del menú lateral
         montarPanelAjustes();
         const herr = $('#herramientas-lectura');
         if (herr) { montarControles(herr, false); }
+        // Actualiza los controles y traduce el contenido estático
         actualizarControles();
         traducirEstatico();
+        // Genera los listados de artículos
         $$('.listado').forEach(montarListado);
+        // Carga el contenido del artículo si existe
         const art = $('#articulo');
         if (art) { montarArticulo(art); }
+        // Inicializa la barra de progreso de lectura
         montarProgreso();
         const barra = $('.progreso');
         if (barra) { barra.setAttribute('aria-label', t('progreso')); }
