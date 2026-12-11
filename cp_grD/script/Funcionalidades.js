@@ -20,18 +20,22 @@
     /* ============================================================
      * Utilidades
      * ============================================================ */
+    // Funciones de ayuda para seleccionar elementos del DOM
     const $ = (sel, raiz) => (raiz || document).querySelector(sel);
     const $$ = (sel, raiz) => Array.from((raiz || document).querySelectorAll(sel));
 
     // Crea un elemento DOM de forma segura (sin innerHTML)
     function crear(etiqueta, atributos, ...hijos) {
         const e = document.createElement(etiqueta);
+        // Recorre los atributos y los asigna al elemento
         if (atributos) {
             Object.keys(atributos).forEach(function (k) {
                 const v = atributos[k];
                 if (v === false || v === null || v === undefined) { return; }
                 if (k === 'class') { e.className = v; }
+                // Añade los eventos cuyo nombre comienza por "on"
                 else if (k.indexOf('on') === 0) { e.addEventListener(k.slice(2), v); }
+                // Asigna el resto de los atributos
                 else { e.setAttribute(k, v === true ? '' : v); }
             });
         }
