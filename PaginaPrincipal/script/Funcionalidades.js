@@ -1012,6 +1012,5 @@
 
 /* iniciar al cargar la página */
 iniciar();
-/* iniciar al cargar la página */
-    iniciar();
+
 })();
