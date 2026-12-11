@@ -511,6 +511,14 @@ const CUENTA_EN = {
     'Mínimo 8 caracteres.': 'Minimum 8 characters.',
     'Acepto la política de privacidad': 'I accept the privacy policy',
     'Crear cuenta': 'Create account',
+    "Cuenta creada correctamente.": "Account created successfully.",
+    "El nombre no puede estar vacío.": "Name cannot be empty.",
+    "El nombre debe tener al menos 3 caracteres.": "Name must contain at least 3 characters.",
+    "El email no puede estar vacío.": "Email cannot be empty.",
+    "El email tiene un formato incorrecto.": "Email address is invalid.",
+    "La contraseña no puede estar vacía.": "The password cannot be empty.",
+    "La contraseña debe tener al menos 8 caracteres.": "The password must be at least 8 characters long.",
+    "Debe aceptar la política de privacidad.": "You must accept the privacy policy.",
     'Hola,': 'Hello,',
     'Artículos guardados': 'Saved articles',
     'Tema de color': 'Colour theme',
@@ -521,7 +529,8 @@ const CUENTA_EN = {
     'Cerrar sesión': 'Log out',
     '¿Quieres cerrar la sesión? Tus artículos guardados y tus preferencias se mantienen.': 'Do you want to log out? Your saved articles and preferences will be kept.',
     'Sí, cerrar sesión': 'Yes, log out',
-    'Cancelar': 'Cancel'
+    'Cancelar': 'Cancel',
+    "Sesión cerrada.": "Session closed."
 };
 
 const CUENTA_IT = {
@@ -535,6 +544,14 @@ const CUENTA_IT = {
     'Mínimo 8 caracteres.': 'Minimo 8 caratteri.',
     'Acepto la política de privacidad': 'Accetto l’informativa sulla privacy',
     'Crear cuenta': 'Crea account',
+    "Cuenta creada correctamente.": "Account creato correttamente.",
+    "El nombre no puede estar vacío.": "Il nome non può essere vuoto.",
+    "El nombre debe tener al menos 3 caracteres.": "Il nome deve contenere almeno 3 caratteri.",
+    "El email no puede estar vacío.": "L'email non può essere vuota.",
+    "El email tiene un formato incorrecto.": "L'indirizzo email non è valido.",
+    "La contraseña no puede estar vacía.": "La password non può essere vuota.",
+    "La contraseña debe tener al menos 8 caracteres.": "La password deve essere lunga almeno 8 caratteri.",
+    "Debe aceptar la política de privacidad.": "Devi accettare l'informativa sulla privacy.",
     'Hola,': 'Ciao,',
     'Artículos guardados': 'Articoli salvati',
     'Tema de color': 'Tema cromatico',
@@ -545,7 +562,8 @@ const CUENTA_IT = {
     'Cerrar sesión': 'Esci',
     '¿Quieres cerrar la sesión? Tus artículos guardados y tus preferencias se mantienen.': 'Vuoi uscire? I tuoi articoli salvati e le tue preferenze verranno mantenuti.',
     'Sí, cerrar sesión': 'Sì, esci',
-    'Cancelar': 'Annulla'
+    'Cancelar': 'Annulla',
+    "Sesión cerrada.": "Sessione chiusa."
 };
 
 /* ==================================
