@@ -50,13 +50,15 @@
     function normalizar(texto) {
         return texto.normalize('NFD').replace(/[\u0300-\u036f]/g, '').toLowerCase();
     }
-
+    //Recupera un valor guardado en el almacenamiento local del navegador
     function leer(clave, defecto) {
         try {
             const v = window.localStorage.getItem(clave);
+            //Devuelve el valor por defecto si no existe o es nulo
             return v === null ? defecto : v;
         } catch (e) { return defecto; }
     }
+    //Guarda un valor en el almacenamiento local del navegador
     function escribir(clave, valor) {
         try { window.localStorage.setItem(clave, valor); } catch (e) { /* sin almacenamiento */ }
     }
@@ -301,21 +303,23 @@
         .ayuda-final *,
         .documento-legal *
     `;
-    //Traducir el título de la pestaña
+    //Traducir el título de la pestaña del navegador
     if (!document.documentElement.dataset.tituloEs){
+        //Guarda el título original en español la primera vez
         document.documentElement.dataset.tituloEs = document.title;
     }
     document.title = diccionario[document.documentElement.dataset.tituloEs] || document.documentElement.dataset.tituloEs;
-
+    //recorre todos los elementos seleccionados y traduce su contenido de texto
     $$(sel).forEach(function (el) {
-
+        //evita modificar elementos que contienen ptros elementos HTML
         if (el.children.length > 0) return;
-
+        //Guardar el texto original en español la primera vez
         if (el.dataset.es === undefined) {
             el.dataset.es = el.textContent;
         }
-
+        //Elimina los espacios del principio y del final del texto original 
         const original = el.dataset.es.trim();
+        //Aplica la traduccion o mantener el texto original si no hay traducción disponible
         el.textContent =
             diccionario[original] || el.dataset.es;
     });
@@ -323,9 +327,9 @@
     // Traducir las descripciones accesibles
     $$('header [alt], footer [alt], #menu-lateral [alt], header [aria-label], #menu-lateral[aria-label], #menu-lateral [aria-label], .destacado-imagen .cuenta-pagina [placeholder], .sus-formulario [placeholder]')
         .forEach(function (el) {
-
+        //recorre los atributos alt, aria-label y placeholder de cada elemento y traduce su contenido
         ['alt', 'aria-label', 'placeholder'].forEach(function (atributo) {
-
+            //ignora el atributo si no existe en el elemento
             if (!el.hasAttribute(atributo)) return;
 
             const clave = 'data-original-' + atributo;
@@ -338,7 +342,7 @@
             }
 
             const original = el.getAttribute(clave);
-
+            //sustituye el valor del atributo por la traducción o mantiene el valor original si no hay traducción disponible
             el.setAttribute(
                 atributo,
                 diccionario[original] || original
@@ -351,13 +355,18 @@
      * Aviso accesible (aria-live)
      * ============================================================ */
     let temporizadorAviso = null;
+    //Muestra un mensaje temporal al usuario
     function anunciar(mensaje) {
         let aviso = $('#aviso');
+        //Crea el elemento del aviso si no existe
         if (!aviso) {
+            //permite que los lectores de pantalla lean el mensaje sin interrumpir la navegación
             aviso = crear('div', { id: 'aviso', class: 'aviso', role: 'status', 'aria-live': 'polite' });
             document.body.append(aviso);
         }
+        //actualiza el contenido del aviso 
         aviso.textContent = mensaje;
+        //Cancela el temporizador anterior y establece uno nuevo para borrar el mensaje después de 3 segundos
         window.clearTimeout(temporizadorAviso);
         temporizadorAviso = window.setTimeout(function () { aviso.textContent = ''; }, 3000);
     }
@@ -368,83 +377,101 @@
     /*Cambiar el tema de color */
     function aplicarTema() {
         document.body.classList.remove('oscuro', 'sepia');
+        // Aplicar el tema seleccionado, si no es "claro"
         if (estado.tema !== 'claro') { document.body.classList.add(estado.tema); }
     }
+    
     /*Cambiar el tamaño de letra */
     function aplicarTam() {
-    const html = document.documentElement;
-    // Eliminar las clases anteriores
-    html.classList.remove(
-        'tam-pequeno',
-        'tam-mediano',
-        'tam-grande'
-    );
-    // Eliminar las clases antiguas del body
-    document.body.classList.remove(
-        'tam-pequeno',
-        'tam-mediano',
-        'tam-grande'
-    );
-    // Aplicar el tamaño seleccionado
-    html.classList.add('tam-' + estado.tam);
+        const html = document.documentElement;
+        // Eliminar las clases anteriores
+        html.classList.remove(
+            'tam-pequeno',
+            'tam-mediano',
+            'tam-grande'
+        );
+        // Eliminar las clases antiguas del body
+        document.body.classList.remove(
+            'tam-pequeno',
+            'tam-mediano',
+            'tam-grande'
+        );
+        // Aplicar el tamaño seleccionado
+        html.classList.add('tam-' + estado.tam);
 }
     /*Actualizar los controles de tema, tamaño y idioma según el estado actual */
     function actualizarControles() {
+        //Indica qué botón de tema está seleccionado 
         $$('[data-tema]').forEach(function (b) {
             b.setAttribute('aria-pressed', String(b.dataset.tema === estado.tema));
         });
+        //Indica qué botón de tamaño está seleccionado
         $$('[data-tam]').forEach(function (b) {
             b.setAttribute('aria-pressed', String(b.dataset.tam === estado.tam));
         });
+        //Actualiza el selector de idioma 
         $$('select[data-idioma]').forEach(function (s) { s.value = estado.idioma; });
+        //Actualiza los textos segun el idioma seleccionado
         $$('[data-t]').forEach(function (e) { e.textContent = t(e.dataset.t); });
     }
     /*generar un grupo de botones para el menú de accesibilidad */
     function grupoBotones(clave, tituloClave, opciones, atributo) {
         const botones = crear('div', { class: 'botones' });
+        //genera un botón para cada opción 
         opciones.forEach(function (op) {
             const attrs = {
                 type: 'button',
                 class: 'btn-opcion',
                 'aria-pressed': 'false',
+                //Ejecuta los cambios cuando el usuario hace clic en el botón
                 onclick: function () {
                     estado[clave] = op;
                     escribir(CLAVES[clave], op);
+                    //Aplica los ajustes y actualiza el contenido de la página
                     aplicarTema();
                     aplicarTam();
                     actualizarControles();
                     renderizarTodo();
                 }
             };
+            //Añade un atributo personalizado para identificar la opción
             attrs['data-' + atributo] = op;
             botones.append(crear('button', attrs, crear('span', { 'data-t': op }, t(op))));
         });
+        // Agrupa los botones relacionados bajo un título común
         return crear('fieldset', { class: 'grupo-ajuste' },
             crear('legend', { 'data-t': tituloClave }, t(tituloClave)), botones);
     }
 /*generar un grupo de selección de idioma para el menú de accesibilidad */
     function grupoIdioma() {
         const select = crear('select', {
+            // Genera un identificador aleatorio para el selector
             id: 'selector-idioma' + Math.floor(Math.random() * 1e6),
             'data-idioma': 'true',
+            // Ejecuta los cambios cuando el usuario selecciona otro idioma
             onchange: function (e) {
+                //Actualiza el estado del idioma, lo guarda en localStorage 
                 estado.idioma = e.target.value;
                 escribir(CLAVES.idioma, estado.idioma);
+                // Actualiza el atributo lang para indicar el idioma de la página
                 document.documentElement.lang = estado.idioma;
+                //Actualiza los controles y traduce el contenido de la página
                 actualizarControles();
                 traducirEstatico();
                 renderizarTodo();
             }
         },
+        //opciones de idioma disponibles
             crear('option', { value: 'es' }, 'ES \u2013 Español'),
             crear('option', { value: 'en' }, 'EN \u2013 English'),
             crear('option', { value: 'it' }, 'IT \u2013 Italiano')
         );
+        //crea una etiqueta asociada al selector de idioma 
         return crear('div', { class: 'grupo-ajuste' },
             crear('label', { for: select.id, 'data-t': 'idioma', style: 'display:block;font-weight:bold;margin-bottom:8px' }, t('idioma')),
             select);
     }
-
+    /* Añadir los controles de accesibilidad a un contenedor */
     function montarControles(contenedor, conIdioma) {
         contenedor.append(
             grupoBotones('tema', 'tema', ['claro', 'oscuro', 'sepia'], 'tema'),
@@ -468,13 +495,16 @@
     function montarProgreso() {
         const cont = $('.progreso');
         const barra = $('.progreso-barra');
+        //comprueba que existe los elementos necesarios
         if (!cont || !barra) { return; }
         let pendiente = false;
-
+        //Evita realizar varios calculos de progreso al mismo tiempo
         function calcular() {
             pendiente = false;
+            //Obetener la posición de desplazamiento vertical
             const y = window.scrollY || document.documentElement.scrollTop;
             const articulo = $('#articulo');
+            //establece el inicio y el fin del progreso de lectura según la posición del artículo
             let inicio = 0;
             let fin = document.documentElement.scrollHeight - window.innerHeight;
             if (articulo) {
@@ -482,17 +512,25 @@
                 inicio = 0;
                 fin = y + r.bottom - window.innerHeight;
             }
+            //calcula la proporcion del contenido recorrido
             let p = fin > inicio ? (y - inicio) / (fin - inicio) : 1;
+            //Limita el progreso a un rango entre 0 y 1
             p = Math.max(0, Math.min(1, p));
+            //actualiza visualmente la barra de progreso 
             barra.style.transform = 'scaleX(' + p + ')';
+            //Indica el porcentaje de progreso a los lectores de la pantalla
             cont.setAttribute('aria-valuenow', String(Math.round(p * 100)));
         }
+        //Programa el calculo para el siguiente fotograma
         function pedir() {
             if (!pendiente) { pendiente = true; window.requestAnimationFrame(calcular); }
         }
+        //Actualiza el progreso al desplazarse o cambior el tamaño de la ventana
         window.addEventListener('scroll', pedir, { passive: true });
         window.addEventListener('resize', pedir);
+        //Calcula el progreso inicial 
         calcular();
+        //recalcula el progreso cuando se actualiza el contenido de la pagina
         document.addEventListener('contenido-renderizado', pedir);
     }
 
@@ -500,21 +538,28 @@
      * 4. Tiempo de lectura (200 palabras por minuto)
      * ============================================================ */
     const PALABRAS_POR_MINUTO = 200;
+    //cuenta el número de palabras en un texto dado
     function contarPalabras(texto) {
+        //sepra las palabras por espacios y elimina los elementos vacíos 
         const p = texto.trim().split(/\s+/).filter(Boolean);
         return p.length;
     }
+    //calcula el tiempo estimado de lectura en minutos
     function minutosLectura(palabras) {
+        //redobdea hacia arriba y establece un minimo de 1 minuto
         return Math.max(1, Math.ceil(palabras / PALABRAS_POR_MINUTO));
     }
+    //obtiene el texto completo de un artículo 
     function textoArticulo(a) {
         return [a.titulo, a.resumen].concat(a.secciones.map(function (s) {
             return s.titulo + ' ' + s.parrafos.join(' ');
         })).join(' ');
     }
+    //obtiene unicamente el texto de la secciones de un artículo 
     function textoCuerpo(a) {
         return a.secciones.map(function (s) { return s.titulo + ' ' + s.parrafos.join(' '); }).join(' ');
     }
+    //Genera el texto con el tiempo de lectura y el numero de palabras 
     function textoMeta(palabras) {
         return t('minLectura', { n: minutosLectura(palabras) }) + ' \u00b7 ' + t('palabras', { n: palabras });
     }
@@ -524,24 +569,33 @@
      * ============================================================ */
     function leerGuardados() {
         try {
+            // Convierte los datos almacenados en formato JSON en un array
             const ids = JSON.parse(leer(CLAVES.guardados, '[]'));
+            //comprueba que los identificadores corresponde a articulos existentes
             return Array.isArray(ids) ? ids.filter(function (id) {
                 return ARTICULOS.some(function (a) { return a.id === id; });
             }) : [];
         } catch (e) { return []; }
     }
     const estaGuardado = (id) => leerGuardados().indexOf(id) >= 0;
+    // Guarda o elimina un artículo de la lista de guardados
     function alternarGuardado(id) {
         let ids = leerGuardados();
         if (ids.indexOf(id) >= 0) {
             ids = ids.filter(function (x) { return x !== id; });
+            //devuelve un aviso
             anunciar(t('avisoQuitado'));
         } else {
+            //Añade el articulo a la lista de guardados
             ids.push(id);
+            //aviso de guardado
             anunciar(t('avisoGuardado'));
         }
+        //convierte el array a formato JSON y lo guarda en el almacenamiento local del navegador
         escribir(CLAVES.guardados, JSON.stringify(ids));
+        //Actualiza el estado de los botones de guardar
         actualizarBotonesGuardar();
+        //Notifica al resto de la página que la lista de guardados ha cambiado 
         document.dispatchEvent(new CustomEvent('guardados-cambiados'));
     }
     function crearBotonGuardar(a) {
@@ -552,20 +606,23 @@
             onclick: function () { alternarGuardado(a.id); }
         });
         pintarBotonGuardar(b);
-
         return b;
     }
+    // Actualiza el aspecto y el texto del botón
     function pintarBotonGuardar(b) {
         const original = ARTICULOS.find(function (x){
             return x.id === b.dataset.id;});
         if (!original) return;
-
+    //obtiene el articulo en el idioma selecionado
     const a = localizarArticulo(original, estado.idioma);       
     const guardado = estaGuardado(b.dataset.id);
+    //Indica si el articulo está guardado o no
         b.setAttribute('aria-pressed', String(guardado));
         b.setAttribute('aria-label', t(guardado ? 'quitarAria' : 'guardarAria', { t: a.titulo }));
+        // Muestra una estrella rellena o vacía y el texto traducido según su estado
         b.textContent = (guardado ? '\u2605 ' : '\u2606 ') + t(guardado ? 'guardado' : 'guardar');
     }
+    // Actualiza todos los botones de guardar en la página
     function actualizarBotonesGuardar() {
         $$('.btn-guardar').forEach(pintarBotonGuardar);
     }
@@ -577,6 +634,7 @@
         return normalizar(q).split(/\s+/).filter(Boolean);
     }
     function resaltar(raiz, terminos) {
+        // Si no hay términos de búsqueda, no realiza ninguna acción
         if (!terminos.length) { return; }
         const walker = document.createTreeWalker(raiz, NodeFilter.SHOW_TEXT, {
             acceptNode: function (n) {
